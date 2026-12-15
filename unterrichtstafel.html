@@ -63,6 +63,14 @@ const css=make('style');css.textContent=`
 .mzw-present .mzw-widget-head,.mzw-present .mzw-resize{display:none}
 .mzw-present .mzw-widget{outline:none}
 #mzwStatus{font-size:12px;color:#53634d}
+#mzwPhaseQuick{position:fixed;right:14px;bottom:14px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 28px)}
+#mzwPhaseQuick>button{border-radius:24px;padding:10px 15px;box-shadow:0 3px 14px #26352c22}
+#mzwPhaseQuickPanel{width:min(380px,calc(100vw - 28px));background:#fffefa;border:1px solid #d5dacd;border-radius:16px;padding:12px;box-shadow:0 6px 26px #26352c33;display:flex;flex-direction:column;gap:9px}
+#mzwPhaseQuickPanel .mzw-qrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#mzwPhaseQuickPanel input[type=number]{width:75px}
+#mzwPhaseQuickPanel select{max-width:100%}
+#mzwPhaseQuickPanel .mzw-qhint{font-size:12px;color:#53634d}
+@media(max-width:600px){#mzwPhaseQuick{right:8px;bottom:8px}#mzwPhaseQuick>button{font-size:12px}}
 #mzwEditor,#mzwTemplateDialog{width:min(580px,calc(100vw - 28px));max-height:85vh;overflow:auto;border:2px solid #d5dacd;border-radius:18px;padding:20px;background:#fffefa;color:#293b31;font-family:var(--font)}
 #mzwEditor::backdrop,#mzwTemplateDialog::backdrop{background:#293b3155}
 #mzwEditor label,#mzwTemplateDialog label{display:flex;flex-direction:column;gap:4px;margin:12px 0}
@@ -87,8 +95,27 @@ button(toolbar,'Speichern',()=>save());
 button(toolbar,'Export',()=>download());
 const importInput=make('input');importInput.type='file';importInput.accept='.json,application/json';importInput.hidden=true;toolbar.append(importInput);button(toolbar,'Import',()=>importInput.click());
 const pages=make('div');pages.id='mzwPages';board.append(pages);
-const stage=make('div');stage.id='mzwStage';board.append(stage);const foot=make('footer','','Tafelwerkzeuge unten links · Widgets an der Titelleiste verschieben und unten rechts in der Ecke skalieren.');foot.style.cssText='padding:10px 12px 10px 170px;min-height:58px;background:#fffefa;font-size:12px;display:flex;align-items:center';board.append(foot);
+const stage=make('div');stage.id='mzwStage';board.append(stage);const foot=make('footer','','Tafelwerkzeuge unten links · Widgets an der Titelleiste verschieben und unten rechts in der Ecke skalieren.');foot.style.cssText='padding:10px 240px 10px 170px;min-height:58px;background:#fffefa;font-size:12px;display:flex;align-items:center';board.append(foot);
 const status=make('span');status.id='mzwStatus';head.insertBefore(status,modeButton);
+const quick=make('div');quick.id='mzwPhaseQuick';board.append(quick);
+const quickPanel=make('section');quickPanel.id='mzwPhaseQuickPanel';quickPanel.hidden=true;quick.append(quickPanel);
+const quickButton=button(quick,'⏱ Timer & Arbeitsphasen',()=>{quickPanel.hidden=!quickPanel.hidden;quickButton.setAttribute('aria-expanded',String(!quickPanel.hidden));if(!quickPanel.hidden)syncQuick()});
+quickButton.setAttribute('aria-expanded','false');quickButton.setAttribute('aria-controls','mzwPhaseQuickPanel');
+const qr=()=>{const r=make('div','mzw-qrow');quickPanel.append(r);return r};
+quickPanel.append(make('strong','','Timer & Arbeitsphasen'));
+const tr=qr();tr.append(make('span','','Arbeitszeit:'));const minutes=make('input');minutes.type='number';minutes.min=1;minutes.max=180;minutes.value=5;minutes.setAttribute('aria-label','Arbeitszeit in Minuten');tr.append(minutes,make('span','','Min.'));
+const setTimer=()=>{const w=ensureQuickWidget('timer'),n=clamp(Number(minutes.value)||5,1,180);if(!w.data.end&&w.data.minutes!==n){w.data.minutes=n;w.data.left=n*60}return w};
+button(tr,'Anzeigen',()=>{setTimer();showQuickWidgets()});
+button(tr,'▶ Start',()=>{const w=setTimer();if(!w.data.end){if(!w.data.left)w.data.left=(w.data.minutes||5)*60;w.data.end=Date.now()+w.data.left*1000}showQuickWidgets()},'mzw-primary');
+const pr=qr();pr.append(make('span','','Arbeitsphase:'));const quickPhase=selectBox(pr,phaseList.map(x=>[x[0],x[1]]),'single',()=>{},'Arbeitsphase');
+button(pr,'Anzeigen',()=>{ensureQuickWidget('phase').data.phase=quickPhase.value;showQuickWidgets()});
+const nr=qr();nr.append(make('span','','Lautstärke:'));const quickNoise=selectBox(nr,noiseList,'single',()=>{},'Lautstärkestufe');
+button(nr,'Anzeigen',()=>{ensureQuickWidget('noise').data.phase=quickNoise.value;showQuickWidgets()});
+button(quickPanel,'Timer + Arbeitsphase anzeigen',()=>{setTimer();ensureQuickWidget('phase').data.phase=quickPhase.value;showQuickWidgets()},'mzw-primary');
+quickPanel.append(make('span','mzw-qhint','Vorhandene Widgets werden wiederverwendet. Timer und Arbeitsphase bleiben frei verschiebbar.'));
+function syncQuick(){const ws=page().widgets;const t=ws.find(w=>w.type==='timer'),p=ws.find(w=>w.type==='phase'),n=ws.find(w=>w.type==='noise');if(t)minutes.value=t.data.minutes||5;if(p)quickPhase.value=p.data.phase;if(n)quickNoise.value=n.data.phase}
+function ensureQuickWidget(type){const p=page();let w=p.widgets.find(w=>w.type===type);if(w)return w;const pos={timer:[3,4,30,34],phase:[36,4,32,45],noise:[70,4,28,40]}[type];w={id:uid(),type,title:catalog[type],x:pos[0],y:pos[1],w:pos[2],h:pos[3],color:'#fffefa',locked:false,data:clone(defaults[type])};p.widgets.push(w);return w}
+function showQuickWidgets(){renderWidgets();save();quickPanel.hidden=true;quickButton.setAttribute('aria-expanded','false')}
 const editor=make('dialog');editor.id='mzwEditor';D.body.append(editor);
 const templateDialog=make('dialog');templateDialog.id='mzwTemplateDialog';D.body.append(templateDialog);
 function paintBackground(){const p=page();stage.style.backgroundColor=p.bg||'#f7f1e6';stage.className=p.grid==='blank'?'':'mzw-'+p.grid;bg.value=/^#[0-9a-f]{6}$/i.test(p.bg)?p.bg:'#f7f1e6';grid.value=p.grid||'blank'}
@@ -133,7 +160,7 @@ function editWidget(w){if(!edit)return;selectWidget(w);editor.replaceChildren(ma
  function download(){const blob=new Blob([JSON.stringify({format:'mathezeit-widget-board',version:1,book,templates},null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=make('a');a.href=u;a.download='Mathezeit-Unterrichtstafel.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
  importInput.onchange=async()=>{const f=importInput.files?.[0];importInput.value='';if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='mathezeit-widget-board'||!Array.isArray(data.book?.pages)||!data.book.pages.length||!data.book.pages.every(p=>Array.isArray(p.widgets)))throw Error('Keine gültige Mathezeit-Tafeldatei.');if(!confirm('Importierte Tafelseiten zu deinen vorhandenen Seiten hinzufügen?'))return;for(const p0 of data.book.pages){const p=newPage(String(p0.name||'Importierte Seite').slice(0,100));p.bg=/^#[0-9a-f]{6}$/i.test(p0.bg)?p0.bg:'#f7f1e6';p.grid=['blank','grid','lines','school'].includes(p0.grid)?p0.grid:'blank';p.widgets=p0.widgets.filter(w=>catalog[w.type]&&w.data&&typeof w.data==='object').map(w=>{const width=clamp(Number(w.w)||30,10,100),height=clamp(Number(w.h)||40,10,100);const d={...clone(defaults[w.type]),...w.data};if(w.type==='timer')d.end=0;return {id:uid(),type:w.type,title:String(w.title||catalog[w.type]).slice(0,100),x:clamp(Number(w.x)||0,0,100-width),y:clamp(Number(w.y)||0,0,100-height),w:width,h:height,color:/^#[0-9a-f]{6}$/i.test(w.color)?w.color:'#fffefa',locked:!!w.locked,data:d}});book.pages.push(p);book.current=p.id}render();save()}catch(e){status.textContent=e.message||'Import fehlgeschlagen.'}};
  function open(){shown=true;board.hidden=false;setEdit(true);render();clearInterval(timerInterval);timerInterval=setInterval(tick,250)}
- function close(){save();shown=false;board.hidden=true;clearInterval(timerInterval);timerInterval=0;stage.replaceChildren();rects.clear()}
+ function close(){save();shown=false;quickPanel.hidden=true;quickButton.setAttribute('aria-expanded','false');board.hidden=true;clearInterval(timerInterval);timerInterval=0;stage.replaceChildren();rects.clear()}
  window.mzWidgetBoard={open,close};for(const b of D.querySelectorAll('[data-mzw-open]'))b.onclick=open;if(D.body.hasAttribute('data-mzw-standalone')){open();D.getElementById('mzwLoading')?.remove()}
 })();
 
