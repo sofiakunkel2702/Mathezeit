@@ -9,6 +9,13 @@ const style=el('style');style.textContent=`
 #mzInkLayer.mz-ink-active{pointer-events:auto;cursor:crosshair}
 #mzInkLayer .mz-geo-move{cursor:grab;touch-action:none}
 #mzInkLayer .mz-geo-turn{cursor:alias;touch-action:none}
+#mzInkLayer:not(.mz-ink-active) .mz-geo-move,#mzInkLayer:not(.mz-ink-active) .mz-geo-turn,#mzInkLayer:not(.mz-ink-active) .mz-geo-ray{pointer-events:all}
+#mzInkLayer.mz-ink-active #mzGeometryObjects,#mzInkLayer.mz-ink-active #mzGeometryObjects *{pointer-events:none!important}
+#mzInkLayer .mz-geo-ray{cursor:crosshair;touch-action:none}
+#mzGeoAdjust{background:var(--sage);border-radius:10px;padding:6px}
+#mzGeoAdjust input[type=range]{width:120px}
+#mzGeoAdjust input[type=number]{width:70px;padding:5px;border:1px solid var(--line);border-radius:6px;font:inherit}
+#mzInkPanel #mzGeoAngle{font-weight:bold;min-width:55px;text-align:center}
 #mzInkPanel{position:fixed;left:12px;bottom:14px;z-index:10011;max-width:min(720px,calc(100vw - 24px));font-family:var(--font);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 #mzInkControls{background:var(--paper);border:2px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #26352c30;padding:9px;max-height:58dvh;overflow:auto;box-sizing:border-box}
 #mzInkControls .mz-ink-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0}
@@ -23,17 +30,17 @@ const style=el('style');style.textContent=`
 `;
 D.head.append(style);
 const surface=svg('svg',{id:'mzInkLayer','aria-label':'Zeichenfläche und Geometriewerkzeuge'});D.body.append(surface);
-const ink=svg('g',{},surface),preview=svg('g',{},surface),geo=svg('g',{},surface);
+const ink=svg('g',{},surface),preview=svg('g',{},surface),geo=svg('g',{id:'mzGeometryObjects'},surface);
 const panel=el('div');panel.id='mzInkPanel';D.body.append(panel);
 const toggle=el('button');toggle.type='button';toggle.textContent='✎ Tafelwerkzeuge';toggle.setAttribute('aria-expanded','false');panel.append(toggle);
 const controls=el('section');controls.id='mzInkControls';controls.hidden=true;controls.setAttribute('aria-label','Zeichen- und Geometriewerkzeuge');panel.append(controls);
 function row(){const a=el('div','mz-ink-row');controls.append(a);return a}
 function button(parent,label,action){const b=el('button');b.type='button';b.textContent=label;b.onclick=action;parent.append(b);return b}
-const top=row(),settings=row(),geometry=row(),actions=row();
+const top=row(),settings=row(),geometry=row(),adjust=row(),actions=row();adjust.id='mzGeoAdjust';adjust.hidden=true;
 const hint=el('p');hint.id='mzInkHint';hint.setAttribute('aria-live','polite');controls.append(hint);
 let mode='select',color='#293b31',width=4,scale=1,items=[],history=[],active=null,measure=[],pendingText='';
-const tools=new Map(),objects=new Map();let sequence=0;
-const instructions={select:'Auswahl: Bediene die Seite wie gewohnt. Lineal und Geodreieck lassen sich am Körper verschieben und am grünen Griff drehen.',pen:'Mit Maus, Finger oder Stift auf der Seite schreiben.',marker:'Text und Bereiche transparent markieren.',calligraphy:'Mit breiter, schräger Feder schreiben.',erase:'Berühre einen gezeichneten Strich oder eine Form, um ihn zu entfernen.',line:'Start- und Endpunkt einer Linie ziehen.',rect:'Ein Rechteck aufziehen.',circle:'Eine Ellipse aufziehen.',text:'Text eingeben und anschließend an die gewünschte Stelle tippen.',angle:'Tippe nacheinander auf einen Punkt am ersten Schenkel, den Scheitelpunkt und einen Punkt am zweiten Schenkel.'};
+const tools=new Map(),objects=new Map();let sequence=0,selectedGeometry=null;
+const instructions={select:'Auswahl: Bediene die Seite wie gewohnt. Lineal und Geodreieck lassen sich am Körper verschieben. Drehung am grünen Griff oder mit den Drehknöpfen. Beim Geodreieck den orangefarbenen Messschenkel auf den zweiten Winkelschenkel ziehen.',pen:'Mit Maus, Finger oder Stift auf der Seite schreiben.',marker:'Text und Bereiche transparent markieren.',calligraphy:'Mit breiter, schräger Feder schreiben.',erase:'Berühre einen gezeichneten Strich oder eine Form, um ihn zu entfernen.',line:'Start- und Endpunkt einer Linie ziehen.',rect:'Ein Rechteck aufziehen.',circle:'Eine Ellipse aufziehen.',text:'Text eingeben und anschließend an die gewünschte Stelle tippen.',angle:'Tippe nacheinander auf einen Punkt am ersten Schenkel, den Scheitelpunkt und einen Punkt am zweiten Schenkel.'};
 function setMode(m){mode=mode===m&&m!=='select'?'select':m;active=null;measure=[];preview.replaceChildren();surface.classList.toggle('mz-ink-active',mode!=='select');for(const [id,b] of tools)b.setAttribute('aria-pressed',String(id===mode));for(const o of objects.values())o.g.style.pointerEvents=mode==='select'?'auto':'none';hint.textContent=instructions[mode];}
 for(const [id,label] of [['select','↖ Auswahl'],['pen','✎ Stift'],['marker','▰ Textmarker'],['calligraphy','✒ Kalligrafie'],['erase','◇ Radierer'],['line','╱ Linie'],['rect','□ Rechteck'],['circle','○ Kreis'],['text','T Text']]){
  tools.set(id,button(top,label,()=>{if(id==='text'&&mode!=='text'){const t=window.prompt('Welchen Text möchtest du auf die Tafel schreiben?','');if(t===null||!t.trim())return;pendingText=t.trim().slice(0,500)}setMode(id)}))
@@ -72,11 +79,32 @@ surface.addEventListener('pointerdown',e=>{if(mode==='select'||active||e.button>
 surface.addEventListener('pointermove',e=>{if(!active||active.pointer!==e.pointerId)return;const p=coord(e);if(active.kind==='erase'){eraseAt(p);return}if(['pen','marker','calligraphy'].includes(active.kind))active.points.push(p);else active.points=[active.points[0],p];preview.replaceChildren();paintItem(active,preview)});
 function end(e){if(!active||active.pointer!==e.pointerId)return;if(active.kind!=='erase'){save();items.push(active);redraw()}active=null;preview.replaceChildren()}
 surface.addEventListener('pointerup',end);surface.addEventListener('pointercancel',e=>{if(active?.pointer===e.pointerId){active=null;preview.replaceChildren()}});
-function position(o){o.g.setAttribute('transform','translate('+o.x+' '+o.y+') rotate('+o.angle+') scale('+o.factor*scale+')');o.readout.textContent=((o.angle%360+360)%360).toFixed(0)+'°'}
+function normalized(a){return (a%360+360)%360}
+function position(o){o.g.setAttribute('transform','translate('+o.x+' '+o.y+') rotate('+o.angle+') scale('+o.factor*scale+')');o.readout.textContent=Math.round(normalized(o.angle))%360+'°';if(o===selectedGeometry)syncAdjust()}
+function syncAdjust(){adjust.hidden=!selectedGeometry;if(!selectedGeometry)return;geoName.textContent=selectedGeometry.kind==='triangle'?'Geodreieck':'Lineal';const v=Math.round(normalized(selectedGeometry.angle))%360;rotRange.value=v;rotNumber.value=v;angleControl.hidden=selectedGeometry.kind!=='triangle';angleOutput.textContent=selectedGeometry.kind==='triangle'?Math.round(selectedGeometry.ray)+'°':'';if(selectedGeometry.kind==='triangle')rayRange.value=Math.round(selectedGeometry.ray)}
+function selectGeometry(o){selectedGeometry=o;syncAdjust()}
+function setRotation(a){if(!selectedGeometry||!Number.isFinite(a))return;selectedGeometry.angle=normalized(a);position(selectedGeometry)}
+const geoName=el('strong');adjust.append(geoName);
+button(adjust,'↶ 15°',()=>{if(selectedGeometry)setRotation(selectedGeometry.angle-15)});
+button(adjust,'↶ 1°',()=>{if(selectedGeometry)setRotation(selectedGeometry.angle-1)});
+const rotRange=el('input');rotRange.type='range';rotRange.min=0;rotRange.max=359;rotRange.step=1;rotRange.setAttribute('aria-label','Drehwinkel');rotRange.oninput=()=>setRotation(Number(rotRange.value));adjust.append(rotRange);
+const rotNumber=el('input');rotNumber.type='number';rotNumber.min=0;rotNumber.max=359;rotNumber.step=1;rotNumber.setAttribute('aria-label','Drehwinkel in Grad');rotNumber.onchange=()=>setRotation(Number(rotNumber.value));adjust.append(rotNumber);
+button(adjust,'1° ↷',()=>{if(selectedGeometry)setRotation(selectedGeometry.angle+1)});
+button(adjust,'15° ↷',()=>{if(selectedGeometry)setRotation(selectedGeometry.angle+15)});
+button(adjust,'0°',()=>setRotation(0));
+const angleControl=el('label');angleControl.append('Messwinkel ');const rayRange=el('input');rayRange.type='range';rayRange.min=0;rayRange.max=180;rayRange.step=1;rayRange.setAttribute('aria-label','Messschenkel in Grad');rayRange.oninput=()=>{if(selectedGeometry?.kind==='triangle'){selectedGeometry.ray=Number(rayRange.value);paintRay(selectedGeometry)}};angleControl.append(rayRange);const angleOutput=el('strong');angleOutput.id='mzGeoAngle';angleControl.append(angleOutput);adjust.append(angleControl);
+function paintRay(o){if(!o.rayGroup)return;const a=o.ray*Math.PI/180,x=152*Math.cos(a),y=-152*Math.sin(a),r=43;const endX=r*Math.cos(a),endY=-r*Math.sin(a);o.rayLine.setAttribute('x2',x);o.rayLine.setAttribute('y2',y);o.rayKnob.setAttribute('cx',x);o.rayKnob.setAttribute('cy',y);o.rayArc.setAttribute('d',o.ray===0?'':('M '+r+' 0 A '+r+' '+r+' 0 0 0 '+endX+' '+endY));o.rayText.setAttribute('x',62*Math.cos(a/2));o.rayText.setAttribute('y',-62*Math.sin(a/2));o.rayText.textContent=Math.round(o.ray)+'°';if(o===selectedGeometry)syncAdjust()}
+function dragGeometry(target,o,type){
+ target.addEventListener('pointerdown',e=>{if(mode!=='select'||e.button>0)return;e.preventDefault();e.stopPropagation();selectGeometry(o);const id=e.pointerId,start=coord(e),x=o.x,y=o.y,angle=o.angle,initial=Math.atan2(start.y-y,start.x-x);
+ const move=ev=>{if(ev.pointerId!==id)return;ev.preventDefault();if(type==='turn'){const a=Math.atan2(ev.clientY-y,ev.clientX-x);o.angle=angle+(a-initial)*180/Math.PI;if(ev.shiftKey)o.angle=Math.round(o.angle/5)*5;position(o)}else if(type==='ray'){const local=normalized(-(Math.atan2(ev.clientY-o.y,ev.clientX-o.x)*180/Math.PI-o.angle));o.ray=local<=180?local:(local<270?180:0);paintRay(o)}else{o.x=Math.max(0,Math.min(innerWidth,x+ev.clientX-start.x));o.y=Math.max(0,Math.min(innerHeight,y+ev.clientY-start.y));position(o)}};
+ const end=ev=>{if(ev.pointerId!==id)return;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);window.removeEventListener('blur',cancel)};const cancel=()=>end({pointerId:id});
+ window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);window.addEventListener('blur',cancel);try{surface.setPointerCapture(id)}catch{}
+ });
+}
 function geometryTool(kind){
- if(objects.has(kind)){objects.get(kind).g.remove();objects.delete(kind);geoButtons.get(kind).setAttribute('aria-pressed','false');return}
+ if(objects.has(kind)){const old=objects.get(kind);old.g.remove();objects.delete(kind);geoButtons.get(kind).setAttribute('aria-pressed','false');if(selectedGeometry===old)selectGeometry([...objects.values()].at(-1)||null);return}
  setMode('select');const g=svg('g',{},geo),body=svg('g',{class:'mz-geo-move'},g);
- const o={g,x:Math.round(innerWidth*.5),y:Math.round(innerHeight*(kind==='ruler'?.35:.6)),angle:0,factor:Math.min(1,(innerWidth-45)/(kind==='ruler'?756:400))};
+ const o={g,kind,x:Math.round(innerWidth*.5),y:Math.round(innerHeight*(kind==='ruler'?.35:.52)),angle:0,ray:60,factor:Math.min(1,(innerWidth-45)/(kind==='ruler'?756:400))};
  if(kind==='ruler'){
   svg('rect',{x:-378,y:0,width:756,height:65,rx:6,fill:'#fff2a1','fill-opacity':.63,stroke:'#796a35','stroke-width':1.5},body);
   for(let i=0;i<=200;i++){const x=-378+i*3.78,h=i%10===0?24:i%5===0?16:9;svg('line',{x1:x,y1:0,x2:x,y2:h,stroke:'#514b31','stroke-width':i%10===0?1.5:.8},body);if(i%10===0){const t=svg('text',{x,y:39,'text-anchor':'middle','font-size':12,fill:'#514b31'},body);t.textContent=i/10}}
@@ -89,11 +117,20 @@ function geometryTool(kind){
   svg('path',{d:'M -7 0 H 7 M 0 -7 V 7',stroke:'#b33b31','stroke-width':1.5},body);
   const title=svg('text',{x:0,y:-137,'font-size':12,'text-anchor':'middle',fill:'#314e36'},body);title.textContent='Geodreieck';
  }
- const handle=svg('g',{class:'mz-geo-turn'},g),hx=kind==='ruler'?340:153,hy=kind==='ruler'?-27:-28;
- svg('circle',{cx:hx,cy:hy,r:16,fill:'#426746',stroke:'white','stroke-width':2},handle);const rotate=svg('text',{x:hx,y:hy+5,'font-size':21,'text-anchor':'middle',fill:'white','pointer-events':'none'},handle);rotate.textContent='↻';
+ if(kind==='triangle'){
+  const rayGroup=svg('g',{},g);o.rayGroup=rayGroup;
+  svg('line',{x1:0,y1:0,x2:165,y2:0,stroke:'#bd6329','stroke-width':2.5,'stroke-dasharray':'5 3','pointer-events':'none'},rayGroup);
+  o.rayArc=svg('path',{fill:'none',stroke:'#bd6329','stroke-width':2.5,'pointer-events':'none'},rayGroup);
+  o.rayText=svg('text',{'font-size':15,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',fill:'#a74c1d',stroke:'#fffefa','stroke-width':3,'paint-order':'stroke','pointer-events':'none'},rayGroup);
+  const rayHandle=svg('g',{class:'mz-geo-ray'},rayGroup);
+  o.rayLine=svg('line',{x1:0,y1:0,stroke:'#bd6329','stroke-width':3,'stroke-linecap':'round'},rayHandle);
+  o.rayKnob=svg('circle',{r:17,fill:'#bd6329',stroke:'white','stroke-width':2},rayHandle);
+  dragGeometry(rayHandle,o,'ray');paintRay(o);
+ }
+ const handle=svg('g',{class:'mz-geo-turn'},g),hx=kind==='ruler'?340:174,hy=kind==='ruler'?-33:-34;
+ svg('circle',{cx:hx,cy:hy,r:23,fill:'#426746',stroke:'white','stroke-width':2},handle);const rotate=svg('text',{x:hx,y:hy+5,'font-size':21,'text-anchor':'middle',fill:'white','pointer-events':'none'},handle);rotate.textContent='↻';
  o.readout=svg('text',{x:0,y:kind==='ruler'?-12:22,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#293b31',stroke:'#fffefa','stroke-width':3,'paint-order':'stroke','pointer-events':'none'},g);
- function bind(target,turn){target.addEventListener('pointerdown',e=>{if(mode!=='select'||e.button>0)return;e.preventDefault();e.stopPropagation();target.setPointerCapture(e.pointerId);const start=coord(e),x=o.x,y=o.y,angle=o.angle,initial=Math.atan2(start.y-y,start.x-x);target.onpointermove=ev=>{if(ev.pointerId!==e.pointerId)return;if(turn){const a=Math.atan2(ev.clientY-y,ev.clientX-x);o.angle=angle+(a-initial)*180/Math.PI;if(ev.shiftKey)o.angle=Math.round(o.angle/5)*5}else{o.x=Math.max(0,Math.min(innerWidth,x+ev.clientX-start.x));o.y=Math.max(0,Math.min(innerHeight,y+ev.clientY-start.y))}position(o)};const done=ev=>{if(ev.pointerId!==e.pointerId)return;target.onpointermove=null;target.onpointerup=null;target.onpointercancel=null};target.onpointerup=done;target.onpointercancel=done})}
- bind(body,false);bind(handle,true);objects.set(kind,o);position(o);geoButtons.get(kind).setAttribute('aria-pressed','true');g.style.pointerEvents='auto';
+ dragGeometry(body,o,'move');dragGeometry(handle,o,'turn');objects.set(kind,o);selectGeometry(o);position(o);geoButtons.get(kind).setAttribute('aria-pressed','true');g.style.pointerEvents='auto';
 }
 const geoButtons=new Map();
 for(const [id,name] of [['ruler','Lineal'],['triangle','Geodreieck']]){const b=button(geometry,name,()=>geometryTool(id));b.setAttribute('aria-pressed','false');geoButtons.set(id,b)}
