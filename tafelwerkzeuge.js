@@ -141,5 +141,6 @@ button(actions,'Schließen',()=>{controls.hidden=true;toggle.setAttribute('aria-
 toggle.onclick=()=>{controls.hidden=!controls.hidden;toggle.setAttribute('aria-expanded',String(!controls.hidden));if(controls.hidden)setMode('select')};
 D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!controls.hidden){setMode('select')}});
 window.addEventListener('resize',()=>{for(const o of objects.values()){o.x=Math.min(o.x,innerWidth);o.y=Math.min(o.y,innerHeight);position(o)}});
+window.mzTafelTools={open(){controls.hidden=!controls.hidden;toggle.setAttribute('aria-expanded',String(!controls.hidden));if(controls.hidden)setMode('select')},choose(m){if(tools.has(m)){if(mode!==m)setMode(m);else if(m!=='select')setMode('select');controls.hidden=true;toggle.setAttribute('aria-expanded','false')}},geometry(k){if(geoButtons.has(k)){geometryTool(k);controls.hidden=false;toggle.setAttribute('aria-expanded','true')}},undo(){undo.click()},current(){return mode}};
 setMode('select');redraw();
 })();
