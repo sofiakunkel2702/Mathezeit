@@ -479,18 +479,18 @@ function fmt(n){const sec=Math.max(0,Math.ceil(n));return String(Math.floor(sec/
 const mzPhases=[
 {id:'single',label:'Einzelarbeit',name:'Mucksmäuschen',instruction:'Ich arbeite allein und ganz leise.',noise:'still'},
 {id:'partner',label:'Partnerarbeit',name:'Partnerpandas',instruction:'Wir arbeiten zu zweit und sprechen leise miteinander.',noise:'whisper'},
-{id:'group',label:'Gruppenarbeit',name:'Gruppengiraffen',instruction:'Wir arbeiten zusammen und achten auf unsere Lautstärke.',noise:'quiet'},
+{id:'group',label:'Gruppenarbeit',name:'Gruppengiraffen',instruction:'Wir arbeiten zusammen und achten auf unsere Lautstärke.',noise:'whisper'},
 {id:'whisper',label:'Flüstern',name:'Flüsterfuchs',instruction:'Wir flüstern, damit alle in Ruhe arbeiten können.',noise:'whisper'},
 {id:'jelly',label:'Quasselqualle',name:'Quasselqualle',instruction:'Wir dürfen in normaler Lautstärke miteinander sprechen.',noise:'normal'},
 {id:'front',label:'Alle schauen nach vorn',name:'Hörhase',instruction:'Wir hören zu und melden uns.',noise:'listen'},
 {id:'circle',label:'Sitzkreis',name:'Sitzkreis',instruction:'Wir sitzen im Kreis und hören einander zu.',noise:'listen'},
 {id:'cinema',label:'Kinositz',name:'Kinositz',instruction:'Wir sitzen in Reihen, schauen nach vorn und hören aufmerksam zu.',noise:'listen'},
-{id:'cleanup',label:'Aufräumen',name:'Aufräumen',instruction:'Wir räumen gemeinsam auf.',noise:'quiet'},
-{id:'breakfast',label:'Frühstückspause',name:'Frühstückspause',instruction:'Wir frühstücken in Ruhe.',noise:'quiet'},
-{id:'movement',label:'Bewegungspause',name:'Bewegungspause',instruction:'Wir bewegen uns und machen eine kurze Pause.',noise:'quiet'}
+{id:'cleanup',label:'Aufräumen',name:'Aufräumen',instruction:'Wir räumen gemeinsam auf.',noise:'whisper'},
+{id:'breakfast',label:'Frühstückspause',name:'Frühstückspause',instruction:'Wir frühstücken in Ruhe.',noise:'whisper'},
+{id:'movement',label:'Bewegungspause',name:'Bewegungspause',instruction:'Wir bewegen uns und machen eine kurze Pause.',noise:'whisper'}
 ];
 let mzPhaseId='single',mzNoise='still',mzAssignment='',mzSound=true,mzAudio=null,mzPhasePictureEdit=false;
-const mzNoiseLabels=[['still','Still','single'],['whisper','Flüstern','whisper'],['quiet','Leise sprechen','group'],['normal','Normal sprechen','jelly'],['listen','Zuhören','front']];
+const mzNoiseLabels=[['still','Still','single'],['whisper','Flüstern','whisper'],['normal','Normal sprechen','jelly'],['listen','Zuhören','front']];
 function mzSignal(){if(!mzSound||!mzAudio)return;try{for(const [i,hz] of [523.25,659.25,783.99].entries()){const o=mzAudio.createOscillator(),g=mzAudio.createGain(),t=mzAudio.currentTime+i*.24;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.10,t+.035);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(mzAudio.destination);o.start(t);o.stop(t+.36)}}catch{}}
 function mzPrepareSound(){if(!mzSound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!mzAudio)mzAudio=new AC();mzAudio?.resume().catch(()=>{})}catch{}}
 function timerPaint(){const left=timerRunning?Math.max(0,Math.ceil((timerEnd-Date.now())/1000)):timerLeft;timerLeft=left;if(timerRunning&&left===0){timerRunning=false;clearInterval(ticker);ticker=0;mzSignal()}const time=E('mzTimerValue'),ring=E('mzTimerRing'),start=E('mzTimerStart');if(time&&current==='timer'){time.textContent=fmt(left);ring.style.setProperty('--timer-angle',360*left/Math.max(1,timerLength)+'deg');start.textContent=timerRunning?'Pause':'Start';E('mzTimerMessage').textContent=left===0?'Zeit ist um!':timerRunning?'läuft':left===timerLength?'bereit':'pausiert';document.querySelectorAll('#mzToolBody [data-timer-min]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.timerMin)*60===timerLength)))}badge.hidden=!timerRunning&&left!==0;badge.textContent=left===0?'⏱ Zeit ist um!':'⏱ '+fmt(left);badge.title=timerPhase;badge.setAttribute('aria-label',left===0?'Timer: Zeit ist um':'Timer: '+fmt(left)+' · '+timerPhase)}
