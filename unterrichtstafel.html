@@ -461,7 +461,8 @@ async function restoreBoardFont(){let f=null;try{const saved=JSON.parse(localSto
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==sourceFrame.contentWindow||e.data?.type!=='mz-library-font-v1'||!boardFontPending)return;boardFontPending=false;useBoardFont(e.data.font)});
 window.addEventListener('storage',e=>{if(e.key==='mathezeitMalFontV2'||e.key==='mathezeitMalDesign')restoreBoardFont()});
 
-const sourceURL=new URL('./index.html',location.href);sourceURL.searchParams.set('mzLibraryBridge','1');sourceURL.searchParams.set('v','18');
+const sourceURL=new URL('./index.html',location.href);sourceURL.searchParams.set('mzLibraryBridge','1');sourceURL.searchParams.set('v','20');
+const directMathExercises=Object.freeze({'e:zehnersystem':'./zehnersystem/index.html','e:stellenwert':'./stellenwert/index.html','e:rechenstrich':'./rechenstrich/index.html','e:schrittweise_rechnen':'./schrittweise-rechnen/index.html','e:verliebte_zahlen':'./verliebte-zahlen/index.html','e:cmp_losspiel':'./losspiel/index.html'});
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==sourceFrame.contentWindow||e.data?.type!=='mz-library-catalogue-v1'||!Array.isArray(e.data.entries))return;
  sourceEntries=e.data.entries.filter(x=>x&&typeof x.id==='string'&&/^[fegi]:/.test(x.id)&&typeof x.title==='string').map(x=>({id:x.id,title:x.title,icon:String(x.icon||'▧'),detail:String(x.detail||''),subject:String(x.subject||'materials'),color:/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'',kind:String(x.kind||'Material')}));
@@ -473,11 +474,11 @@ function requestSourceCatalogue(){
  sourceFrame.src=sourceURL.href;
  sourceTimeout=setTimeout(()=>{if(sourceState==='loading'){sourceState='unavailable';if(library.open)sourceRefresh?.()}},18000);
 }
-function addMaterial(entry){if(!entry||!(/^[fegi]:[\w-]+$/).test(entry.id))return;const p=page(),i=p.widgets.length;const w={id:uid(),type:'material',title:String(entry.title||'Unterrichtsmaterial').slice(0,100),x:clamp(3+(i%5)*5,0,30),y:clamp(4+(i%5)*4,0,20),w:68,h:72,color:'#fffefa',locked:false,data:{id:entry.id,title:String(entry.title||'Unterrichtsmaterial').slice(0,100)}};p.widgets.push(w);selected=w.id;renderWidgets();save()}
+function addMaterial(entry){if(!entry||!(/^[fegi]:[\w-]+$/).test(entry.id))return;if(entry.id==='e:stellenwert'){addFromLibrary('place');return}window.mzTafelTools?.choose('select');const p=page(),i=p.widgets.length;const w={id:uid(),type:'material',title:String(entry.title||'Unterrichtsmaterial').slice(0,100),x:clamp(3+(i%5)*5,0,30),y:clamp(4+(i%5)*4,0,20),w:68,h:72,color:'#fffefa',locked:false,data:{id:entry.id,title:String(entry.title||'Unterrichtsmaterial').slice(0,100)}};p.widgets.push(w);selected=w.id;renderWidgets();save()}
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='mz-library-catalogue-v1'||!Array.isArray(e.data.entries))return;for(const f of stage.querySelectorAll('iframe[data-mzw-material]')){if(f.contentWindow!==e.source||f.dataset.mzwOpened==='true')continue;const id=f.dataset.mzwMaterial;if(!e.data.entries.some(x=>x?.id===id))continue;f.dataset.mzwOpened='true';f.contentWindow.postMessage({type:'mz-library-open-v1',id},location.origin)}});
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='mz-library-add-v1'||typeof e.data.id!=='string')return;const trusted=e.source===sourceFrame.contentWindow||Array.from(stage.querySelectorAll('iframe[data-mzw-material]')).some(f=>f.contentWindow===e.source);if(!trusted)return;const id=e.data.id;if(sourceDialog.open)sourceDialog.close();if(/^[fegi]:[\w-]+$/.test(id))addMaterial({id,title:e.data.title});else if(id==='ruler'||id==='triangle')callDraw('geometry',id);else if(id==='angle')callDraw('choose','angle');else if(Object.hasOwn(catalog,id)&&id!=='material')addFromLibrary(id)});
 function launchSource(entry){
- library.close();sourceTitle.textContent=entry.title;sourceDialog.showModal();
+ library.close();if(Object.hasOwn(directMathExercises,entry.id)||(entry.subject==='math'&&entry.kind==='Übung')){addMaterial(entry);return}sourceTitle.textContent=entry.title;sourceDialog.showModal();
  sourceFrame.contentWindow?.postMessage({type:'mz-library-open-v1',id:entry.id},location.origin);
 }
 function sourcePreview(entry){if(window.mzLibraryDesign)return window.mzLibraryDesign.sourcePreview(entry);
@@ -700,7 +701,7 @@ function renderMath(w,b){
  return false
 }
 function renderBody(w,b){b.replaceChildren();b.className='mzw-widget-body';const d=w.data;
- if(w.type==='material'){if(typeof d.id!=='string'||!(/^[fegi]:[\w-]+$/).test(d.id)){b.append(make('p','','Material konnte nicht geöffnet werden.'));return}b.classList.add('mzw-embed');const f=make('iframe');f.title=w.title;f.dataset.mzwMaterial=d.id;f.allow='fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.addEventListener('load',()=>{delete f.dataset.mzwOpened;f.contentWindow?.postMessage({type:'mz-library-request-v1'},location.origin)});f.src=sourceURL.href;b.append(f);return}
+ if(w.type==='material'){if(typeof d.id!=='string'||!(/^[fegi]:[\w-]+$/).test(d.id)){b.append(make('p','','Material konnte nicht geöffnet werden.'));return}b.classList.add('mzw-embed');const f=make('iframe');f.title=w.title;f.dataset.mzwMaterial=d.id;f.allow='fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';if(Object.hasOwn(directMathExercises,d.id)){const url=new URL(directMathExercises[d.id],location.href);url.searchParams.set('widget','1');f.src=url.href;b.append(f);return}f.addEventListener('load',()=>{delete f.dataset.mzwOpened;f.contentWindow?.postMessage({type:'mz-library-request-v1'},location.origin)});f.src=sourceURL.href;b.append(f);return}
 
  if(renderMath(w,b))return;
  if(w.type==='text'){b.append(make('div','mzw-words',d.text||''));return}
