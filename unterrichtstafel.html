@@ -209,6 +209,17 @@ body[data-mzw-standalone] #mzwDirectQuick{display:none!important}
 #mzwLibrary .mzw-lib-plus:hover,#mzwLibrary .mzw-lib-start:hover{background:#e2ead9}
 #mzwLibrary .mzw-lib-plus[data-added=true]{background:var(--boho-green);color:#fff}
 @media(max-width:540px){#mzwLibrary .mzw-lib-sidebar{border-bottom-color:var(--boho-border)}}
+
+#mzwLibrary .mzw-lib-source-status{margin:8px 0 0;font-size:13px;color:var(--boho-muted,#6e6255);line-height:1.4}
+#mzwLibrary .mzw-lib-source-status a{color:var(--boho-green,#485e46);font-weight:bold}
+#mzwMaterialView{box-sizing:border-box;position:fixed;inset:10px 12px 66px;margin:auto;width:min(1440px,calc(100vw - 24px));height:calc(100dvh - 76px);max-width:none;max-height:none;border:1px solid #e1d3c1;border-radius:20px;padding:0;background:#fffaf2;color:#443a31;overflow:hidden;font-family:var(--font,system-ui)}
+#mzwMaterialView:not([open]){display:none}
+#mzwMaterialView::backdrop{background:#59453333}
+#mzwMaterialView .mzw-material-shell{display:flex;flex-direction:column;height:100%}
+#mzwMaterialView .mzw-material-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid #e1d3c1}
+#mzwMaterialView .mzw-material-head strong{font-size:clamp(16px,2vw,24px)}
+#mzwMaterialView .mzw-material-head button{font:inherit;background:#d5dfcb;border:1px solid #b9c9b0;border-radius:10px;padding:8px 12px;cursor:pointer}
+#mzwMaterialView iframe{border:0;width:100%;flex:1;min-height:0;background:#fffaf2}
 .mzw-math-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 #mzWidgetBoard .mzw-math-grid button{padding:5px;min-height:28px;font-size:clamp(12px,6cqw,26px)}
 .mzw-math-input{min-width:0;width:100%;text-align:center}
@@ -312,18 +323,51 @@ function libraryPreview(id){
  v.innerHTML='<rect x="0" y="0" width="180" height="120" fill="currentColor" opacity=".035"/><circle cx="153" cy="12" r="33" fill="currentColor" opacity=".055"/><circle cx="15" cy="109" r="28" fill="currentColor" opacity=".055"/>'+ (illustrations[id]||'<circle cx="90" cy="60" r="30" fill="currentColor" opacity=".5"/>');
  return v;
 }
+
+const sourceDialog=make('dialog');sourceDialog.id='mzwMaterialView';sourceDialog.setAttribute('aria-label','Material von der Startseite');D.body.append(sourceDialog);
+const sourceShell=make('div','mzw-material-shell'),sourceHead=make('div','mzw-material-head'),sourceTitle=make('strong','','Unterrichtsmaterial');
+sourceHead.append(sourceTitle);button(sourceHead,'× Zur Tafel',()=>sourceDialog.close());
+const sourceFrame=make('iframe');sourceFrame.title='Mathezeit – Startseitenmaterial';sourceShell.append(sourceHead,sourceFrame);sourceDialog.append(sourceShell);
+let sourceEntries=[],sourceState='idle',sourceRefresh=null,sourceTimeout=0;
+const sourceURL=new URL('./index.html',location.href);sourceURL.searchParams.set('mzLibraryBridge','1');
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==sourceFrame.contentWindow||e.data?.type!=='mz-library-catalogue-v1'||!Array.isArray(e.data.entries))return;
+ sourceEntries=e.data.entries.filter(x=>x&&typeof x.id==='string'&&/^[fegi]:/.test(x.id)&&typeof x.title==='string').map(x=>({id:x.id,title:x.title,icon:String(x.icon||'▧'),detail:String(x.detail||''),subject:String(x.subject||'materials'),kind:String(x.kind||'Material')}));
+ sourceState='ready';clearTimeout(sourceTimeout);if(library.open)sourceRefresh?.();
+});
+sourceFrame.addEventListener('load',()=>{sourceFrame.contentWindow?.postMessage({type:'mz-library-request-v1'},location.origin)});
+function requestSourceCatalogue(){
+ sourceEntries=[];sourceState='loading';clearTimeout(sourceTimeout);
+ sourceFrame.src=sourceURL.href;
+ sourceTimeout=setTimeout(()=>{if(sourceState==='loading'){sourceState='unavailable';if(library.open)sourceRefresh?.()}},18000);
+}
+function launchSource(entry){
+ library.close();sourceTitle.textContent=entry.title;sourceDialog.showModal();
+ sourceFrame.contentWindow?.postMessage({type:'mz-library-open-v1',id:entry.id},location.origin);
+}
+function sourcePreview(entry){
+ const ns='http://www.w3.org/2000/svg',v=D.createElementNS(ns,'svg');v.setAttribute('viewBox','0 0 180 120');v.setAttribute('aria-hidden','true');
+ const theme=entry.subject==='math'?'#9cae90':entry.subject==='german'?'#ca9c8b':entry.subject==='science'?'#d8b27e':'#c3aea3';
+ function shape(tag,attrs){const node=D.createElementNS(ns,tag);for(const [k,val] of Object.entries(attrs))node.setAttribute(k,String(val));v.append(node);return node}
+ shape('circle',{cx:155,cy:15,r:32,fill:theme,opacity:.22});shape('circle',{cx:15,cy:110,r:32,fill:theme,opacity:.2});
+ if(entry.kind==='Ordner'){shape('path',{d:'M31 34 H78 L88 44 H146 V92 H31 Z',fill:theme,stroke:'currentColor','stroke-width':2,'stroke-linejoin':'round'});shape('path',{d:'M31 51 H149 L141 95 H39 Z',fill:'#fffaf2',stroke:'currentColor','stroke-width':2,'stroke-linejoin':'round'});}
+ else if(entry.subject==='german'){shape('rect',{x:45,y:19,width:90,height:84,rx:9,fill:'#fffaf2',stroke:'currentColor','stroke-width':2});shape('path',{d:'M58 84 H122 M58 94 H109',stroke:theme,'stroke-width':3,'stroke-linecap':'round'});}
+ else if(entry.subject==='math'){shape('rect',{x:31,y:24,width:118,height:75,rx:9,fill:'#fffaf2',stroke:'currentColor','stroke-width':3});shape('path',{d:'M43 88 H137',stroke:theme,'stroke-width':3,'stroke-linecap':'round'});}
+ else{shape('rect',{x:40,y:20,width:100,height:82,rx:10,fill:'#fffaf2',stroke:'currentColor','stroke-width':2});}
+ const t=shape('text',{x:90,y:entry.kind==='Ordner'?79:70,'text-anchor':'middle','font-size':entry.icon.length>5?21:32,'font-weight':700,fill:'currentColor','font-family':'system-ui'});t.textContent=entry.icon.slice(0,12);return v;
+}
 function showLibrary(){
  window.mzTafelTools?.choose('select');library.replaceChildren();library.setAttribute('aria-labelledby','mzwLibHeading');
  const shell=make('div','mzw-lib-shell');library.append(shell);
  const header=make('header','mzw-lib-header'),heading=make('h2','','📚 Bibliothek');heading.id='mzwLibHeading';header.append(heading);shell.append(header);
  const close=button(header,'×',()=>library.close(),'mzw-lib-close');close.setAttribute('aria-label','Bibliothek schließen');close.title='Schließen';
  const layout=make('div','mzw-lib-layout'),sidebar=make('aside','mzw-lib-sidebar'),main=make('section','mzw-lib-main');layout.append(sidebar,main);shell.append(layout);
- const groups=[['all','Alle Inhalte','▦'],['fav','Favoriten','♥'],['Mathematik','Mathematik','🔢'],['Geometrie','Geometrie','△'],['Zeit & Datum','Zeit & Datum','◷'],['Klassenmanagement','Klassenführung','👥'],['Gestaltung','Gestaltung','🎨'],['Präsentationen','Präsentationen','▣']];
+ const groups=[['all','Alle Inhalte','▦'],['fav','Favoriten','♥'],['Mathematik','Mathematik','🔢'],['Deutsch','Deutsch','Aa'],['Sachunterricht','Sachunterricht','🌿'],['Meine Materialien','Meine Materialien','▣'],['Rituale','Rituale','✦'],['Geometrie','Geometrie','△'],['Zeit & Datum','Zeit & Datum','◷'],['Klassenmanagement','Klassenführung','👥'],['Gestaltung','Gestaltung','🎨'],['Präsentationen','Präsentationen','▣']];
  const entries={...catalog,ruler:'Lineal',triangle:'Geodreieck',angle:'Winkel messen'};
  const categories={text:'Gestaltung',tasks:'Klassenmanagement',timer:'Zeit & Datum',phase:'Klassenmanagement',noise:'Klassenmanagement',day:'Klassenmanagement',clock:'Zeit & Datum',random:'Klassenmanagement',date:'Zeit & Datum',traffic:'Klassenmanagement',image:'Gestaltung',canva:'Präsentationen',genially:'Präsentationen',web:'Präsentationen',calc:'Mathematik',numberline:'Mathematik',beads:'Mathematik',place:'Mathematik',counters:'Mathematik',dice:'Mathematik',ruler:'Geometrie',triangle:'Geometrie',angle:'Geometrie'};
- const tones={'Mathematik':'math','Geometrie':'geometry','Zeit & Datum':'time','Klassenmanagement':'class','Gestaltung':'design','Präsentationen':'media'};
+ const tones={'Mathematik':'math','Deutsch':'design','Sachunterricht':'class','Meine Materialien':'media','Rituale':'time','Geometrie':'geometry','Zeit & Datum':'time','Klassenmanagement':'class','Gestaltung':'design','Präsentationen':'media'};
  const descriptions={text:'Eigene Texte und Überschriften',tasks:'Aufgaben für die Klasse anzeigen',timer:'Arbeitszeit sichtbar machen',phase:'Sozialformen und Arbeitsphasen',noise:'Passende Lautstärke anzeigen',day:'Den Schultag strukturieren',clock:'Analoge Uhr anzeigen',random:'Namen oder Begriffe auslosen',date:'Das aktuelle Datum anzeigen',traffic:'Lautstärke mit einer Ampel anzeigen',image:'Eigene Bilder und Sticker einfügen',canva:'Canva-Material einbetten',genially:'Interaktive Präsentation einbetten',web:'Eine Webseite einbinden',calc:'Rechnen mit dem Taschenrechner',numberline:'Zahlen bis 10, 20, 100 oder 1000 markieren',beads:'Zahlen mit Perlen darstellen',place:'Hunderter, Zehner und Einer darstellen',counters:'Mit roten und blauen Plättchen rechnen',dice:'Digital würfeln',ruler:'Strecken zeichnen und messen',triangle:'Geraden und Winkel zeichnen',angle:'Winkel in Grad bestimmen'};
- function launch(id){library.close();if(id==='ruler'||id==='triangle')callDraw('geometry',id);else if(id==='angle')callDraw('choose','angle');else addFromLibrary(id)}
+ function launch(id){if(sourceById.has(id)){launchSource(sourceById.get(id));return}library.close();if(id==='ruler'||id==='triangle')callDraw('geometry',id);else if(id==='angle')callDraw('choose','angle');else addFromLibrary(id)}
  const needsSetup=new Set(['text','tasks','random','image','canva','genially','web','ruler','triangle','angle']);
  let selectedCategory='all';const nav=new Map();
  sidebar.setAttribute('aria-label','Bibliothekskategorien');sidebar.append(make('div','mzw-lib-side-heading','Bibliothek'));
@@ -333,7 +377,10 @@ function showLibrary(){
  }
  const top=make('div','mzw-lib-top'),titleline=make('div','mzw-lib-titleline'),title=make('h3','','Alle Inhalte'),count=make('span','mzw-lib-count');count.setAttribute('aria-live','polite');titleline.append(title,count);top.append(titleline);
  const searchWrap=make('label','mzw-lib-search');const searchIcon=make('span','','⌕');searchIcon.setAttribute('aria-hidden','true');const search=make('input');search.type='search';search.placeholder='Suchen …';search.setAttribute('aria-label','Bibliothek durchsuchen');searchWrap.append(searchIcon,search);top.append(searchWrap);main.append(top);
+ const sourceStatus=make('p','mzw-lib-source-status');sourceStatus.setAttribute('aria-live','polite');top.append(sourceStatus);
  const grid=make('div','mzw-lib-grid');main.append(grid);
+ const sourceById=new Map();const subjectNames={math:'Mathematik',german:'Deutsch',science:'Sachunterricht',materials:'Meine Materialien',ritual:'Rituale'};
+ function syncSource(){for(const id of sourceById.keys()){delete entries[id];delete categories[id]}sourceById.clear();for(const e of sourceEntries){sourceById.set(e.id,e);entries[e.id]=e.title;categories[e.id]=subjectNames[e.subject]||'Meine Materialien'}sourceStatus.replaceChildren();if(sourceState==='ready'){sourceStatus.textContent='Startseitenordner und Übungen sind verbunden.'}else if(sourceState==='loading'){sourceStatus.textContent='Startseiteninhalte werden geladen …'}else{sourceStatus.textContent='Startseiteninhalte konnten noch nicht geladen werden. ';const retry=button(sourceStatus,'Erneut versuchen',()=>{requestSourceCatalogue();syncSource();draw()});const link=make('a','','Startseite öffnen');link.href='./index.html';link.target='_blank';link.rel='noopener noreferrer';sourceStatus.append(' ',link)}}
  function matchesCategory(id,cat){return cat==='all'||(cat==='fav'?favorites.includes(id):categories[id]===cat)}
  function draw(focusId){
   const q=search.value.toLocaleLowerCase('de').trim();grid.replaceChildren();
@@ -341,21 +388,21 @@ function showLibrary(){
   for(const [cat,{b,count}] of nav){b.setAttribute('aria-pressed',String(cat===selectedCategory));count.textContent=String(Object.keys(entries).filter(id=>matchesCategory(id,cat)).length)}
   let n=0,focus=null;
   for(const [id,name] of Object.entries(entries)){
-   if(!matchesCategory(id,selectedCategory)||!(name+' '+(descriptions[id]||'')+' '+categories[id]+' '+(categories[id]==='Klassenmanagement'?'Klassenführung':'')).toLocaleLowerCase('de').includes(q))continue;
+   if(!matchesCategory(id,selectedCategory)||!(name+' '+(sourceById.get(id)?.detail||descriptions[id]||'')+' '+categories[id]+' '+(categories[id]==='Klassenmanagement'?'Klassenführung':'')).toLocaleLowerCase('de').includes(q))continue;
    n++;const card=make('article','mzw-lib-card');card.dataset.tone=tones[categories[id]]||'math';
    const addBtn=button(card,'',()=>launch(id),'mzw-lib-add');addBtn.setAttribute('aria-label',name+' zur Tafel hinzufügen');
-   const preview=make('div','mzw-lib-preview');preview.append(libraryPreview(id));const meta=make('div','mzw-lib-meta');meta.append(make('span','mzw-lib-tag',(categories[id]==='Klassenmanagement'?'Klassenführung':categories[id])+' · Werkzeug'));addBtn.append(preview,meta,make('strong','mzw-lib-name',name),make('span','mzw-lib-desc',descriptions[id]||''));
+   const source=sourceById.get(id);const preview=make('div','mzw-lib-preview');preview.append(source?sourcePreview(source):libraryPreview(id));const meta=make('div','mzw-lib-meta');meta.append(make('span','mzw-lib-tag',(categories[id]==='Klassenmanagement'?'Klassenführung':categories[id])+' · '+(source?.kind||'Werkzeug')));addBtn.append(preview,meta,make('strong','mzw-lib-name',name),make('span','mzw-lib-desc',source?.detail||descriptions[id]||''));
    const starred=favorites.includes(id);
    const star=button(card,starred?'★':'☆',()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('mathezeitWidgetFavoritesV1',JSON.stringify(favorites))}catch{}draw(id)},'mzw-lib-star');star.setAttribute('aria-pressed',String(starred));star.setAttribute('aria-label',name+(starred?' aus Favoriten entfernen':' zu Favoriten hinzufügen'));star.title=starred?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen';if(focusId===id)focus=star;
    const actions=make('div','mzw-lib-actions');card.append(actions);
    const start=button(actions,'Starten →',()=>launch(id),'mzw-lib-start');start.setAttribute('aria-label',name+' starten');
-   const plus=button(actions,'+',()=>{if(needsSetup.has(id)){launch(id);return}addFromLibrary(id);plus.textContent='✓';plus.dataset.added='true';plus.setAttribute('aria-label',name+' hinzugefügt; erneut hinzufügen');setTimeout(()=>{plus.textContent='+';delete plus.dataset.added;plus.setAttribute('aria-label',name+' hinzufügen')},1000)},'mzw-lib-plus');plus.setAttribute('aria-label',name+' hinzufügen');plus.title='Zur Tafel hinzufügen';
+   if(!source){const plus=button(actions,'+',()=>{if(needsSetup.has(id)){launch(id);return}addFromLibrary(id);plus.textContent='✓';plus.dataset.added='true';plus.setAttribute('aria-label',name+' hinzugefügt; erneut hinzufügen');setTimeout(()=>{plus.textContent='+';delete plus.dataset.added;plus.setAttribute('aria-label',name+' hinzufügen')},1000)},'mzw-lib-plus');plus.setAttribute('aria-label',name+' hinzufügen');plus.title='Zur Tafel hinzufügen';}
    grid.append(card);
   }
   count.textContent=n+' '+(n===1?'Inhalt':'Inhalte');if(!n)grid.append(make('p','mzw-lib-empty',selectedCategory==='fav'&&!q?'Noch keine Favoriten. Tippe auf den Stern einer Kachel, um sie hier zu sammeln.':'Keine passenden Inhalte gefunden.'));
   if(focusId)(focus||nav.get(selectedCategory).b).focus();
  }
- search.oninput=()=>{draw();grid.scrollTop=0};draw();if(!library.open)library.showModal();close.focus();
+ search.oninput=()=>{draw();grid.scrollTop=0};sourceRefresh=()=>{syncSource();draw()};requestSourceCatalogue();syncSource();draw();if(!library.open)library.showModal();close.focus();
 }
 const status=make('span');status.id='mzwStatus';head.insertBefore(status,modeButton);
 const quick=make('div');quick.id='mzwPhaseQuick';board.append(quick);
