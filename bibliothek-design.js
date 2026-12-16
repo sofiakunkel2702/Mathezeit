@@ -35,6 +35,14 @@ function sourcePreview(entry){
  const theme=entry.color||(entry.subject==='math'?'#9cae90':entry.subject==='german'?'#ca9c8b':entry.subject==='science'?'#d8b27e':'#c3aea3');
  function shape(tag,attrs){const node=D.createElementNS(ns,tag);for(const [k,val] of Object.entries(attrs))node.setAttribute(k,String(val));v.append(node);return node}
  shape('circle',{cx:155,cy:15,r:32,fill:theme,opacity:.22});shape('circle',{cx:15,cy:110,r:32,fill:theme,opacity:.2});
+ if(entry.id==='e:schuettelbox'||entry.key==='e:schuettelbox'){
+  shape('path',{d:'M23 45 L90 13 L157 45 V103 Q157 109 151 109 H29 Q23 109 23 103 Z',fill:'#d5dfcb',stroke:'#607b5e','stroke-width':2,'stroke-linejoin':'round'});
+  shape('path',{d:'M90 45 V109 M23 45 H157',fill:'none',stroke:'#607b5e','stroke-width':2});
+  shape('circle',{cx:90,cy:34,r:13,fill:'#fffaf2'});shape('text',{x:90,y:39,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#485e46'}).textContent='10';
+  for(let i=0;i<6;i++)shape('circle',{cx:37+(i%3)*16,cy:94-Math.floor(i/3)*17,r:6.5,fill:'#56755d'});
+  for(let i=0;i<4;i++)shape('circle',{cx:104+(i%3)*16,cy:94-Math.floor(i/3)*17,r:6.5,fill:'#56755d'});
+  return v;
+ }
  if(entry.kind==='Ordner'){
   v.replaceChildren();v.setAttribute('viewBox','0 0 210 145');v.classList.add('mzw-shared-folderart');
   shape('path',{d:'M9 29Q9 20 18 20H79L94 36H192Q201 36 201 45V127Q201 135 192 135H18Q9 135 9 127Z',fill:'#d5c7aa',stroke:'#b6a486','stroke-width':2});
