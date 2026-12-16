@@ -487,7 +487,7 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 window.addEventListener('storage',e=>{if(e.key==='mathezeitMalFontV2'||e.key==='mathezeitMalDesign')restoreBoardFont()});
 
 const sourceURL=new URL('./index.html',location.href);sourceURL.searchParams.set('mzLibraryBridge','1');sourceURL.searchParams.set('v','25');
-const directMathExercises=Object.freeze({'e:schuettelbox':'./schuettelbox/index.html?v=2','e:zehnersystem':'./zehnersystem/index.html','e:stellenwert':'./stellenwert/index.html','e:rechenstrich':'./rechenstrich/index.html','e:schrittweise_rechnen':'./schrittweise-rechnen/index.html','e:verliebte_zahlen':'./verliebte-zahlen/index.html','e:cmp_losspiel':'./losspiel/index.html','e:su_feelingsquiz':'./gefuehlsdetektive.html'});
+const directMathExercises=Object.freeze({'e:schuettelbox':'./schuettelbox/index.html?v=2','e:zehnersystem':'./zehnersystem/index.html?v=2','e:stellenwert':'./stellenwert/index.html','e:rechenstrich':'./rechenstrich/index.html','e:schrittweise_rechnen':'./schrittweise-rechnen/index.html','e:verliebte_zahlen':'./verliebte-zahlen/index.html','e:cmp_losspiel':'./losspiel/index.html','e:su_feelingsquiz':'./gefuehlsdetektive.html'});
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==sourceFrame.contentWindow||e.data?.type!=='mz-library-catalogue-v1'||!Array.isArray(e.data.entries))return;
  sourceEntries=e.data.entries.filter(x=>x&&typeof x.id==='string'&&/^[fegi]:/.test(x.id)&&typeof x.title==='string').map(x=>({id:x.id,title:x.title,icon:String(x.icon||'▧'),detail:String(x.detail||''),subject:String(x.subject||'materials'),color:/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'',kind:String(x.kind||'Material')}));
