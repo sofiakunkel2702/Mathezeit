@@ -450,13 +450,19 @@ function mzOpenFullMath(url,title,key){
  const previous=document.getElementById('mzFullMathView');if(previous)previous.remove();
  const shell=document.createElement('section');shell.id='mzFullMathView';shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label',title);shell.style.cssText='position:fixed;inset:0;z-index:30000;background:#fffefa;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);font-family:var(--font);width:100%;height:100%;';
  const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;background:#dce9cb;border-bottom:1px solid #becbb4;flex:none;';
- const oldOverflow=document.body.style.overflow;const oldFocus=document.activeElement;
- function close(){if(document.fullscreenElement&&(document.fullscreenElement===shell||shell.contains(document.fullscreenElement)))document.exitFullscreen?.().catch(()=>{});shell.remove();document.body.style.overflow=oldOverflow;document.removeEventListener('keydown',onKey);oldFocus?.focus?.()}
- function onKey(e){if(e.key==='Escape'&&!document.fullscreenElement)close()}
- const back=button('← Zurück zu Mathezeit',close);back.style.cssText='padding:7px 12px;min-height:36px;border-radius:9px;border:1px solid #aebda5;background:#fffefa;';const heading=document.createElement('strong');heading.textContent=title;
- function full(){if(document.fullscreenElement===shell){document.exitFullscreen?.().catch(()=>{});return}const result=shell.requestFullscreen?.();result?.catch?.(()=>{})}
- const expand=button('⛶ Vollbild',full);expand.style.cssText=back.style.cssText;bar.append(back,heading,expand);shell.append(bar);
- const frame=document.createElement('iframe');frame.title=title;frame.src=url;frame.allow='fullscreen';frame.allowFullscreen=true;frame.style.cssText='display:block;width:100%;flex:1;min-height:0;border:0;background:#fffefa;';shell.append(frame);document.body.append(shell);document.body.style.overflow='hidden';document.addEventListener('keydown',onKey);back.focus();full();
+ const oldOverflow=document.body.style.overflow,oldFocus=document.activeElement;
+ const currentFull=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ function exitFull(){try{const fn=document.exitFullscreen||document.webkitExitFullscreen;if(fn&&currentFull())return Promise.resolve(fn.call(document)).catch(()=>{})}catch{}return Promise.resolve()}
+ let closing=false;
+ async function close(){if(closing)return;closing=true;try{await exitFull()}finally{shell.remove();document.body.style.overflow=oldOverflow;document.removeEventListener('keydown',onKey);document.removeEventListener('fullscreenchange',sync);document.removeEventListener('webkitfullscreenchange',sync);oldFocus?.focus?.()}}
+ function onKey(e){if(e.key==='Escape'){e.preventDefault();close()}}
+ const back=button('← Zurück zu Mathezeit',close);back.style.cssText='padding:8px 14px;min-height:40px;border-radius:9px;border:1px solid #aebda5;background:#fffefa;font-weight:bold;';const heading=document.createElement('strong');heading.textContent=title;
+ function full(){if(currentFull()){exitFull();return}try{const fn=shell.requestFullscreen||shell.webkitRequestFullscreen;if(fn)Promise.resolve(fn.call(shell)).catch(()=>{})}catch{}}
+ const expand=button('⛶ Vollbild beenden',full);expand.style.cssText=back.style.cssText;bar.append(back,heading,expand);shell.append(bar);
+ const frame=document.createElement('iframe');frame.title=title;frame.src=url;frame.allow='fullscreen';frame.allowFullscreen=true;frame.style.cssText='display:block;width:100%;flex:1;min-height:0;border:0;background:#fffefa;';
+ function sync(){const label=currentFull()?'Vollbild beenden':'Vollbild';expand.textContent=label;try{const doc=frame.contentDocument;doc?.querySelectorAll('button#full,button#fullscreen,button[data-mz-fullscreen]').forEach(b=>{b.textContent=label;b.setAttribute('aria-label',label);b.title=label})}catch{}}
+ frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;if(!doc)return;doc.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b)return;const label=(b.getAttribute('aria-label')||b.textContent||'').trim();if(b.id==='full'||b.id==='fullscreen'||b.hasAttribute('data-mz-fullscreen')||/^(?:⛶\\s*)?Vollbild(?: beenden)?$/i.test(label)){e.preventDefault();e.stopImmediatePropagation();full()}else if(b.hasAttribute('data-mz-return')){e.preventDefault();e.stopImmediatePropagation();close()}},true);doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&!doc.querySelector('dialog[open]'))onKey(e)},true);sync()}catch{}});
+ shell.append(frame);document.body.append(shell);document.body.style.overflow='hidden';document.addEventListener('keydown',onKey);document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);sync();back.focus();full();
 }
 function mzOpenLosspiel(){if(!folders.some(f=>f.id==='losspiel'))return;mzOpenFullMath('./losspiel/index.html','Losspiel','e:cmp_losspiel')}
 function mzOpenLove(){if(!folders.some(f=>f.id==='verliebte_zahlen'))return;mzOpenFullMath('./verliebte-zahlen/index.html','Verliebte Zahlen','e:verliebte_zahlen')}
