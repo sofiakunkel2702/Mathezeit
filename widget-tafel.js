@@ -11,7 +11,7 @@ const catalog={text:'Text / Überschrift',tasks:'Arbeitsauftrag',timer:'Timer',p
 const phaseList=[['single','Einzelarbeit','Mucksmäuschen','Ich arbeite allein und ganz leise.'],['partner','Partnerarbeit','Partnerpandas','Wir arbeiten zu zweit und flüstern.'],['group','Gruppenarbeit','Gruppengiraffen','Wir arbeiten zusammen und achten auf unsere Lautstärke.'],['whisper','Flüstern','Flüsterfuchs','Wir flüstern.'],['jelly','Normal sprechen','Quasselqualle','Wir dürfen in normaler Lautstärke miteinander sprechen.'],['front','Alle Augen nach vorne','Stille-Zeichen','Augen nach vorne, Ohren auf, Mund zu.'],['circle','Sitzkreis','Sitzkreis','Wir hören einander zu.'],['cinema','Kinositz','Kinositz','Wir schauen nach vorne und hören aufmerksam zu.'],['cleanup','Aufräumen','Aufräumen','Wir räumen gemeinsam auf.'],['breakfast','Frühstückspause','Frühstückspause','Wir frühstücken in Ruhe.'],['movement','Bewegungspause','Bewegungspause','Wir machen eine Bewegungspause.']];
 const noiseList=[['single','Still'],['whisper','Flüstern'],['jelly','Normal sprechen'],['front','Zuhören']];
 const defaults={text:{text:'Guten Morgen, liebe Klasse!'},tasks:{text:'Bearbeite die Aufgaben.'},timer:{minutes:5,left:300,end:0},phase:{phase:'single'},noise:{phase:'single'},day:{text:'Morgenkreis\nMathematik\nFrühstückspause\nDeutsch',done:[]},clock:{},random:{text:'',result:''},image:{url:'',alt:'Eigenes Bild'},canva:{url:''},genially:{url:''},web:{url:''},calc:{value:'0'},numberline:{max:20,mark:0},beads:{rows:[0,0,0,0,0,0,0,0,0,0]},place:{h:0,t:0,o:0},counters:{cells:Array(20).fill(0)},traffic:{light:'green'},date:{},dice:{value:1}};
-function newPage(name='Tafelseite'){return {id:uid(),name,bg:'#f7f1e6',grid:'blank',gridSize:28,widgets:[]}}
+function newPage(name='Tafelseite'){return {id:uid(),name,bg:'#f7f1e6',grid:'blank',gridSize:56,widgets:[]}}
 function read(k,fallback){try{const x=JSON.parse(localStorage.getItem(k)||'null');return x??fallback}catch{return fallback}}
 let book=read(key,null);if(!book||!Array.isArray(book.pages)||!book.pages.length)book={pages:[newPage('Meine Unterrichtstafel')],current:null};
 book.pages=book.pages.filter(p=>p&&Array.isArray(p.widgets));if(!book.pages.length)book.pages=[newPage('Meine Unterrichtstafel')];book.current=book.pages.some(p=>p.id===book.current)?book.current:book.pages[0].id;
@@ -36,7 +36,7 @@ const css=make('style');css.textContent=`
 #mzwToolbar,#mzwPages{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 12px;background:#fffefa;border-bottom:1px solid #e4dccb}
 #mzwPages button{max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mzwStage{flex:1;min-height:0;position:relative;overflow:hidden;isolation:isolate;touch-action:pan-x pan-y}
-#mzwStage.mzw-grid{background-image:linear-gradient(to right,#71856c32 1px,transparent 1px),linear-gradient(to bottom,#71856c32 1px,transparent 1px);background-size:var(--mzw-grid-size,28px) var(--mzw-grid-size,28px)}
+#mzwStage.mzw-grid{background-image:linear-gradient(to right,#71856c32 1px,transparent 1px),linear-gradient(to bottom,#71856c32 1px,transparent 1px);background-size:var(--mzw-grid-size,56px) var(--mzw-grid-size,56px)}
 #mzwStage.mzw-lines{background-image:repeating-linear-gradient(transparent 0,transparent 31px,#71856c55 32px,#71856c55 33px)}
 #mzwStage.mzw-school{background-image:repeating-linear-gradient(transparent 0,transparent 19px,#71856c40 20px,#71856c40 21px,transparent 22px,transparent 39px,#71856c70 40px,#71856c70 41px,transparent 42px,transparent 59px,#71856c40 60px,#71856c40 61px,transparent 62px,transparent 80px)}
 .mzw-widget{position:absolute;display:flex;flex-direction:column;min-width:0;min-height:0;box-sizing:border-box;border:1.5px solid #d8ddcf;border-radius:16px;background:#fffefa;box-shadow:0 3px 12px #253c251c;overflow:hidden;container-type:size}
@@ -127,16 +127,16 @@ const widgetType=selectBox(toolbar,[['','Widget auswählen …'],...Object.entri
 const addWidgetButton=button(toolbar,'＋ Widget hinzufügen',()=>{if(!edit)return;if(widgetType.value)add(widgetType.value);else{status.textContent='Bitte zuerst ein Widget im Auswahlfeld auswählen.';widgetType.focus()}},'mzw-primary');
 const bg=make('input');bg.type='color';bg.setAttribute('aria-label','Tafelhintergrund');bg.title='Tafelhintergrund';bg.oninput=()=>{page().bg=bg.value;paintBackground();scheduleSave()};toolbar.append(bg);
 const grid=selectBox(toolbar,[['blank','Ohne Linien'],['grid','Kästchen'],['lines','Linien'],['school','Grundschullineatur']],'blank',v=>{page().grid=v;paintBackground();scheduleSave()},'Lineatur');
-const gridSizeValue=v=>clamp(Math.round(Number(v)||28),12,100);
+const gridSizeValue=v=>clamp(Math.round(Number(v)||56),12,160);
 const gridSizeControls=make('div');gridSizeControls.style.cssText='display:flex;align-items:center;gap:7px;flex-wrap:wrap';toolbar.append(gridSizeControls);
 const gridSizeLabel=make('label','','Karogröße: ');gridSizeControls.append(gridSizeLabel);
-const gridSizeRange=make('input');gridSizeRange.type='range';gridSizeRange.min=12;gridSizeRange.max=100;gridSizeRange.step=1;gridSizeRange.id='mzwGridSize';gridSizeRange.style.width='140px';gridSizeRange.setAttribute('aria-label','Karogröße');gridSizeLabel.htmlFor=gridSizeRange.id;
-const gridSizeOutput=make('output','','28 px');
+const gridSizeRange=make('input');gridSizeRange.type='range';gridSizeRange.min=12;gridSizeRange.max=160;gridSizeRange.step=1;gridSizeRange.id='mzwGridSize';gridSizeRange.style.width='140px';gridSizeRange.setAttribute('aria-label','Karogröße');gridSizeLabel.htmlFor=gridSizeRange.id;
+const gridSizeOutput=make('output','','56 px');
 function setGridSize(v){page().gridSize=gridSizeValue(v);paintBackground();scheduleSave()}
-button(gridSizeControls,'−',()=>setGridSize(gridSizeValue(page().gridSize)-4)).setAttribute('aria-label','Karos verkleinern');
+button(gridSizeControls,'−',()=>setGridSize(gridSizeValue(page().gridSize)-8)).setAttribute('aria-label','Karos verkleinern');
 gridSizeControls.append(gridSizeRange,gridSizeOutput);
-button(gridSizeControls,'＋',()=>setGridSize(gridSizeValue(page().gridSize)+4)).setAttribute('aria-label','Karos vergrößern');
-button(gridSizeControls,'28 px',()=>setGridSize(28)).title='Karogröße zurücksetzen';
+button(gridSizeControls,'＋',()=>setGridSize(gridSizeValue(page().gridSize)+8)).setAttribute('aria-label','Karos vergrößern');
+button(gridSizeControls,'Standard',()=>setGridSize(56)).title='Karogröße auf 56 px zurücksetzen';button(gridSizeControls,'Groß',()=>setGridSize(84));button(gridSizeControls,'Extra groß',()=>setGridSize(112));
 gridSizeRange.oninput=()=>setGridSize(gridSizeRange.value);
 button(toolbar,'Vorlagen',()=>showTemplates());
 button(toolbar,'Speichern',()=>save());
