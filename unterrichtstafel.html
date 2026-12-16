@@ -35,7 +35,7 @@ const phaseNoise={single:'single',partner:'whisper',group:'whisper',whisper:'whi
 function getPhase(d){return phaseList.find(p=>p[0]===d.phase)||phaseList[0]}
 function getNoise(d){return noiseList.some(n=>n[0]===d.noise)?d.noise:phaseNoise[getPhase(d)[0]]}
 function changePhase(d,id){if(!phaseList.some(p=>p[0]===id)||d.phase===id)return;d.phase=id;d.noise=phaseNoise[id];delete d.phaseName;delete d.instruction;delete d.phaseImage}
-const defaults={material:{id:'',title:''},text:{text:'Guten Morgen, liebe Klasse!'},tasks:{text:'Bearbeite die Aufgaben.'},timer:{minutes:5,left:300,end:0},phase:{phase:'single',assignment:''},noise:{phase:'single'},day:{text:'Morgenkreis\nMathematik\nFrühstückspause\nDeutsch',done:[]},clock:{},random:{text:'',result:''},image:{url:'',alt:'Eigenes Bild'},canva:{url:''},genially:{url:''},web:{url:''},calc:{value:'0'},numberline:{max:20,start:0,end:20,section:false,arrows:[],mode:'board'},beads:{rows:[0,0,0,0,0,0,0,0,0,0]},place:{h:0,t:0,o:0},counters:{cells:Array(20).fill(0)},traffic:{light:'green'},date:{},dice:{value:1}};
+const defaults={material:{id:'',title:''},text:{text:'Guten Morgen, liebe Klasse!'},tasks:{text:'Bearbeite die Aufgaben.'},timer:{minutes:5,left:300,end:0},phase:{phase:'single',assignment:''},noise:{phase:'single'},day:{text:'Morgenkreis\nMathematik\nFrühstückspause\nDeutsch',done:[]},clock:{},random:{text:'',result:''},image:{url:'',alt:'Eigenes Bild'},canva:{url:''},genially:{url:''},web:{url:''},calc:{value:'0'},numberline:{max:20,start:0,end:20,section:false,arrows:[],mode:'board',ticks:'auto'},beads:{rows:[0,0,0,0,0,0,0,0,0,0]},place:{h:0,t:0,o:0},counters:{cells:Array(20).fill(0)},traffic:{light:'green'},date:{},dice:{value:1}};
 function newPage(name='Tafelseite'){return {id:uid(),name,bg:'#f7f1e6',grid:'blank',gridSize:56,widgets:[]}}
 function read(k,fallback){try{const x=JSON.parse(localStorage.getItem(k)||'null');return x??fallback}catch{return fallback}}
 let book=read(key,null);if(!book||!Array.isArray(book.pages)||!book.pages.length)book={pages:[newPage('Meine Unterrichtstafel')],current:null};
@@ -629,6 +629,7 @@ function numberlineInit(d){
  if(!Array.isArray(d.arrows))d.arrows=Number.isFinite(Number(d.mark))&&Number(d.mark)!==0?[{value:clamp(Math.round(Number(d.mark)),0,d.max),hidden:false}]:[];
  d.arrows=d.arrows.filter(a=>a&&Number.isFinite(Number(a.value))).slice(0,100).map(a=>({value:clamp(Math.round(Number(a.value)),0,1000),hidden:!!a.hidden}));
  if(!['board','guess','locate'].includes(d.mode))d.mode='board';
+ if(!['auto','tens'].includes(d.ticks))d.ticks='auto';
 }
 function renderNumberline(w,b){
  const d=w.data;numberlineInit(d);b.classList.add('mzw-numberline');
@@ -641,6 +642,7 @@ function renderNumberline(w,b){
  selectBox(sr,[['all','Ganzer Strahl'],['part','Ausschnitt']],d.section?'part':'all',v=>{d.section=v==='part';d.start=0;d.end=d.section?Math.min(max,max<=20?10:100):max;refresh()},'Darstellung');
  function numeric(parent,aria,value,min,max){const x=make('input');x.type='number';x.step=1;x.min=min;x.max=max;x.value=value;x.setAttribute('aria-label',aria);parent.append(x);return x}
  if(d.section){const a=numeric(sr,'Von',start,0,max-1),z=numeric(sr,'Bis',end,1,max);button(sr,'Anwenden',()=>{if(a.value===''||z.value===''||!a.checkValidity()||!z.checkValidity()||Number(z.value)<=Number(a.value)){z.setCustomValidity('Die Endzahl muss größer als die Startzahl sein.');z.reportValidity();z.setCustomValidity('');return}d.start=Number(a.value);d.end=Number(z.value);refresh()})}
+ sr.append(make('span','','Teilstriche:'));selectBox(sr,[['auto','Alle Teilstriche'],['tens','Nur Zehner']],d.ticks,v=>{d.ticks=v;refresh()},'Teilstriche');
  const question=make('div','mzw-nl-question'),feedback=make('div','mzw-nl-feedback');feedback.setAttribute('role','status');
  const boardMode=d.mode==='board';if(!boardMode)b.append(question);
  const ns='http://www.w3.org/2000/svg',svg=D.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 1000 185');svg.setAttribute('class','mzw-nl-svg');svg.setAttribute('aria-label','Zahlenstrahl von '+start+' bis '+end);b.append(svg);
@@ -650,7 +652,12 @@ function renderNumberline(w,b){
  shape(base,'path',{d:'M '+X0+' '+Y+' H 982 M 966 89 L 982 104 L 966 119',stroke:ink,'stroke-width':3.5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
  const major=span<=10?1:span<=20?2:span<=100?10:100,medium=major===10?5:major===100?50:0;
  const tickValues=[start];for(let v=Math.ceil(start/step)*step;v<end;v+=step)if(v>start)tickValues.push(v);tickValues.push(end);
- for(const v of tickValues){const labeled=v===start||v===end||v%major===0,mid=medium&&v%medium===0;const len=labeled?24:mid?16:9,x=xOf(v);shape(base,'line',{x1:x,x2:x,y1:Y-len,y2:Y+len,stroke:ink,'stroke-width':labeled?3.5:mid?2.5:1.6,'stroke-linecap':'round'});if(labeled){const tooNear=(v!==start&&v!==end)&&((v-start)<major*.45||(end-v)<major*.45);if(!tooNear)shape(base,'text',{x,y:153,'text-anchor':'middle','font-size':span<=20?27:25,fill:ink},v)}}
+ if(d.ticks==='tens'){
+  const labelStep=span>100?100:10;
+  for(let v=Math.ceil(start/10)*10;v<=end;v+=10){const labeled=v%labelStep===0,x=xOf(v),len=labeled?24:12;shape(base,'line',{x1:x,x2:x,y1:Y-len,y2:Y+len,stroke:ink,'stroke-width':labeled?3.5:2,'stroke-linecap':'round'});if(labeled)shape(base,'text',{x,y:153,'text-anchor':'middle','font-size':span<=20?27:25,fill:ink},v)}
+ }else{
+  for(const v of tickValues){const labeled=v===start||v===end||v%major===0,mid=medium&&v%medium===0;const len=labeled?24:mid?16:9,x=xOf(v);shape(base,'line',{x1:x,x2:x,y1:Y-len,y2:Y+len,stroke:ink,'stroke-width':labeled?3.5:mid?2.5:1.6,'stroke-linecap':'round'});if(labeled){const tooNear=(v!==start&&v!==end)&&((v-start)<major*.45||(end-v)<major*.45);if(!tooNear)shape(base,'text',{x,y:153,'text-anchor':'middle','font-size':span<=20?27:25,fill:ink},v)}}
+ }
  let target=null,answer=null,solved=false,drag=null,syncToggle=()=>{};
  function check(v){if(solved)return;answer=v;solved=v===target;feedback.textContent=solved?'Richtig! ✓':'Versuche es noch einmal.';paint()}
  function point(parent,v,label,color,idx){const g=shape(parent,'g',{transform:'translate('+xOf(v)+' 0)'});if(idx!==undefined){g.dataset.nlArrow=String(idx);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',label==='?'?'Verdeckter Pfeil – Zahl zeigen': 'Pfeil bei '+v+' – Zahl verdecken');g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.arrows[idx].hidden=!d.arrows[idx].hidden;paint();marks.querySelector('[data-nl-arrow="'+idx+'"]')?.focus();syncToggle();save()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();d.arrows[idx].value=clamp(d.arrows[idx].value+(e.key==='ArrowLeft'?-step:step),start,end);paint();marks.querySelector('[data-nl-arrow="'+idx+'"]')?.focus();save()}})}
