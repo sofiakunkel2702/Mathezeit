@@ -158,7 +158,7 @@ window.mzToolbar={entries,title:id=>{const x=config.find(x=>x.id===id),d=default
 .mz-round-meter{height:14px;display:flex;overflow:hidden;border-radius:12px;background:#e4dccb;margin:14px 0}
 </style><script>
 (function(){
-const D=document, states={}, free=new Set(['own','times','mx_tell','mx_memory','mx_resultmemory']);
+const D=document, states={}, free=new Set(['own','mx_tell','mx_memory','mx_resultmemory']);
 const make=(tag,text)=>{const a=D.createElement(tag);if(text!==undefined)a.textContent=text;return a};
 const dialog=make('dialog');dialog.id='mzRoundResult';D.body.append(dialog);
 function btn(p,label,fn,primary=false){const b=make('button',label);b.type='button';b.className=primary?'primary':'secondary';b.onclick=fn;p.append(b);return b}
@@ -243,7 +243,7 @@ function mxMemory(kind){
  const cards=shuffle(pairs.flatMap(([x,y],id)=>[{id,t:kind==='result'?x+' · '+y:plus(x,y)},{id,t:kind==='result'?String(x*y):x+' · '+y}]));
  let first=null,busy=false,found=0,tries=0;
  const area=document.createElement('div');area.className='mx-memory';const info=document.createElement('p');info.className='mx-info';info.textContent='0 von 6 Paaren · 0 Versuche';$('content').append(info,area);
- for(const c of cards){const button=document.createElement('button');button.type='button';button.className='secondary mx-card';button.textContent='?';button.setAttribute('aria-label','Verdeckte Karte');button.onclick=()=>{if(busy||button.disabled||first?.button===button)return;button.textContent=c.t;button.setAttribute('aria-label',c.t);button.classList.add('mx-revealed');if(!first){first={button,c};return}tries++;const old=first;first=null;if(old.c.id===c.id){found++;button.disabled=old.button.disabled=true;button.classList.add('mx-matched');old.button.classList.add('mx-matched');if(found===6)mxDone('Alle Paare gefunden!')}else{busy=true;setTimeout(()=>{if(!area.isConnected)return;for(const x of [button,old.button]){x.textContent='?';x.setAttribute('aria-label','Verdeckte Karte');x.classList.remove('mx-revealed')}busy=false},950)}info.textContent=found+' von 6 Paaren · '+tries+' Versuche'};area.append(button)}
+ for(const c of cards){const button=document.createElement('button');button.type='button';button.className='secondary mx-card';button.textContent='?';button.setAttribute('aria-label','Verdeckte Karte');button.onclick=()=>{if(busy||button.disabled||first?.button===button)return;button.textContent=c.t;button.setAttribute('aria-label',c.t);button.classList.add('mx-revealed');if(!first){first={button,c};return}tries++;const old=first;first=null;if(old.c.id===c.id){found++;button.disabled=old.button.disabled=true;button.classList.add('mx-matched');old.button.classList.add('mx-matched');if(found===6){mxDone('Alle Paare gefunden!');window.mzCelebrate?.()}}else{busy=true;setTimeout(()=>{if(!area.isConnected)return;for(const x of [button,old.button]){x.textContent='?';x.setAttribute('aria-label','Verdeckte Karte');x.classList.remove('mx-revealed')}busy=false},950)}info.textContent=found+' von 6 Paaren · '+tries+' Versuche'};area.append(button)}
 }
 function mxTeamPaint(){const el=$('mxTeamBar');if(el)el.innerHTML=Array.from({length:mxTeamCount},(_,i)=>'<span class="'+(mxTeamTurn===i?'mx-current':'')+'">Team '+(i+1)+': '+mxTeamScores[i]+'</span>').join('')}
 function mxOrder(items,correct,doneMessage='Die Reihenfolge stimmt!'){
