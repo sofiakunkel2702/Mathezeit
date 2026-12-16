@@ -164,6 +164,23 @@ body[data-mzw-standalone] #mzwDirectQuick{display:none!important}
 @media(max-width:1100px){#mzwLibrary .mzw-lib-layout{grid-template-columns:190px minmax(0,1fr)}#mzwLibrary .mzw-lib-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){#mzwLibrary .mzw-lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#mzwLibrary .mzw-lib-layout{grid-template-columns:160px minmax(0,1fr)}#mzwLibrary .mzw-lib-main{padding:12px 12px 0}#mzwLibrary .mzw-lib-nav{font-size:13px;padding:6px;gap:5px}}
 @media(max-width:540px){#mzwLibrary{inset:5px 5px 60px;width:calc(100vw - 10px);height:calc(100dvh - 65px);border-radius:13px}#mzwLibrary .mzw-lib-header{padding:12px 48px}#mzwLibrary .mzw-lib-layout{display:flex;flex-direction:column}#mzwLibrary .mzw-lib-sidebar{display:flex;flex:none;gap:5px;padding:7px;overflow-x:auto;border-right:0;border-bottom:1px solid #dce1d5}#mzwLibrary .mzw-lib-side-heading{display:none}#mzwLibrary .mzw-lib-nav{width:auto;white-space:nowrap;flex:none;min-height:36px;margin:0}#mzwLibrary .mzw-lib-nav-count{display:none}#mzwLibrary .mzw-lib-main{flex:1;padding:10px 9px 0}#mzwLibrary .mzw-lib-titleline h3{font-size:17px}#mzwLibrary .mzw-lib-card{padding:7px}#mzwLibrary .mzw-lib-name{font-size:14px}#mzwLibrary .mzw-lib-star{right:6px;bottom:calc(2.4em + 10px)}}
+
+#mzwLibrary .mzw-lib-card{background:#fffefa;border:1.5px solid #dce1d5;padding:10px;gap:0;box-shadow:none}
+#mzwLibrary .mzw-lib-preview{background:var(--lib-accent);border:0;aspect-ratio:1.65;border-radius:10px}
+#mzwLibrary .mzw-lib-preview svg{max-height:none;width:100%;height:100%}
+#mzwLibrary .mzw-lib-add{flex:1;gap:7px;justify-content:flex-start}
+#mzwLibrary .mzw-lib-meta{padding-right:0;min-height:0;margin-top:3px}
+#mzwLibrary .mzw-lib-tag{background:none;color:var(--lib-ink);padding:0;font-size:12px}
+#mzwLibrary .mzw-lib-name{font-size:clamp(16px,1.55vw,21px);line-height:1.2;min-height:0}
+#mzwLibrary .mzw-lib-desc{font-size:13px;color:#526455;line-height:1.35;min-height:2.7em;margin:0 0 7px}
+#mzwLibrary .mzw-lib-star{top:16px;bottom:auto;right:16px;background:#fffefaee;color:#aa822d;width:35px;height:35px;border-radius:50%;font-size:25px;z-index:1}
+#mzwLibrary .mzw-lib-star[aria-pressed=true]{color:#c49a28}
+#mzwLibrary .mzw-lib-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e6e8df;margin-top:7px;padding-top:8px}
+#mzwLibrary .mzw-lib-start{background:none;border:0;text-align:left;font-weight:bold;color:#426746;min-height:40px;padding:4px 5px}
+#mzwLibrary .mzw-lib-plus{width:42px;height:42px;flex:none;border:0;border-radius:11px;background:#dce9cb;color:#355b3d;font-size:25px;font-weight:bold;line-height:1}
+#mzwLibrary .mzw-lib-plus:hover,#mzwLibrary .mzw-lib-start:hover{background:#e8efdf;border-radius:9px}
+#mzwLibrary .mzw-lib-plus[data-added=true]{background:#426746;color:white}
+@media(max-width:540px){#mzwLibrary .mzw-lib-star{top:11px;right:11px;width:29px;height:29px;font-size:21px}#mzwLibrary .mzw-lib-desc{font-size:12px}#mzwLibrary .mzw-lib-name{font-size:15px}#mzwLibrary .mzw-lib-plus{width:37px;height:37px}}
 .mzw-math-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 #mzWidgetBoard .mzw-math-grid button{padding:5px;min-height:28px;font-size:clamp(12px,6cqw,26px)}
 .mzw-math-input{min-width:0;width:100%;text-align:center}
@@ -255,7 +272,7 @@ function libraryPreview(id){
  genially:'<rect x="26" y="20" width="128" height="80" rx="8" fill="#e8e3f3" stroke="currentColor" stroke-width="2"/><circle cx="90" cy="60" r="28" fill="#806fb3"/><path d="M83 44 L106 60 L83 76 Z" fill="white"/><path d="M124 23 V40 M115 32 H133" stroke="#c69d58" stroke-width="3"/>',
  web:'<rect x="25" y="23" width="130" height="78" rx="8" fill="white" stroke="currentColor" stroke-width="3"/><path d="M26 40 H154" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="35" cy="32" r="2"/><circle cx="42" cy="32" r="2"/><circle cx="49" cy="32" r="2"/></g><circle cx="90" cy="70" r="22" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="90" cy="70" rx="10" ry="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M68 70 H112 M73 58 H107 M73 82 H107" stroke="currentColor" stroke-width="2"/>',
  calc:'<rect x="54" y="10" width="72" height="100" rx="9" fill="#dce9cb" stroke="currentColor" stroke-width="3"/><rect x="63" y="19" width="54" height="22" rx="3" fill="white"/><text x="111" y="34" text-anchor="end" fill="currentColor" font-size="14">12</text><g fill="white">'+Array.from({length:12},(_,i)=>'<rect x="'+(63+i%3*19)+'" y="'+(48+Math.floor(i/3)*14)+'" width="15" height="10" rx="2"/>').join('')+'</g>',
- numberline:'<path d="M18 61 H163 L154 53 M163 61 L154 69" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'+Array.from({length:6},(_,i)=>'<path d="M'+(25+i*24)+' 53 v16" stroke="currentColor" stroke-width="2"/><text x="'+(25+i*24)+'" y="86" text-anchor="middle" fill="currentColor" font-size="12">'+i*2+'</text>').join('')+'<circle cx="97" cy="61" r="6" fill="#d96e62"/>',
+ numberline:'<path d="M97 22 l-9 13 h18 Z" fill="#327bc4"/><path d="M18 61 H163 L154 53 M163 61 L154 69" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'+Array.from({length:6},(_,i)=>'<path d="M'+(25+i*24)+' 53 v16" stroke="currentColor" stroke-width="2"/><text x="'+(25+i*24)+'" y="86" text-anchor="middle" fill="currentColor" font-size="12">'+i*2+'</text>').join('')+'<circle cx="97" cy="61" r="6" fill="#d96e62"/>',
  beads:'<rect x="30" y="17" width="120" height="86" rx="6" fill="white" stroke="currentColor" stroke-width="3"/>'+Array.from({length:4},(_,i)=>'<path d="M38 '+(29+i*20)+' H142" stroke="#a5ad9e" stroke-width="2"/>'+Array.from({length:10},(_,j)=>'<circle cx="'+(43+j*10.4)+'" cy="'+(29+i*20)+'" r="4.8" fill="'+(j<5?'#ce655e':'#6793bb')+'"/>').join('')).join(''),
  place:'<rect x="24" y="22" width="132" height="77" rx="5" fill="white" stroke="currentColor" stroke-width="2"/><path d="M68 22 V99 M112 22 V99 M24 49 H156" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-size="16" text-anchor="middle"><text x="46" y="40">H</text><text x="90" y="40">Z</text><text x="134" y="40">E</text><text x="46" y="80">1</text><text x="90" y="80">2</text><text x="134" y="80">5</text></g>',
  counters:Array.from({length:10},(_,i)=>'<circle cx="'+(42+i%5*24)+'" cy="'+(45+Math.floor(i/5)*30)+'" r="10" fill="'+(i<6?'#d96c65':'#668eb9')+'"/>').join(''),
@@ -277,6 +294,9 @@ function showLibrary(){
  const entries={...catalog,ruler:'Lineal',triangle:'Geodreieck',angle:'Winkel messen'};
  const categories={text:'Gestaltung',tasks:'Klassenmanagement',timer:'Zeit & Datum',phase:'Klassenmanagement',noise:'Klassenmanagement',day:'Klassenmanagement',clock:'Zeit & Datum',random:'Klassenmanagement',date:'Zeit & Datum',traffic:'Klassenmanagement',image:'Gestaltung',canva:'Präsentationen',genially:'Präsentationen',web:'Präsentationen',calc:'Mathematik',numberline:'Mathematik',beads:'Mathematik',place:'Mathematik',counters:'Mathematik',dice:'Mathematik',ruler:'Geometrie',triangle:'Geometrie',angle:'Geometrie'};
  const tones={'Mathematik':'math','Geometrie':'geometry','Zeit & Datum':'time','Klassenmanagement':'class','Gestaltung':'design','Präsentationen':'media'};
+ const descriptions={text:'Eigene Texte und Überschriften',tasks:'Aufgaben für die Klasse anzeigen',timer:'Arbeitszeit sichtbar machen',phase:'Sozialformen und Arbeitsphasen',noise:'Passende Lautstärke anzeigen',day:'Den Schultag strukturieren',clock:'Analoge Uhr anzeigen',random:'Namen oder Begriffe auslosen',date:'Das aktuelle Datum anzeigen',traffic:'Lautstärke mit einer Ampel anzeigen',image:'Eigene Bilder und Sticker einfügen',canva:'Canva-Material einbetten',genially:'Interaktive Präsentation einbetten',web:'Eine Webseite einbinden',calc:'Rechnen mit dem Taschenrechner',numberline:'Zahlen bis 10, 20, 100 oder 1000 markieren',beads:'Zahlen mit Perlen darstellen',place:'Hunderter, Zehner und Einer darstellen',counters:'Mit roten und blauen Plättchen rechnen',dice:'Digital würfeln',ruler:'Strecken zeichnen und messen',triangle:'Geraden und Winkel zeichnen',angle:'Winkel in Grad bestimmen'};
+ function launch(id){library.close();if(id==='ruler'||id==='triangle')callDraw('geometry',id);else if(id==='angle')callDraw('choose','angle');else addFromLibrary(id)}
+ const needsSetup=new Set(['text','tasks','random','image','canva','genially','web','ruler','triangle','angle']);
  let selectedCategory='all';const nav=new Map();
  sidebar.setAttribute('aria-label','Bibliothekskategorien');sidebar.append(make('div','mzw-lib-side-heading','Bibliothek'));
  for(const [id,label,icon] of groups){
@@ -293,15 +313,18 @@ function showLibrary(){
   for(const [cat,{b,count}] of nav){b.setAttribute('aria-pressed',String(cat===selectedCategory));count.textContent=String(Object.keys(entries).filter(id=>matchesCategory(id,cat)).length)}
   let n=0,focus=null;
   for(const [id,name] of Object.entries(entries)){
-   if(!matchesCategory(id,selectedCategory)||!(name+' '+categories[id]+' '+(categories[id]==='Klassenmanagement'?'Klassenführung':'')).toLocaleLowerCase('de').includes(q))continue;
+   if(!matchesCategory(id,selectedCategory)||!(name+' '+(descriptions[id]||'')+' '+categories[id]+' '+(categories[id]==='Klassenmanagement'?'Klassenführung':'')).toLocaleLowerCase('de').includes(q))continue;
    n++;const card=make('article','mzw-lib-card');card.dataset.tone=tones[categories[id]]||'math';
-   const addBtn=button(card,'',()=>{library.close();if(id==='ruler'||id==='triangle')callDraw('geometry',id);else if(id==='angle')callDraw('choose','angle');else addFromLibrary(id)},'mzw-lib-add');addBtn.setAttribute('aria-label',name+' zur Tafel hinzufügen');
-   const preview=make('div','mzw-lib-preview');preview.append(libraryPreview(id));const meta=make('div','mzw-lib-meta');meta.append(make('span','mzw-lib-tag','Werkzeug'));addBtn.append(preview,meta,make('strong','mzw-lib-name',name));
+   const addBtn=button(card,'',()=>launch(id),'mzw-lib-add');addBtn.setAttribute('aria-label',name+' zur Tafel hinzufügen');
+   const preview=make('div','mzw-lib-preview');preview.append(libraryPreview(id));const meta=make('div','mzw-lib-meta');meta.append(make('span','mzw-lib-tag',(categories[id]==='Klassenmanagement'?'Klassenführung':categories[id])+' · Werkzeug'));addBtn.append(preview,meta,make('strong','mzw-lib-name',name),make('span','mzw-lib-desc',descriptions[id]||''));
    const starred=favorites.includes(id);
-   const star=button(card,starred?'♥':'♡',()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('mathezeitWidgetFavoritesV1',JSON.stringify(favorites))}catch{}draw(id)},'mzw-lib-star');star.setAttribute('aria-pressed',String(starred));star.setAttribute('aria-label',name+(starred?' aus Favoriten entfernen':' zu Favoriten hinzufügen'));star.title=starred?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen';if(focusId===id)focus=star;
+   const star=button(card,starred?'★':'☆',()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('mathezeitWidgetFavoritesV1',JSON.stringify(favorites))}catch{}draw(id)},'mzw-lib-star');star.setAttribute('aria-pressed',String(starred));star.setAttribute('aria-label',name+(starred?' aus Favoriten entfernen':' zu Favoriten hinzufügen'));star.title=starred?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen';if(focusId===id)focus=star;
+   const actions=make('div','mzw-lib-actions');card.append(actions);
+   const start=button(actions,'Starten →',()=>launch(id),'mzw-lib-start');start.setAttribute('aria-label',name+' starten');
+   const plus=button(actions,'+',()=>{if(needsSetup.has(id)){launch(id);return}addFromLibrary(id);plus.textContent='✓';plus.dataset.added='true';plus.setAttribute('aria-label',name+' hinzugefügt; erneut hinzufügen');setTimeout(()=>{plus.textContent='+';delete plus.dataset.added;plus.setAttribute('aria-label',name+' hinzufügen')},1000)},'mzw-lib-plus');plus.setAttribute('aria-label',name+' hinzufügen');plus.title='Zur Tafel hinzufügen';
    grid.append(card);
   }
-  count.textContent=n+' '+(n===1?'Inhalt':'Inhalte');if(!n)grid.append(make('p','mzw-lib-empty',selectedCategory==='fav'&&!q?'Noch keine Favoriten. Tippe auf das Herz einer Kachel, um sie hier zu sammeln.':'Keine passenden Inhalte gefunden.'));
+  count.textContent=n+' '+(n===1?'Inhalt':'Inhalte');if(!n)grid.append(make('p','mzw-lib-empty',selectedCategory==='fav'&&!q?'Noch keine Favoriten. Tippe auf den Stern einer Kachel, um sie hier zu sammeln.':'Keine passenden Inhalte gefunden.'));
   if(focusId)(focus||nav.get(selectedCategory).b).focus();
  }
  search.oninput=()=>{draw();grid.scrollTop=0};draw();if(!library.open)library.showModal();close.focus();
