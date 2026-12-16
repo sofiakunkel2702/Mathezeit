@@ -407,6 +407,32 @@ function showCompare(m){setView('exercise');E('malInner').hidden=true;E('compare
 E('restoreFolders').onclick=()=>{if(!confirm('Gelöschte Standardordner wiederherstellen? Deine eigenen Ordner und Materialien bleiben erhalten.'))return;for(const f of defaultFolders){if(deletedFolders.has(f.id)){deletedFolders.delete(f.id);if(!folders.some(g=>g.id===f.id))folders.push({...f})}}save()};E('homeBtn').onclick=()=>setView('home');E('allMaterials').onclick=()=>showFolder('all');E('libraryBtn').onclick=()=>showFolder('all');E('libBack').onclick=()=>{const p=folders.find(f=>f.id===activeFolder)?.parent;if(p)showFolder(p);else setView('home')};E('exerciseBack').onclick=()=>showFolder(activeFolder);E('newSubfolder').onclick=()=>{const name=prompt('Wie soll der Unterordner heißen?');if(name?.trim()){folders.push({id:'f_'+uid(),name:name.trim().slice(0,60),color:colors[folders.length%colors.length],icon:'✦',parent:activeFolder==='all'?'':activeFolder});save();fillFolderSelect();drawBuilt();draw()}};E('newFolder').onclick=()=>{const name=prompt('Wie soll der neue Ordner heißen?');if(name?.trim()){folders.push({id:'f_'+uid(),name:name.trim().slice(0,60),color:colors[folders.length%colors.length],icon:'✦'});save()}};
 E('libClose').onclick=closeView;E('libAdd').onclick=()=>{closeView();E('libForm').hidden=false;E('libTitle').focus()};E('libCancel').onclick=()=>E('libForm').hidden=true;function typeChange(){const t=E('libType').value;E('libUrlField').hidden=!['embed','link'].includes(t);E('libCodeField').hidden=t!=='code';E('libFileField').hidden=!['html','image'].includes(t);E('libFile').accept=t==='image'?'image/png,image/jpeg,image/webp,image/gif':'.html,.htm,text/html';E('libUrl').disabled=!['embed','link'].includes(t);E('libCode').disabled=t!=='code';E('libNote').textContent=t==='html'?'Am besten eine eigenständige HTML-Datei ohne zusätzliche lokale Dateien.':t==='code'?'Nur Code aus vertrauenswürdigen Quellen verwenden. Skripte laufen isoliert.':t==='image'?'PNG, JPG, WebP oder GIF (bis 3 MB).':'Manche Anbieter blockieren die Einbettung. Dann stattdessen verlinken.'}E('libType').onchange=typeChange;typeChange();E('libForm').onsubmit=async ev=>{ev.preventDefault();const title=E('libTitle').value.trim(),type=E('libType').value;let data='';try{if(!title)throw Error('Bitte einen Titel eingeben.');if(['embed','link'].includes(type))data=safeURL(E('libUrl').value);else if(type==='code')data=E('libCode').value.trim();else{const f=E('libFile').files[0];if(!f)throw Error('Bitte eine Datei auswählen.');if(f.size>3000000)throw Error('Datei ist größer als 3 MB.');if(type==='html'){if(!/\.html?$/i.test(f.name))throw Error('Bitte eine HTML-Datei auswählen.');data=await f.text()}else{data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}}const x=normalize({type,title,data,folder:E('libFolder').value});if(!x)throw Error('Bitte eine gültige Datei, Adresse oder einen gültigen Code angeben.');items.push(x);syncMotifs();save();draw();E('libForm').reset();fillFolderSelect();typeChange();E('libForm').hidden=true}catch(e){status(e.message||'Material konnte nicht hinzugefügt werden.')}};
 E('libExport').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,folders,items},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='mathezeit-materialien.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};E('libImport').onchange=async()=>{try{const f=E('libImport').files[0];if(!f)return;const data=JSON.parse(await f.text());if(!Array.isArray(data.items))throw Error();const incomingFolders=Array.isArray(data.folders)?data.folders.map(normalizeFolder).filter(Boolean):[];if(confirm('Sicherung importieren? Vorhandene Inhalte bleiben erhalten; identische Inhalte werden übersprungen.')){for(const f of incomingFolders){if(!deletedFolders.has(f.id)&&!deletedFolders.has(f.parent)&&!folders.some(g=>g.id===f.id))folders.push(f)}const incoming=data.items.map(normalize);if(incoming.some(x=>!x))throw Error();let n=0;for(const x of incoming){if(items.some(y=>y.title===x.title&&y.type===x.type&&y.data===x.data))continue;if(items.some(y=>y.id===x.id))x.id=uid();items.push(x);n++}syncMotifs();save();fillFolderSelect();drawBuilt();draw();status(n+' Materialien importiert.')}}catch{status('Diese Sicherungsdatei konnte nicht gelesen werden.')}finally{E('libImport').value=''}};syncMotifs();draw();setView('home');if(new URLSearchParams(location.search).get('thema')==='mal-und-plus'&&folders.some(f=>f.id==='multiply'))showFolder('multiply');
+
+/* Same-origin catalogue bridge for the classroom board. No material files or credentials are transferred. */
+if(new URLSearchParams(location.search).get('mzLibraryBridge')==='1'&&window.parent!==window){
+ const subjectOf=id=>{let f=folders.find(x=>x.id===id),seen=new Set();while(f?.parent&&!seen.has(f.id)){seen.add(f.id);const parent=folders.find(x=>x.id===f.parent);if(!parent)break;f=parent}return f?.id||'materials'};
+ function sendCatalogue(){
+  const entries=mzCatalog().filter(e=>!e.key.startsWith('t:')).map(e=>{
+   const item=e.key.startsWith('i:')?items.find(x=>'i:'+x.id===e.key):null;
+   const folder=e.folder||(e.key==='g:genially'?'su_genially':'materials');
+   return {id:e.key,title:e.title,icon:e.icon,detail:e.detail,subject:subjectOf(folder),kind:e.key.startsWith('f:')?'Ordner':e.key.startsWith('e:')?'Übung':item?.type==='image'?'Bild':item?'Material':'Lernmaterial'};
+  });
+  window.parent.postMessage({type:'mz-library-catalogue-v1',entries},location.origin);
+ }
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==window.parent||!e.data||typeof e.data!=='object')return;
+  if(e.data.type==='mz-library-request-v1'){sendCatalogue();return}
+  if(e.data.type!=='mz-library-open-v1'||typeof e.data.id!=='string')return;
+  const entry=mzCatalog().find(x=>x.key===e.data.id&&!x.key.startsWith('t:'));
+  if(!entry)return;
+  const item=entry.key.startsWith('i:')?items.find(x=>'i:'+x.id===entry.key):null;
+  // External links are offered through the original folder, so the browser can open them on a real click.
+  if(item?.type==='link'||entry.key==='g:money-gynzy'){showFolder(entry.folder||'math_money');return}
+  entry.open();
+ });
+ sendCatalogue();
+}
+
 })();
 </script>
 <script type="text/plain" data-mz-app>
