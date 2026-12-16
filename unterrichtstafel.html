@@ -80,6 +80,16 @@ const css=make('style');css.textContent=`
 .mzw-widget.mzw-selected{outline:2px solid #71966a}
 .mzw-widget-head{display:flex;align-items:center;gap:4px;padding:5px 7px;background:#dce9cb;min-height:35px;flex:none;user-select:none;touch-action:none;cursor:grab}
 .mzw-widget-head strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+/* Gemeinsame Boho-Optik für Tafel und Materialregal. */
+#mzWidgetBoard .mzw-widget{border:1.5px solid #e1d3c1;border-radius:16px;box-shadow:0 3px 12px #59453315}
+#mzWidgetBoard .mzw-widget-head{background:#d5dfcb;border-bottom:1px solid #becbb4;color:#354b36}
+#mzWidgetBoard #mzwHeader,#mzWidgetBoard #mzwToolbar,#mzWidgetBoard #mzwPages,#mzWidgetBoard #mzwDock{background:#fffaf2;border-color:#e1d3c1}
+#mzWidgetBoard button,#mzWidgetBoard select,#mzWidgetBoard input[type=number],#mzWidgetBoard input[type=text]{border-color:#e1d3c1;border-radius:10px}
+#mzWidgetBoard .mzw-primary,#mzWidgetBoard button[aria-pressed=true]{background:#485e46;border-color:#485e46;color:white}
+#mzWidgetBoard #mzwDock button{background:#fffdf8}
+#mzWidgetBoard #mzwDock button[aria-pressed=true]{background:#485e46;color:white}
+#mzWidgetBoard .mzw-widget-head button{background:#fffdf8;color:#354b36}
+
 #mzWidgetBoard .mzw-widget-head button{min-height:27px;padding:3px 7px;font-size:12px;background:#fffefa}
 .mzw-widget-body{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:10px;overflow:auto}
 .mzw-widget-body.mzw-embed{padding:0;overflow:hidden}
@@ -229,7 +239,7 @@ body[data-mzw-standalone] #mzwDirectQuick{display:none!important}
 
 #mzwLibrary .mzw-lib-card{background:#fffefa;border:1.5px solid #dce1d5;padding:10px;gap:0;box-shadow:none}
 #mzwLibrary .mzw-lib-preview{background:var(--lib-accent);border:0;aspect-ratio:1.65;border-radius:10px}
-#mzwLibrary .mzw-lib-preview svg{max-height:none;width:100%;height:100%}
+#mzwLibrary .mzw-lib-preview svg{max-height:none;width:100%;height:100%}#mzwLibrary .mzw-lib-preview svg.mzw-shared-folderart{width:85%;max-width:210px;height:100%;font-family:var(--font)}
 #mzwLibrary .mzw-lib-add{flex:1;gap:7px;justify-content:flex-start}
 #mzwLibrary .mzw-lib-meta{padding-right:0;min-height:0;margin-top:3px}
 #mzwLibrary .mzw-lib-tag{background:none;color:var(--lib-ink);padding:0;font-size:12px}
@@ -394,7 +404,7 @@ let sourceEntries=[],sourceState='idle',sourceRefresh=null,sourceTimeout=0;
 const sourceURL=new URL('./index.html',location.href);sourceURL.searchParams.set('mzLibraryBridge','1');
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==sourceFrame.contentWindow||e.data?.type!=='mz-library-catalogue-v1'||!Array.isArray(e.data.entries))return;
- sourceEntries=e.data.entries.filter(x=>x&&typeof x.id==='string'&&/^[fegi]:/.test(x.id)&&typeof x.title==='string').map(x=>({id:x.id,title:x.title,icon:String(x.icon||'▧'),detail:String(x.detail||''),subject:String(x.subject||'materials'),kind:String(x.kind||'Material')}));
+ sourceEntries=e.data.entries.filter(x=>x&&typeof x.id==='string'&&/^[fegi]:/.test(x.id)&&typeof x.title==='string').map(x=>({id:x.id,title:x.title,icon:String(x.icon||'▧'),detail:String(x.detail||''),subject:String(x.subject||'materials'),color:/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'',kind:String(x.kind||'Material')}));
  sourceState='ready';clearTimeout(sourceTimeout);if(library.open)sourceRefresh?.();
 });
 sourceFrame.addEventListener('load',()=>{sourceFrame.contentWindow?.postMessage({type:'mz-library-request-v1'},location.origin)});
@@ -409,10 +419,17 @@ function launchSource(entry){
 }
 function sourcePreview(entry){
  const ns='http://www.w3.org/2000/svg',v=D.createElementNS(ns,'svg');v.setAttribute('viewBox','0 0 180 120');v.setAttribute('aria-hidden','true');
- const theme=entry.subject==='math'?'#9cae90':entry.subject==='german'?'#ca9c8b':entry.subject==='science'?'#d8b27e':'#c3aea3';
+ const theme=entry.color||(entry.subject==='math'?'#9cae90':entry.subject==='german'?'#ca9c8b':entry.subject==='science'?'#d8b27e':'#c3aea3');
  function shape(tag,attrs){const node=D.createElementNS(ns,tag);for(const [k,val] of Object.entries(attrs))node.setAttribute(k,String(val));v.append(node);return node}
  shape('circle',{cx:155,cy:15,r:32,fill:theme,opacity:.22});shape('circle',{cx:15,cy:110,r:32,fill:theme,opacity:.2});
- if(entry.kind==='Ordner'){shape('path',{d:'M31 34 H78 L88 44 H146 V92 H31 Z',fill:theme,stroke:'currentColor','stroke-width':2,'stroke-linejoin':'round'});shape('path',{d:'M31 51 H149 L141 95 H39 Z',fill:'#fffaf2',stroke:'currentColor','stroke-width':2,'stroke-linejoin':'round'});}
+ if(entry.kind==='Ordner'){
+  v.replaceChildren();v.setAttribute('viewBox','0 0 210 145');v.classList.add('mzw-shared-folderart');
+  shape('path',{d:'M9 29Q9 20 18 20H79L94 36H192Q201 36 201 45V127Q201 135 192 135H18Q9 135 9 127Z',fill:'#d5c7aa',stroke:'#b6a486','stroke-width':2});
+  shape('rect',{x:22,y:39,width:166,height:84,rx:8,fill:'#fffefa',stroke:'#e1d7c6'});
+  shape('path',{d:'M9 53Q9 46 18 46H192Q201 46 201 55L193 128Q192 137 183 137H27Q18 137 17 128Z',fill:theme,stroke:'#a8a38e','stroke-width':1.5});
+  shape('rect',{x:62,y:75,width:86,height:42,rx:10,fill:'#fffefa',opacity:.8});
+  shape('text',{x:105,y:103,'text-anchor':'middle','font-size':24,'font-weight':'bold',fill:'#426746'},null).textContent=entry.icon;return v;
+ }
  else if(entry.subject==='german'){shape('rect',{x:45,y:19,width:90,height:84,rx:9,fill:'#fffaf2',stroke:'currentColor','stroke-width':2});shape('path',{d:'M58 84 H122 M58 94 H109',stroke:theme,'stroke-width':3,'stroke-linecap':'round'});}
  else if(entry.subject==='math'){shape('rect',{x:31,y:24,width:118,height:75,rx:9,fill:'#fffaf2',stroke:'currentColor','stroke-width':3});shape('path',{d:'M43 88 H137',stroke:theme,'stroke-width':3,'stroke-linecap':'round'});}
  else{shape('rect',{x:40,y:20,width:100,height:82,rx:10,fill:'#fffaf2',stroke:'currentColor','stroke-width':2});}
@@ -453,7 +470,7 @@ function showLibrary(){
    if(!matchesCategory(id,selectedCategory)||!(name+' '+(sourceById.get(id)?.detail||descriptions[id]||'')+' '+categories[id]+' '+(categories[id]==='Klassenmanagement'?'Klassenführung':'')).toLocaleLowerCase('de').includes(q))continue;
    n++;const card=make('article','mzw-lib-card');card.dataset.tone=tones[categories[id]]||'math';
    const addBtn=button(card,'',()=>launch(id),'mzw-lib-add');addBtn.setAttribute('aria-label',name+' zur Tafel hinzufügen');
-   const source=sourceById.get(id);const preview=make('div','mzw-lib-preview');preview.append(source?sourcePreview(source):libraryPreview(id));const meta=make('div','mzw-lib-meta');meta.append(make('span','mzw-lib-tag',(categories[id]==='Klassenmanagement'?'Klassenführung':categories[id])+' · '+(source?.kind||'Werkzeug')));addBtn.append(preview,meta,make('strong','mzw-lib-name',name),make('span','mzw-lib-desc',source?.detail||descriptions[id]||''));
+   const source=sourceById.get(id);const preview=make('div','mzw-lib-preview');if(source?.color&&source.kind==='Ordner')preview.style.background='color-mix(in srgb,'+source.color+' 70%,#fffaf2)';preview.append(source?sourcePreview(source):libraryPreview(id));const meta=make('div','mzw-lib-meta');meta.append(make('span','mzw-lib-tag',(categories[id]==='Klassenmanagement'?'Klassenführung':categories[id])+' · '+(source?.kind||'Werkzeug')));addBtn.append(preview,meta,make('strong','mzw-lib-name',name),make('span','mzw-lib-desc',source?.detail||descriptions[id]||''));
    const starred=favorites.includes(id);
    const star=button(card,starred?'★':'☆',()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('mathezeitWidgetFavoritesV1',JSON.stringify(favorites))}catch{}draw(id)},'mzw-lib-star');star.setAttribute('aria-pressed',String(starred));star.setAttribute('aria-label',name+(starred?' aus Favoriten entfernen':' zu Favoriten hinzufügen'));star.title=starred?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen';if(focusId===id)focus=star;
    const actions=make('div','mzw-lib-actions');card.append(actions);
