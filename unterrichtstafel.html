@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#dce9cb;--ink:#293b31;--green:#426746;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script></head><body data-mzw-standalone><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#dce9cb;--ink:#293b31;--green:#426746;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script><script src="./bibliothek-design.js?v=1"></script></head><body data-mzw-standalone><style>
 #mzwDirectQuick{position:fixed;right:12px;bottom:12px;z-index:10020;max-width:calc(100vw - 24px);font:inherit;color:#293b31}
 #mzwDirectQuick summary{list-style:none;display:block;width:max-content;margin-left:auto;background:#fffefa;border:2px solid #d5dacd;border-radius:24px;padding:10px 15px;cursor:pointer;box-shadow:0 3px 14px #26352c22}
 #mzwDirectQuick summary::-webkit-details-marker{display:none}
@@ -28,14 +28,14 @@ const append=(p,...children)=>{p.append(...children);return p};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-const catalog={text:'Text / Überschrift',tasks:'Arbeitsauftrag',timer:'Timer',phase:'Sozialform',noise:'Lautstärke',day:'Tagesplan',clock:'Uhr',random:'Zufallsauswahl',image:'Bild / Sticker',canva:'Canva-Präsentation',genially:'Genially-Präsentation',web:'Webseite',calc:'Taschenrechner',numberline:'Zahlenstrahl',beads:'Rechenrahmen',place:'Stellenwerttafel',counters:'Wendeplättchen',traffic:'Lautstärke-Ampel',date:'Datum',dice:'Würfel'};
+const catalog={material:'Unterrichtsmaterial',text:'Text / Überschrift',tasks:'Arbeitsauftrag',timer:'Timer',phase:'Sozialform',noise:'Lautstärke',day:'Tagesplan',clock:'Uhr',random:'Zufallsauswahl',image:'Bild / Sticker',canva:'Canva-Präsentation',genially:'Genially-Präsentation',web:'Webseite',calc:'Taschenrechner',numberline:'Zahlenstrahl',beads:'Rechenrahmen',place:'Stellenwerttafel',counters:'Wendeplättchen',traffic:'Lautstärke-Ampel',date:'Datum',dice:'Würfel'};
 const phaseList=[['single','Einzelarbeit','Mucksmäuschen','Ich arbeite allein und ganz leise.'],['partner','Partnerarbeit','Partnerpandas','Wir arbeiten zu zweit und flüstern.'],['group','Gruppenarbeit','Gruppengiraffen','Wir arbeiten zusammen und achten auf unsere Lautstärke.'],['whisper','Flüstern','Flüsterfuchs','Wir flüstern.'],['jelly','Normal sprechen','Quasselqualle','Wir dürfen in normaler Lautstärke miteinander sprechen.'],['front','Alle Augen nach vorne','Stille-Zeichen','Augen nach vorne, Ohren auf, Mund zu.'],['circle','Sitzkreis','Sitzkreis','Wir hören einander zu.'],['cinema','Kinositz','Kinositz','Wir schauen nach vorne und hören aufmerksam zu.'],['cleanup','Aufräumen','Aufräumen','Wir räumen gemeinsam auf.'],['breakfast','Frühstückspause','Frühstückspause','Wir frühstücken in Ruhe.'],['movement','Bewegungspause','Bewegungspause','Wir machen eine Bewegungspause.']];
 const noiseList=[['single','Still'],['whisper','Flüstern'],['jelly','Normal sprechen'],['front','Zuhören']];
 const phaseNoise={single:'single',partner:'whisper',group:'whisper',whisper:'whisper',jelly:'jelly',front:'front',circle:'front',cinema:'front',cleanup:'whisper',breakfast:'whisper',movement:'whisper'};
 function getPhase(d){return phaseList.find(p=>p[0]===d.phase)||phaseList[0]}
 function getNoise(d){return noiseList.some(n=>n[0]===d.noise)?d.noise:phaseNoise[getPhase(d)[0]]}
 function changePhase(d,id){if(!phaseList.some(p=>p[0]===id)||d.phase===id)return;d.phase=id;d.noise=phaseNoise[id];delete d.phaseName;delete d.instruction;delete d.phaseImage}
-const defaults={text:{text:'Guten Morgen, liebe Klasse!'},tasks:{text:'Bearbeite die Aufgaben.'},timer:{minutes:5,left:300,end:0},phase:{phase:'single',assignment:''},noise:{phase:'single'},day:{text:'Morgenkreis\nMathematik\nFrühstückspause\nDeutsch',done:[]},clock:{},random:{text:'',result:''},image:{url:'',alt:'Eigenes Bild'},canva:{url:''},genially:{url:''},web:{url:''},calc:{value:'0'},numberline:{max:20,start:0,end:20,section:false,arrows:[],mode:'board'},beads:{rows:[0,0,0,0,0,0,0,0,0,0]},place:{h:0,t:0,o:0},counters:{cells:Array(20).fill(0)},traffic:{light:'green'},date:{},dice:{value:1}};
+const defaults={material:{id:'',title:''},text:{text:'Guten Morgen, liebe Klasse!'},tasks:{text:'Bearbeite die Aufgaben.'},timer:{minutes:5,left:300,end:0},phase:{phase:'single',assignment:''},noise:{phase:'single'},day:{text:'Morgenkreis\nMathematik\nFrühstückspause\nDeutsch',done:[]},clock:{},random:{text:'',result:''},image:{url:'',alt:'Eigenes Bild'},canva:{url:''},genially:{url:''},web:{url:''},calc:{value:'0'},numberline:{max:20,start:0,end:20,section:false,arrows:[],mode:'board'},beads:{rows:[0,0,0,0,0,0,0,0,0,0]},place:{h:0,t:0,o:0},counters:{cells:Array(20).fill(0)},traffic:{light:'green'},date:{},dice:{value:1}};
 function newPage(name='Tafelseite'){return {id:uid(),name,bg:'#f7f1e6',grid:'blank',gridSize:56,widgets:[]}}
 function read(k,fallback){try{const x=JSON.parse(localStorage.getItem(k)||'null');return x??fallback}catch{return fallback}}
 let book=read(key,null);if(!book||!Array.isArray(book.pages)||!book.pages.length)book={pages:[newPage('Meine Unterrichtstafel')],current:null};
@@ -340,7 +340,7 @@ const modeButton=button(head,'Präsentieren',()=>setEdit(!edit),'mzw-primary');
 button(head,'⛶ Vollbild',async()=>{try{if(D.fullscreenElement)await D.exitFullscreen();else await D.documentElement.requestFullscreen()}catch{status.textContent='Vollbild bitte im Browser einschalten.'}});
 button(head,'← Zurück zu Mathezeit',()=>{save();if(D.body.hasAttribute('data-mzw-standalone'))window.location.assign('./index.html');else close()});
 const toolbar=make('div');toolbar.id='mzwToolbar';board.append(toolbar);
-const widgetType=selectBox(toolbar,[['','Widget auswählen …'],...Object.entries(catalog)],'',()=>{},'Widget auswählen');
+const widgetType=selectBox(toolbar,[['','Widget auswählen …'],...Object.entries(catalog).filter(([id])=>id!=='material')],'',()=>{},'Widget auswählen');
 const addWidgetButton=button(toolbar,'＋ Widget hinzufügen',()=>{if(!edit)return;if(widgetType.value)add(widgetType.value);else{status.textContent='Bitte zuerst ein Widget im Auswahlfeld auswählen.';widgetType.focus()}},'mzw-primary');
 const bg=make('input');bg.type='color';bg.setAttribute('aria-label','Tafelhintergrund');bg.title='Tafelhintergrund';bg.oninput=()=>{page().bg=bg.value;paintBackground();scheduleSave()};toolbar.append(bg);
 const backgroundTypes=[['blank','Ohne Linien'],['grid','Kästchen'],['dots','Punktraster'],['lines','Linien'],['school','Grundschullineatur'],['schoolwide','Große Schreiblineatur'],['image','Eigenes Hintergrundbild']];
@@ -378,7 +378,7 @@ function navigate(delta){const n=book.pages.findIndex(p=>p.id===book.current)+de
 function addBoardPage(){const p=newPage('Tafelseite '+(book.pages.length+1));book.pages.push(p);book.current=p.id;selected=null;render();save()}
 function addFromLibrary(type){window.mzTafelTools?.choose('select');if(!edit&&['text','tasks','random','image','canva','genially','web'].includes(type))setEdit(true);add(type)}
 const library=make('dialog');library.id='mzwLibrary';D.body.append(library);
-function libraryPreview(id){
+function libraryPreview(id){if(window.mzLibraryDesign)return window.mzLibraryDesign.libraryPreview(id);
  const ns='http://www.w3.org/2000/svg';
  const v=D.createElementNS(ns,'svg');v.setAttribute('viewBox','0 0 180 120');v.setAttribute('aria-hidden','true');
  const illustrations={
@@ -415,7 +415,7 @@ const sourceShell=make('div','mzw-material-shell'),sourceHead=make('div','mzw-ma
 sourceHead.append(sourceTitle);button(sourceHead,'× Zur Tafel',()=>sourceDialog.close());
 const sourceFrame=make('iframe');sourceFrame.title='Mathezeit – Startseitenmaterial';sourceShell.append(sourceHead,sourceFrame);sourceDialog.append(sourceShell);
 let sourceEntries=[],sourceState='idle',sourceRefresh=null,sourceTimeout=0;
-const sourceURL=new URL('./index.html',location.href);sourceURL.searchParams.set('mzLibraryBridge','1');
+const sourceURL=new URL('./index.html',location.href);sourceURL.searchParams.set('mzLibraryBridge','1');sourceURL.searchParams.set('v','16');
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==sourceFrame.contentWindow||e.data?.type!=='mz-library-catalogue-v1'||!Array.isArray(e.data.entries))return;
  sourceEntries=e.data.entries.filter(x=>x&&typeof x.id==='string'&&/^[fegi]:/.test(x.id)&&typeof x.title==='string').map(x=>({id:x.id,title:x.title,icon:String(x.icon||'▧'),detail:String(x.detail||''),subject:String(x.subject||'materials'),color:/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'',kind:String(x.kind||'Material')}));
@@ -427,11 +427,14 @@ function requestSourceCatalogue(){
  sourceFrame.src=sourceURL.href;
  sourceTimeout=setTimeout(()=>{if(sourceState==='loading'){sourceState='unavailable';if(library.open)sourceRefresh?.()}},18000);
 }
+function addMaterial(entry){if(!entry||!(/^[fegi]:[\w-]+$/).test(entry.id))return;const p=page(),i=p.widgets.length;const w={id:uid(),type:'material',title:String(entry.title||'Unterrichtsmaterial').slice(0,100),x:clamp(3+(i%5)*5,0,30),y:clamp(4+(i%5)*4,0,20),w:68,h:72,color:'#fffefa',locked:false,data:{id:entry.id,title:String(entry.title||'Unterrichtsmaterial').slice(0,100)}};p.widgets.push(w);selected=w.id;renderWidgets();save()}
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='mz-library-catalogue-v1'||!Array.isArray(e.data.entries))return;for(const f of stage.querySelectorAll('iframe[data-mzw-material]')){if(f.contentWindow!==e.source||f.dataset.mzwOpened==='true')continue;const id=f.dataset.mzwMaterial;if(!e.data.entries.some(x=>x?.id===id))continue;f.dataset.mzwOpened='true';f.contentWindow.postMessage({type:'mz-library-open-v1',id},location.origin)}});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='mz-library-add-v1'||typeof e.data.id!=='string')return;const trusted=e.source===sourceFrame.contentWindow||Array.from(stage.querySelectorAll('iframe[data-mzw-material]')).some(f=>f.contentWindow===e.source);if(!trusted)return;const id=e.data.id;if(sourceDialog.open)sourceDialog.close();if(/^[fegi]:[\w-]+$/.test(id))addMaterial({id,title:e.data.title});else if(id==='ruler'||id==='triangle')callDraw('geometry',id);else if(id==='angle')callDraw('choose','angle');else if(Object.hasOwn(catalog,id)&&id!=='material')addFromLibrary(id)});
 function launchSource(entry){
  library.close();sourceTitle.textContent=entry.title;sourceDialog.showModal();
  sourceFrame.contentWindow?.postMessage({type:'mz-library-open-v1',id:entry.id},location.origin);
 }
-function sourcePreview(entry){
+function sourcePreview(entry){if(window.mzLibraryDesign)return window.mzLibraryDesign.sourcePreview(entry);
  const ns='http://www.w3.org/2000/svg',v=D.createElementNS(ns,'svg');v.setAttribute('viewBox','0 0 180 120');v.setAttribute('aria-hidden','true');
  const theme=entry.color||(entry.subject==='math'?'#9cae90':entry.subject==='german'?'#ca9c8b':entry.subject==='science'?'#d8b27e':'#c3aea3');
  function shape(tag,attrs){const node=D.createElementNS(ns,tag);for(const [k,val] of Object.entries(attrs))node.setAttribute(k,String(val));v.append(node);return node}
@@ -450,13 +453,14 @@ function sourcePreview(entry){
  const t=shape('text',{x:90,y:entry.kind==='Ordner'?79:70,'text-anchor':'middle','font-size':entry.icon.length>5?21:32,'font-weight':700,fill:'currentColor','font-family':'system-ui'});t.textContent=entry.icon.slice(0,12);return v;
 }
 function showLibrary(){
+ favorites=read('mathezeitWidgetFavoritesV1',[]);if(!Array.isArray(favorites))favorites=[];
  window.mzTafelTools?.choose('select');library.replaceChildren();library.setAttribute('aria-labelledby','mzwLibHeading');
  const shell=make('div','mzw-lib-shell');library.append(shell);
  const header=make('header','mzw-lib-header'),heading=make('h2','','📚 Bibliothek');heading.id='mzwLibHeading';header.append(heading);shell.append(header);
  const close=button(header,'×',()=>library.close(),'mzw-lib-close');close.setAttribute('aria-label','Bibliothek schließen');close.title='Schließen';
  const layout=make('div','mzw-lib-layout'),sidebar=make('aside','mzw-lib-sidebar'),main=make('section','mzw-lib-main');layout.append(sidebar,main);shell.append(layout);
  const groups=[['all','Alle Inhalte','▦'],['fav','Favoriten','♥'],['Mathematik','Mathematik','🔢'],['Deutsch','Deutsch','Aa'],['Sachunterricht','Sachunterricht','🌿'],['Meine Materialien','Meine Materialien','▣'],['Rituale','Rituale','✦'],['Geometrie','Geometrie','△'],['Zeit & Datum','Zeit & Datum','◷'],['Klassenmanagement','Klassenführung','👥'],['Gestaltung','Gestaltung','🎨'],['Präsentationen','Präsentationen','▣']];
- const entries={...catalog,ruler:'Lineal',triangle:'Geodreieck',angle:'Winkel messen'};
+ const entries={...catalog,ruler:'Lineal',triangle:'Geodreieck',angle:'Winkel messen'};delete entries.material;
  const categories={text:'Gestaltung',tasks:'Klassenmanagement',timer:'Zeit & Datum',phase:'Klassenmanagement',noise:'Klassenmanagement',day:'Klassenmanagement',clock:'Zeit & Datum',random:'Klassenmanagement',date:'Zeit & Datum',traffic:'Klassenmanagement',image:'Gestaltung',canva:'Präsentationen',genially:'Präsentationen',web:'Präsentationen',calc:'Mathematik',numberline:'Mathematik',beads:'Mathematik',place:'Mathematik',counters:'Mathematik',dice:'Mathematik',ruler:'Geometrie',triangle:'Geometrie',angle:'Geometrie'};
  const tones={'Mathematik':'math','Deutsch':'design','Sachunterricht':'class','Meine Materialien':'media','Rituale':'time','Geometrie':'geometry','Zeit & Datum':'time','Klassenmanagement':'class','Gestaltung':'design','Präsentationen':'media'};
  const descriptions={text:'Eigene Texte und Überschriften',tasks:'Aufgaben für die Klasse anzeigen',timer:'Arbeitszeit sichtbar machen',phase:'Sozialformen und Arbeitsphasen',noise:'Passende Lautstärke anzeigen',day:'Den Schultag strukturieren',clock:'Analoge Uhr anzeigen',random:'Namen oder Begriffe auslosen',date:'Das aktuelle Datum anzeigen',traffic:'Lautstärke mit einer Ampel anzeigen',image:'Eigene Bilder und Sticker einfügen',canva:'Canva-Material einbetten',genially:'Interaktive Präsentation einbetten',web:'Eine Webseite einbinden',calc:'Rechnen mit dem Taschenrechner',numberline:'Zahlenstrahl mit Pfeilen, Ausschnitten und zwei Übungsmodi',beads:'Zahlen mit Perlen darstellen',place:'Hunderter, Zehner und Einer darstellen',counters:'Mit roten und blauen Plättchen rechnen',dice:'Digital würfeln',ruler:'Strecken zeichnen und messen',triangle:'Geraden und Winkel zeichnen',angle:'Winkel in Grad bestimmen'};
@@ -489,7 +493,7 @@ function showLibrary(){
    const star=button(card,starred?'★':'☆',()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('mathezeitWidgetFavoritesV1',JSON.stringify(favorites))}catch{}draw(id)},'mzw-lib-star');star.setAttribute('aria-pressed',String(starred));star.setAttribute('aria-label',name+(starred?' aus Favoriten entfernen':' zu Favoriten hinzufügen'));star.title=starred?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen';if(focusId===id)focus=star;
    const actions=make('div','mzw-lib-actions');card.append(actions);
    const start=button(actions,'Starten →',()=>launch(id),'mzw-lib-start');start.setAttribute('aria-label',name+' starten');
-   if(!source){const plus=button(actions,'+',()=>{if(needsSetup.has(id)){launch(id);return}addFromLibrary(id);plus.textContent='✓';plus.dataset.added='true';plus.setAttribute('aria-label',name+' hinzugefügt; erneut hinzufügen');setTimeout(()=>{plus.textContent='+';delete plus.dataset.added;plus.setAttribute('aria-label',name+' hinzufügen')},1000)},'mzw-lib-plus');plus.setAttribute('aria-label',name+' hinzufügen');plus.title='Zur Tafel hinzufügen';}
+   {const plus=button(actions,'+',()=>{if(source){addMaterial(source)}else{if(needsSetup.has(id)){launch(id);return}addFromLibrary(id)}plus.textContent='✓';plus.dataset.added='true';plus.setAttribute('aria-label',name+' hinzugefügt; erneut hinzufügen');setTimeout(()=>{plus.textContent='+';delete plus.dataset.added;plus.setAttribute('aria-label',name+' hinzufügen')},1000)},'mzw-lib-plus');plus.setAttribute('aria-label',name+' hinzufügen');plus.title='Zur Tafel hinzufügen';}
    grid.append(card);
   }
   count.textContent=n+' '+(n===1?'Inhalt':'Inhalte');if(!n)grid.append(make('p','mzw-lib-empty',selectedCategory==='fav'&&!q?'Noch keine Favoriten. Tippe auf den Stern einer Kachel, um sie hier zu sammeln.':'Keine passenden Inhalte gefunden.'));
@@ -637,6 +641,8 @@ function renderMath(w,b){
  return false
 }
 function renderBody(w,b){b.replaceChildren();b.className='mzw-widget-body';const d=w.data;
+ if(w.type==='material'){if(typeof d.id!=='string'||!(/^[fegi]:[\w-]+$/).test(d.id)){b.append(make('p','','Material konnte nicht geöffnet werden.'));return}b.classList.add('mzw-embed');const f=make('iframe');f.title=w.title;f.dataset.mzwMaterial=d.id;f.allow='fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.addEventListener('load',()=>{delete f.dataset.mzwOpened;f.contentWindow?.postMessage({type:'mz-library-request-v1'},location.origin)});f.src=sourceURL.href;b.append(f);return}
+
  if(renderMath(w,b))return;
  if(w.type==='text'){b.append(make('div','mzw-words',d.text||''));return}
  if(w.type==='tasks'||w.type==='day'){const lines=String(d.text||'').split('\n').filter(x=>x.trim());const list=make('div');for(const [i,t] of lines.entries()){const label=make('label','mzw-check'),check=make('input');check.type='checkbox';check.checked=(d.done||[]).includes(i);check.onchange=()=>{const set=new Set(d.done||[]);if(check.checked)set.add(i);else set.delete(i);d.done=[...set];scheduleSave()};append(label,check,make('span','',t));list.append(label)}b.append(list);return}
@@ -687,7 +693,7 @@ function editWidget(w){if(!edit)return;selectWidget(w);editor.replaceChildren(ma
  if(typeof ResizeObserver==='function'){const timerResizeObserver=new ResizeObserver(()=>{for(const w of page().widgets){if(w.type==='timer'&&w.data?.roundView&&rects.has(w.id))layout(w,rects.get(w.id))}});timerResizeObserver.observe(stage)}
  window.mzWidgetBoard={open,close,quickAdd:(type,opts={})=>{if(!shown)open();if(!['timer','phase','noise','both'].includes(type))return;if(type==='timer'||type==='both'){const w=ensureQuickWidget('timer'),n=clamp(Number(opts.minutes)||5,1,180);if(!w.data.end){if(w.data.minutes!==n||!w.data.left){w.data.minutes=n;w.data.left=n*60}if(opts.start)w.data.end=Date.now()+w.data.left*1000}}if(type==='phase'||type==='both')changePhase(ensureQuickWidget('phase').data,phaseList.some(p=>p[0]===opts.phase)?opts.phase:'single');if(type==='noise')ensureQuickWidget('noise').data.phase=noiseList.some(p=>p[0]===opts.noise)?opts.noise:'single';showQuickWidgets()}};
 for(const b of D.querySelectorAll('[data-mzw-open]'))b.onclick=open;
-if(D.body.hasAttribute('data-mzw-standalone')){open();D.getElementById('mzwLoading')?.remove();if(D.getElementById('mzwDirectQuick'))quick.hidden=true;}
+if(D.body.hasAttribute('data-mzw-standalone')){open();D.getElementById('mzwLoading')?.remove();if(D.getElementById('mzwDirectQuick'))quick.hidden=true;const query=new URLSearchParams(location.search),id=query.get('mzAdd');if(id){query.delete('mzAdd');const title=query.get('mzTitle');query.delete('mzTitle');history.replaceState(null,'',location.pathname+(query.size?'?'+query.toString():'')+location.hash);if(/^[fegi]:[\w-]+$/.test(id))addMaterial({id,title});else if(id==='ruler'||id==='triangle')callDraw('geometry',id);else if(id==='angle')callDraw('choose','angle');else if(Object.hasOwn(catalog,id)&&id!=='material')addFromLibrary(id)}}
 })();
 
 </script><script src="./tafelwerkzeuge.js?v=20261216-1"></script></body></html>
