@@ -72,5 +72,5 @@ function mode(m){const t=m==='task';$('task-mode').hidden=!t;$('draw-mode').hidd
 $('tab-task').onclick=()=>mode('task');$('tab-draw').onclick=()=>mode('draw');$('present').onclick=()=>{let on=document.body.classList.toggle('presentation');$('present').textContent=on?'Tafelmodus beenden':'Tafelmodus';};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Vollbild wird von diesem Browser nicht unterstützt.');}catch(e){alert('Vollbild ist in diesem Browser gerade nicht verfügbar.');}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild';});$('print').onclick=()=>window.print();
 setTask(35,6,1);renderDraw();
 </script>
-<script defer src="../klassentier.js?v=1"></script>
+<script defer src="../klassentiere.js?v=1"></script><script defer src="../klassentier.js?v=2"></script>
 </body></html>

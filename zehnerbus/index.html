@@ -29,5 +29,5 @@ fields.forEach(f=>{f.oninput=()=>{f.value=f.value.replace(/\D/g,'')};f.onkeydown
 E('start').onclick=begin;E('again').onclick=begin;E('next').onclick=next;E('hint').onclick=hint;E('full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch{}};document.addEventListener('fullscreenchange',()=>E('full').textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild');
 try{const saved=JSON.parse(localStorage.getItem('mathezeitMalFontV2')||'null');if(saved?.data&&/grund[\s_-]*schrift/i.test(saved.name||'')){const font=new FontFace('Grundschrift','url('+saved.data+')');font.load().then(f=>document.fonts.add(f)).catch(()=>{})}}catch{}
 begin();
-</script><script defer src="../klassentier.js?v=1"></script>
+</script><script defer src="../klassentiere.js?v=1"></script><script defer src="../klassentier.js?v=2"></script>
 </body></html>

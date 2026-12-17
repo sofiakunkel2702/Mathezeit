@@ -68,5 +68,5 @@ $('all').onclick=()=>{if(state.hidden||round.active||collection.finished||collec
 $('full').onclick=()=>{try{const current=document.fullscreenElement||document.webkitFullscreenElement;const target=current?document:document.documentElement;const fn=current?(document.exitFullscreen||document.webkitExitFullscreen):(target.requestFullscreen||target.webkitRequestFullscreen);if(fn)Promise.resolve(fn.call(target)).catch(()=>{})}catch{}};
 (async()=>{try{const f=JSON.parse(localStorage.getItem('mathezeitMalFontV2')||'null');const d=JSON.parse(localStorage.getItem('mathezeitMalDesign')||'{}');if(f&&typeof f.data==='string'&&f.data.length<12000000&&/^data:[^,]*;base64,[A-Za-z0-9+/=\s]+$/i.test(f.data)&&(/grund[\s_-]*schrift/i.test(f.name||'')||d.font==='custom')){const face=new FontFace('MathezeitEigeneSchrift','url('+JSON.stringify(f.data)+')');await face.load();document.fonts.add(face);document.documentElement.style.setProperty('--font',"MathezeitEigeneSchrift,Grundschrift,'Grundschrift Regular',sans-serif")}}catch{}})();
 render();
-</script><script defer src="../klassentier.js?v=1"></script>
+</script><script defer src="../klassentiere.js?v=1"></script><script defer src="../klassentier.js?v=2"></script>
 </body></html>
