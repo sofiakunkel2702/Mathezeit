@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#dce9cb;--ink:#293b31;--green:#426746;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Grundschrift Regular','Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script><script src="./bibliothek-design.js?v=3"></script><script src="./erfolgsfeuerwerk.js"></script><script src="./stellenwert.js?v=1"></script><script src="./rechenrahmen.js?v=3"></script></head><body data-mzw-standalone><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#efd6ca;--ink:#49362f;--green:#9a5849;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Grundschrift Regular','Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script><script src="./bibliothek-design.js?v=3"></script><script src="./erfolgsfeuerwerk.js"></script><script src="./stellenwert.js?v=1"></script><script src="./rechenrahmen.js?v=3"></script></head><body data-mzw-standalone><style>
 #mzwDirectQuick{position:fixed;right:12px;bottom:12px;z-index:10020;max-width:calc(100vw - 24px);font:inherit;color:#293b31}
 #mzwDirectQuick summary{list-style:none;display:block;width:max-content;margin-left:auto;background:#fffefa;border:2px solid #d5dacd;border-radius:24px;padding:10px 15px;cursor:pointer;box-shadow:0 3px 14px #26352c22}
 #mzwDirectQuick summary::-webkit-details-marker{display:none}
@@ -402,6 +402,23 @@ body.mzw-solo-geometry #mzInkPanel{bottom:8px}
 #mzwEditor button,#mzwTemplateDialog button{font:inherit;border:1px solid #c9d2c2;border-radius:8px;padding:9px 12px;background:#fffefa;color:#293b31;margin:4px}
 #mzwEditor .mzw-primary,#mzwTemplateDialog .mzw-primary{background:#426746;color:white}
 @media(max-width:700px){#mzwHeader,#mzwToolbar,#mzwPages{padding:5px;gap:4px}#mzWidgetBoard button,#mzWidgetBoard select{font-size:12px;padding:5px 7px}#mzwHeader strong{width:100%}.mzw-widget-body{padding:5px}}
+/* Tonrosa: Bedienelemente der Unterrichtstafel, unabhängig von Fachfarben und Tafelhintergrund. */
+#mzWidgetBoard:not(.mzw-solo) .mzw-primary,
+#mzWidgetBoard:not(.mzw-solo) button[aria-pressed=true],
+#mzWidgetBoard:not(.mzw-solo) #mzwDock button[aria-pressed=true]{background:#9a5849;border-color:#9a5849;color:#fffefa}
+#mzWidgetBoard:not(.mzw-solo) button:hover{border-color:#b77d6e}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget.mzw-selected{outline-color:#b77d6e}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=math],
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=time]{--widget-accent:#efd6ca;--widget-ink:#884d40;--widget-line:#dcb9aa}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone] .mzw-widget-body button[aria-pressed=true],
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone] .mzw-widget-body .mzw-primary{background:var(--widget-accent);border-color:var(--widget-ink);color:var(--widget-ink)}
+#mzWidgetBoard:not(.mzw-solo) #mzwHeader,#mzWidgetBoard:not(.mzw-solo) #mzwDock,#mzWidgetBoard:not(.mzw-solo) #mzwToolbar,#mzWidgetBoard:not(.mzw-solo) #mzwPages{border-color:#dcb9aa}
+#mzwEditor .mzw-primary,#mzwTemplateDialog .mzw-primary,#mzwDirectQuick .mzw-direct-primary{background:#9a5849;color:#fffefa;border-color:#9a5849}
+#mzwBackgroundDialog button[aria-pressed=true]{background:#f4dfd6;border-color:#9a5849}
+#mzwLibrary{--boho-sage:#efd6ca;--boho-green:#884d40}
+#mzwLibrary .mzw-lib-nav[aria-pressed=true],#mzwLibrary .mzw-lib-plus{color:#884d40;border-color:#dcb9aa}
+#mzwLibrary .mzw-lib-plus:hover,#mzwLibrary .mzw-lib-start:hover{background:#f4dfd6}
+#mzwLibrary .mzw-lib-plus[data-added=true]{background:#9a5849;color:white}
 `;D.head.append(css);
 const board=make('section');board.id='mzWidgetBoard';board.hidden=true;board.setAttribute('aria-label','Meine Unterrichtstafel');D.body.append(board);
 const head=make('div');head.id='mzwHeader';board.append(head);append(head,make('strong','','Meine Unterrichtstafel'));
