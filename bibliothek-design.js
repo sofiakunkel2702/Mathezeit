@@ -35,6 +35,14 @@ function sourcePreview(entry){
  const theme=entry.color||(entry.subject==='math'?'#9cae90':entry.subject==='german'?'#ca9c8b':entry.subject==='science'?'#d8b27e':'#c3aea3');
  function shape(tag,attrs){const node=D.createElementNS(ns,tag);for(const [k,val] of Object.entries(attrs))node.setAttribute(k,String(val));v.append(node);return node}
  shape('circle',{cx:155,cy:15,r:32,fill:theme,opacity:.22});shape('circle',{cx:15,cy:110,r:32,fill:theme,opacity:.2});
+ if(entry.id==='e:blitzrechnen'||entry.key==='e:blitzrechnen'){
+  v.replaceChildren();shape('rect',{x:0,y:0,width:180,height:120,rx:11,fill:'#f2d4be'});
+  shape('circle',{cx:155,cy:12,r:32,fill:'#c97860',opacity:.22});shape('circle',{cx:12,cy:115,r:30,fill:'#c97860',opacity:.18});
+  shape('rect',{x:24,y:35,width:132,height:67,rx:13,fill:'#fffaf2',stroke:'#c98b70','stroke-width':2});
+  shape('path',{d:'M91 7 L72 37 H88 L80 60 L111 25 H94 L105 7 Z',fill:'#e5ad43',stroke:'#713625','stroke-width':2.5,'stroke-linejoin':'round'});
+  shape('text',{x:90,y:83,'text-anchor':'middle','font-size':23,'font-weight':700,fill:'#713625'}).textContent='3 + 2 = ?';
+  return v;
+ }
  if(entry.id==='e:schuettelbox'||entry.key==='e:schuettelbox'){
   shape('path',{d:'M23 45 L90 13 L157 45 V103 Q157 109 151 109 H29 Q23 109 23 103 Z',fill:'#d5dfcb',stroke:'#607b5e','stroke-width':2,'stroke-linejoin':'round'});
   shape('path',{d:'M90 45 V109 M23 45 H157',fill:'none',stroke:'#607b5e','stroke-width':2});
