@@ -6,6 +6,7 @@ const validData=x=>typeof x==='string'&&x.length<=3000000&&/^data:[^,]*;base64,[
 function validState(raw){const x=raw||{},faces={};for(const family of Object.keys(families)){faces[family]={};for(const weight of ['400','700']){const f=x.faces?.[family]?.[weight];if(f&&validData(f.data))faces[family][weight]={data:f.data,name:String(f.name||'').slice(0,200)}}}return {family:Object.hasOwn(families,x.family)?x.family:'grund',faces}}
 let revision=0,loaded=[];
 async function apply(raw=read()){
+ if(window.mzSiteFont?.refresh){document.getElementById('mzGlobalFontStyle')?.remove();return window.mzSiteFont.refresh()}
  const seq=++revision;if(!raw){for(const f of loaded)document.fonts.delete(f);loaded=[];document.getElementById('mzGlobalFontStyle')?.remove();return}
  const cfg=validState(raw),family=families[cfg.family],newFaces=[];
  for(const weight of ['400','700']){let f=cfg.faces[cfg.family][weight];if(!f&&weight==='400'){try{const old=JSON.parse(localStorage.getItem('mathezeitMalFontV2')||'null');if(validData(old?.data)&&(cfg.family==='grund'?/grund[\s_-]*schrift/i:/simple[\s_-]*print/i).test(old.name||''))f=old}catch{}}
@@ -15,7 +16,7 @@ async function apply(raw=read()){
  const stack='"'+family.name+'", '+family.local+', "Comic Sans MS", "Chalkboard SE", sans-serif';
  style.textContent=':root{--font:'+stack+' !important;--mz-global-font:'+stack+'}body,button,input,textarea,select{font-family:var(--mz-global-font)!important}svg text:not([data-preserve-font]){font-family:var(--mz-global-font)}';return loaded.length
 }
-function persist(cfg){localStorage.setItem(key,JSON.stringify(validState(cfg)))}
+function persist(cfg){localStorage.setItem(key,JSON.stringify(validState(cfg)));localStorage.setItem('mathezeitFontSourceV2',JSON.stringify('advanced'));window.mzSiteFont?.notify()}
 function fromFile(file){return new Promise((ok,no)=>{if(!file||!(/\.(otf|ttf|woff2?)$/i.test(file.name))||file.size>1500000){no(Error('Bitte eine Schriftdatei (OTF, TTF, WOFF oder WOFF2) bis 1,5 MB wählen.'));return}const r=new FileReader();r.onload=()=>ok({data:r.result,name:file.name});r.onerror=()=>no(Error('Datei konnte nicht gelesen werden.'));r.readAsDataURL(file)})}
 function el(tag,txt){const e=document.createElement(tag);if(txt)e.textContent=txt;return e}
 function mount(){const trigger=document.getElementById('mzGlobalFontSettings');if(!trigger)return;
@@ -23,7 +24,7 @@ function mount(){const trigger=document.getElementById('mzGlobalFontSettings');i
  const style=el('style');style.textContent='#mzFontDialog{font-family:var(--font);width:min(94vw,630px);max-height:90dvh;overflow:auto;box-sizing:border-box;border:1.5px solid #d8b8a8;border-radius:20px;padding:22px;background:#fffaf2;color:#51372e}#mzFontDialog::backdrop{background:#443a3155}#mzFontDialog h2{margin:0 0 8px;color:#884d40}#mzFontDialog p{margin:8px 0;line-height:1.45}#mzFontDialog button,#mzFontDialog select,#mzFontDialog input{font:inherit}#mzFontDialog button,#mzFontDialog select{padding:9px 14px;border:1px solid #d8b8a8;border-radius:12px;background:#fffdf8;color:#713625}#mzFontDialog .mz-font-primary{background:#a5543b;color:white}#mzFontDialog label{display:grid;gap:6px;margin:12px 0}#mzFontDialog input[type=file]{max-width:100%;font-size:14px}#mzFontDialog .mz-font-preview{padding:14px;border-radius:13px;border:1px solid #e4cec0;background:#f3e2d8;font-size:23px;line-height:1.5}#mzFontDialog .mz-font-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}#mzFontDialog small{color:#78655b}body[data-studio-page=exercise] #mzGlobalFontSettings{display:none!important}';document.head.append(style);
  let draft,busy=false,previewFaces=[],previewRevision=0;
  function clearPreview(){for(const f of previewFaces)document.fonts.delete(f);previewFaces=[]}
- function render(){dialog.replaceChildren();const h=el('h2','Einstellungen · Schriftart');h.id='mzFontTitle';dialog.append(h,el('p','Wähle die Schrift für Mathezeit. Du kannst beide Schriftfamilien einmal mit ihren normalen und fetten Dateien hinterlegen.'));
+ function render(){dialog.replaceChildren();const h=el('h2','Einstellungen · Grundschrift / Simple Print');h.id='mzFontTitle';dialog.append(h,el('p','Wähle die Schrift für Mathezeit. Du kannst beide Schriftfamilien einmal mit ihren normalen und fetten Dateien hinterlegen.'));
  const label=el('label','Schriftart'),select=el('select');for(const [id,f] of Object.entries(families)){const opt=el('option',f.label);opt.value=id;select.append(opt)}select.value=draft.family;label.append(select);dialog.append(label);
  const preview=el('div');preview.className='mz-font-preview';preview.append(el('div','Mathezeit · Aa Bb 123 · 7 + 5 = 12'),el('strong','Heute rechnen wir gemeinsam!'));dialog.append(preview);
  const feedback=el('p');feedback.setAttribute('role','status');
