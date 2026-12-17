@@ -3,7 +3,7 @@
 'use strict';
 const key='mathezeitKlassentierV1';
 const animals=[['otter','Otter','#a87651','#f5d6b1'],['koala','Koala','#9296a0','#e6e5e3'],['panda','Panda','#f5f1e8','#ffffff'],['parrot','Papagei','#d95642','#f9d56d'],['turtle','Schildkröte','#87a85b','#e2cf87'],['dragon','Drache','#70a76c','#f2d483'],['bear','Bär','#ab7957','#efd2a6'],['wolf','Wolf','#999b9b','#f2e5d7'],['lion','Löwe','#dca154','#fce0a4'],['dolphin','Delfin','#6799c0','#d3e7ed'],['beaver','Biber','#9c6a45','#e4c397'],['dachshund','Dackel','#563d36','#d99758'],['fox','Fuchs','#e88b48','#fff2dd'],['leopard','Leopard','#e9b65b','#fff0ca']];
-const defaults={animal:'fox',style:'watercolor',className:'',visible:true};
+const defaults={animal:'dachshund',style:'watercolor',className:'',visible:true};
 function clean(v){return {animal:animals.some(a=>a[0]===v?.animal)?v.animal:defaults.animal,style:v?.style==='3d'?'3d':'watercolor',className:typeof v?.className==='string'?v.className.slice(0,20):'',visible:v?.visible!==false}}
 let state;function read(){try{return clean(JSON.parse(localStorage.getItem(key)))}catch{return {...defaults}}}state=read();
 function art(id,style){const a=animals.find(x=>x[0]===id)||animals[12],n=a[0],c=a[2],p=a[3],dark='#533e36',d=style==='3d',fill=d?'url(#fur)':c;
