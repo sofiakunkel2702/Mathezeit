@@ -44,5 +44,5 @@ else{val.textContent=solved||revealed?decomp(counts)+' = '+fmt(total()):'Lege di
 $('feedback').textContent=msg;$('feedback').className='feedback '+kind}
 $('restart').onclick=restart;$('roundLimit').onchange=()=>{roundLimit=Number($('roundLimit').value);try{localStorage.setItem('mzBaseTenLimit',String(roundLimit))}catch{}restart()};$('full').onclick=()=>{if(D.fullscreenElement)D.exitFullscreen?.();else D.documentElement.requestFullscreen?.().catch(()=>{})};render();
 })();
-</script><script defer src="../klassentiere.js?v=1"></script><script defer src="../klassentier.js?v=2"></script>
+</script><script defer src="../klassentiere.js?v=1"></script><script defer src="../klassentier.js?v=3"></script>
 </body></html>

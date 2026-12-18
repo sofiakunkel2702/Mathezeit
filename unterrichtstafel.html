@@ -783,7 +783,7 @@ function imageCropEditor(parent,draft){const panel=make('section','mzw-image-edi
 }
 
 function renderBody(w,b){b.replaceChildren();b.className='mzw-widget-body';const d=w.data;
- if(geometryIds.includes(w.type)){b.classList.add('mzw-embed');const f=make('iframe');f.title=w.title;f.src='./unterrichtstafel.html?v=22&mzSolo='+encodeURIComponent(w.type);f.allow='fullscreen';f.allowFullscreen=true;b.append(f);return}
+ if(geometryIds.includes(w.type)){b.classList.add('mzw-embed');const f=make('iframe');f.title=w.title;f.src='./unterrichtstafel.html?v=43&mzSolo='+encodeURIComponent(w.type);f.allow='fullscreen';f.allowFullscreen=true;b.append(f);return}
 
  if(w.type==='material'){if(typeof d.id!=='string'||!(/^[fegi]:[\w-]+$/).test(d.id)){b.append(make('p','','Material konnte nicht geöffnet werden.'));return}b.classList.add('mzw-embed');const f=make('iframe');f.title=w.title;f.dataset.mzwMaterial=d.id;f.allow='fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';if(Object.hasOwn(directMathExercises,d.id)){const url=new URL(directMathExercises[d.id],location.href);url.searchParams.set('widget','1');f.src=url.href;b.append(f);return}f.addEventListener('load',()=>{delete f.dataset.mzwOpened;f.contentWindow?.postMessage({type:'mz-library-request-v1'},location.origin)});const url=new URL(sourceURL.href);url.searchParams.set('mzWidget','1');f.src=url.href;b.append(f);return}
 
@@ -859,5 +859,5 @@ function openSolo(){D.body.classList.add('mzw-solo-native');board.classList.add(
 if(D.body.hasAttribute('data-mzw-standalone')){if(soloMode)openSolo();else open();restoreBoardFont();window.mzSiteFont?.refresh();D.getElementById('mzwLoading')?.remove();if(D.getElementById('mzwDirectQuick'))quick.hidden=true;const query=new URLSearchParams(location.search),id=query.get('mzAdd');if(id&&!soloMode){query.delete('mzAdd');const title=query.get('mzTitle');query.delete('mzTitle');history.replaceState(null,'',location.pathname+(query.size?'?'+query.toString():'')+location.hash);if(/^[fegi]:[\w-]+$/.test(id))addMaterial({id,title});else if(Object.hasOwn(catalog,id)&&id!=='material')addFromLibrary(id)}}
 })();
 
-</script><script src="./tafelwerkzeuge.js?v=20261216-1"></script><script defer src="./klassentier.js?v=2"></script>
+</script><script src="./tafelwerkzeuge.js?v=20261216-1"></script><script defer src="./klassentier.js?v=3"></script>
 </body></html>
