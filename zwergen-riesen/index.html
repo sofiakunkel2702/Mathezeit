@@ -162,7 +162,7 @@ function render(){
   $("dwarfActions").hidden=!dwarfActive;$("dwarfCount").textContent=dCount+(task.s===1?" dazugelegt":" weggestrichen");$("dwarfUndo").disabled=!dwarfActive||dCount===0;
   $("giantActions").hidden=!giantActive||!bridge;$("giantCount").textContent=gCount+(task.s===1?" dazugelegt":" weggestrichen");$("giantUndo").disabled=!giantActive||gCount<=task.db;
   $("tenControls").hidden=!tensActive||bridge;$("undoTen").disabled=!tensActive||tens===0;$("addTen").disabled=!tensActive||tens>=maxTens();
-  $("ganswer").disabled=!giantActive;
+  $("ganswer").disabled=!giantActive;$("check").hidden=tensActive;
   $("opLegend").innerHTML=task.s===1?'<i class="dot b"></i>Dazugelegte Plättchen':'<i class="dot x"></i>Weggestrichene Plättchen';
   $("connection").hidden=dwarfActive||tensActive;
   if(!dwarfActive&&!tensActive){$("connA").textContent=bridge?10:tens*10;$("connALabel").textContent=bridge?"Zehnerstopp":"Zusätzliche Zehner";
@@ -176,14 +176,10 @@ function check(){
     if(dCount!==task.db){feedback("Schau noch einmal: "+(task.s===1?"Lege":"Streiche")+" genau "+task.db+" Plättchen "+(task.s===1?"dazu.":"weg."),"error");return;}
     if(readNum("danswer")!==task.dr){feedback("Zähle die übrigen Plättchen und trage das Ergebnis ein.","error");$("danswer").focus();return;}
     stage=task.bridge?"giant":"tens";gCount=dCount;$("danswer").disabled=true;
-    $("check").textContent=task.bridge?"Ergebnis prüfen":"Zehner prüfen";
+    $("check").textContent="Ergebnis prüfen";
     feedback(task.bridge?"Super! Rechne nun über die 10 weiter.":"Super! Vergleiche die Startzahlen. Wie viele Zehner hat der Elefant mehr?","success");render();if(!task.bridge)$("addTen").focus();return;
   }
-  if(stage==="tens"){
-    if(tens!==task.delta/10){feedback((tens<task.delta/10?"Du hast noch zu wenige Zehner gelegt. ":"Du hast zu viele Zehner gelegt. ")+"Vergleiche die Startzahlen der Maus und des Elefanten.","error");return;}
-    stage="giant";$("check").textContent="Ergebnis prüfen";
-    feedback("Richtig! Jetzt nutze das Ergebnis der Maus und rechne die zusätzlichen Zehner dazu.","success");render();$("ganswer").focus();return;
-  }
+  if(stage==="tens")return;
   if(task.bridge&&gCount!==task.gb){feedback("Die Elefantenaufgabe braucht insgesamt "+task.gb+" "+(task.s===1?"dazugelegte":"weggestrichene")+" Plättchen.","error");return;}
   if(readNum("ganswer")!==task.gr){feedback(task.bridge?"Überlege noch einmal: Wie viele Plättchen sind jetzt da?":"Überlege noch einmal: Wie kannst du das Mausergebnis und die zusätzlichen Zehner nutzen?","error");$("ganswer").focus();return;}
   stage="done";solved++;$("ganswer").disabled=true;$("check").textContent=round===9?"Ergebnis anzeigen":"Nächste Aufgabe";
@@ -191,7 +187,17 @@ function check(){
 }
 function reset(){range=Number($("range").value);round=0;solved=0;previous="";$("game").classList.remove("hidden");$("complete").classList.add("hidden");begin();}
 $("check").addEventListener("click",check);
-$("addTen").addEventListener("click",()=>{if(stage!=="tens"||task.bridge||tens>=maxTens())return;tens++;render();feedback("Vergleiche die Startzahlen und prüfe, ob du genug Zehner gelegt hast.");});
+$("addTen").addEventListener("click",()=>{
+  if(stage!=="tens"||task.bridge||tens>=maxTens())return;
+  tens++;
+  if(tens===task.delta/10){
+    stage="giant";$("check").textContent="Ergebnis prüfen";
+    feedback("Richtig! Jetzt nutze das Ergebnis der Maus und rechne die zusätzlichen Zehner dazu.","success");
+    render();$("ganswer").focus();
+  }else{
+    feedback("Vergleiche die Startzahlen. Wie viele Zehner fehlen noch?");render();
+  }
+});
 $("undoTen").addEventListener("click",()=>{if(stage==="tens"&&!task.bridge&&tens>0){tens--;render();feedback("Du kannst die Zehnerreihen wieder verändern.");}});
 $("dwarfUndo").addEventListener("click",()=>{if(stage==="dwarf"&&dCount>0){dCount--;gCount=dCount;render();feedback("Du kannst die Plättchen noch einmal verändern.");}});
 $("giantUndo").addEventListener("click",()=>{if(stage==="giant"&&task.bridge&&gCount>task.db){gCount--;render();feedback("Du kannst die Plättchen noch einmal verändern.");}});
