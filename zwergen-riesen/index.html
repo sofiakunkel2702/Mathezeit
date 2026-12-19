@@ -45,13 +45,13 @@ h1,h2,h3,p{margin:0}.wrap{max-width:1180px;margin:0 auto;padding:20px clamp(13px
 <div class="equation" aria-label="Mausaufgabe"><span class="n-first" id="da"></span><span id="ds"></span><span class="n-second" id="db"></span><span>=</span><input id="danswer" class="numinput result" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" aria-label="Ergebnis der Mausaufgabe" autocomplete="off"></div>
 </div>
 </section>
-<div class="relation" id="relation"><div class="relation-text"><span class="arrow" aria-hidden="true">↓</span><span id="relationText"></span></div><div class="changes" id="changes" aria-hidden="true"><span class="more" id="changeA"></span><span></span><span class="same" id="changeB">gleich</span><span></span><span class="more" id="changeR"></span></div></div>
-<section class="panel pending" id="giantCard">
+<div class="relation" id="relation" hidden><div class="relation-text"><span class="arrow" aria-hidden="true">↓</span><span id="relationText"></span></div><div class="changes" id="changes" aria-hidden="true"><span class="more" id="changeA"></span><span></span><span class="same" id="changeB">gleich</span><span></span><span class="more" id="changeR"></span></div></div>
+<section class="panel pending" id="giantCard" hidden>
 <div class="panel-main">
 <div class="animal-label"><div class="animal-wrap big" id="giantIcon" aria-hidden="true"></div><div><h2>Elefantenaufgabe</h2><p id="giantHint">Lege die zusätzlichen Zehner dazu.</p><span class="stage-status" id="giantStatus">Danach</span></div></div>
 <div class="field-area"><div class="field" id="giantField"><div class="extra-tens" id="extraTens"><div class="field-title"><span>Zusätzliche Zehnerreihen</span><span id="tensCountLabel"></span></div><div class="tens-board" id="tensBoard" role="group" aria-label="Zusätzlich gelegte Zehnerreihen"></div><div class="tens-placeholder" id="tensPlaceholder">Hier kommen die Zehner dazu.</div></div><div class="field-title"><span id="giantFieldLabel">Die gleiche Mausaufgabe</span><span id="giantCountLabel"></span></div><div class="base-board" id="giantBoard" role="group" aria-label="Plättchenfeld des Elefanten"></div></div>
 <div id="tenControls" class="ten-controls" hidden><button class="undo-ten" id="undoTen">− 1 Zehner</button><button class="add-ten" id="addTen">+ 1 Zehner dazulegen</button></div><div class="field-actions" id="giantActions" hidden><span class="count" id="giantCount"></span><button class="undo" id="giantUndo">1 Plättchen zurück</button></div></div>
-<div class="equation" aria-label="Elefantenaufgabe"><input id="ga" class="numinput first" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" aria-label="Erste Zahl der Elefantenaufgabe" autocomplete="off" disabled><span id="gs"></span><span class="n-second" id="gb"></span><span>=</span><input id="ganswer" class="numinput result" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" aria-label="Ergebnis der Elefantenaufgabe" autocomplete="off" disabled></div>
+<div class="equation" aria-label="Elefantenaufgabe"><span class="n-first" id="ga"></span><span id="gs"></span><span class="n-second" id="gb"></span><span>=</span><input id="ganswer" class="numinput result" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" aria-label="Ergebnis der Elefantenaufgabe" autocomplete="off" disabled></div>
 </div>
 </section>
 <div class="legend"><span><i class="dot r"></i>Rote Startplättchen</span><span id="opLegend"><i class="dot b"></i>Dazulegen</span></div>
@@ -102,14 +102,15 @@ function updateProgress(){
 function rowsForTask(){
   return Math.max(1,Math.ceil(Math.max(task.da,task.dr,task.bridge?task.gr:0)/10));
 }
+function maxTens(){return Math.floor((range-Math.max(task.da,task.dr))/10)}
 function begin(){
   task=makeTask(range,$("op").value,$("cross").value,previous);previous=[task.s,task.da,task.db,task.ga,task.gb].join(",");
   stage="dwarf";dCount=0;gCount=0;tens=0;
   $("da").textContent=task.da;$("db").textContent=task.db;$("gb").textContent=task.gb;
   $("ds").textContent=$("gs").textContent=task.s===1?"+":"−";
-  $("danswer").value="";$("ga").value=task.bridge?task.ga:"";$("ganswer").value="";
-  $("danswer").disabled=false;$("ga").disabled=true;$("ganswer").disabled=true;
-  $("check").textContent="Prüfen";feedback("Rechne zuerst die Mausaufgabe.");render();updateProgress();
+  $("danswer").value="";$("ga").textContent=task.ga;$("ganswer").value="";
+  $("danswer").disabled=false;$("ganswer").disabled=true;
+  $("check").textContent="Mausaufgabe prüfen";feedback("Rechne zuerst die Mausaufgabe.");render();updateProgress();
 }
 function renderBoard(id,a,count,editable,minCount=0){
   const board=$(id),shown=rowsForTask()*10,capacity=task.s===1?shown-a:a,fragment=document.createDocumentFragment();
@@ -135,18 +136,21 @@ function renderTens(){
   const fragment=document.createDocumentFragment();
   for(let j=0;j<tens;j++){const row=document.createElement("div");row.className="ten-row";row.setAttribute("role","img");row.setAttribute("aria-label","Zehnerreihe "+(j+1)+": zehn rote Plättchen");
     for(let i=0;i<10;i++){if(i===5){const split=document.createElement("span");split.className="split";split.setAttribute("aria-hidden","true");row.append(split)}const dot=document.createElement("span");dot.className="slot red";dot.setAttribute("aria-hidden","true");row.append(dot)}fragment.append(row);}
-  $("tensBoard").replaceChildren(fragment);$("tensCountLabel").textContent=tens+" von "+task.delta/10+" gelegt";$("tensPlaceholder").hidden=tens>0;
+  $("tensBoard").replaceChildren(fragment);$("tensCountLabel").textContent=tens+" Zehner gelegt";$("tensPlaceholder").hidden=tens>0;
 }
 function render(){
-  const dwarfActive=stage==="dwarf",giantActive=stage==="giant",done=stage==="done",bridge=task.bridge;
-  $("dwarfCard").className="panel "+(dwarfActive?"active":"correct");$("giantCard").className="panel "+(dwarfActive?"pending":giantActive?"active":"correct");
+  const dwarfActive=stage==="dwarf",tensActive=stage==="tens",giantActive=stage==="giant",done=stage==="done",bridge=task.bridge;
+  $("dwarfCard").className="panel "+(dwarfActive?"active":"correct");$("giantCard").className="panel "+(dwarfActive?"pending":tensActive||giantActive?"active":"correct");
+  $("giantCard").hidden=dwarfActive;$("relation").hidden=dwarfActive;
   $("dwarfStatus").textContent=dwarfActive?"Rechne zuerst":"Richtig!";
-  $("giantStatus").textContent=dwarfActive?"Danach":giantActive?"Jetzt bist du dran":"Richtig!";
+  $("giantStatus").textContent=tensActive?"Zehner entdecken":giantActive?"Ergebnis finden":done?"Richtig!":"Danach";
   $("dwarfHint").textContent=bridge?"Rechne zuerst bis zur 10.":task.s===1?"Lege "+task.db+" Plättchen dazu.":"Streiche "+task.db+" Plättchen weg.";
-  $("giantHint").textContent=bridge?"Von der 10 rechnest du noch "+(task.gb-task.db)+" weiter.":"Lege "+task.delta/10+(task.delta===10?" Zehner":" Zehner")+" dazu.";
+  $("giantHint").textContent=bridge?"Rechne jetzt mit der 10 weiter.":tensActive?"Wie viele Zehner musst du dazulegen?":"Nutze das Ergebnis der Maus.";
   $("relation").className="relation"+(bridge?" bridge":"");
-  $("relationText").textContent=bridge?"Erst bis zur 10, dann "+(task.gb-task.db)+" weiter":task.delta/10+(task.delta===10?" Zehner":" Zehner")+" dazu = +"+task.delta;
-  $("changeA").textContent=bridge?"gleich":"+"+task.delta;$("changeB").textContent=bridge?"+"+(task.gb-task.db):"gleich";$("changeR").textContent=bridge?(task.s===1?"+":"−")+(task.gb-task.db):"+"+task.delta;
+  $("relationText").textContent=bridge?"Erst bis zur 10, dann über die 10 weiter":tensActive?"Wie viele Zehner hat der Elefant mehr?":task.delta/10+" Zehner dazu = +"+task.delta;
+  $("changeA").textContent=bridge?"gleich":tensActive?"?":"+"+task.delta;
+  $("changeB").textContent=bridge?(done?"+"+(task.gb-task.db):"?"):"gleich";
+  $("changeR").textContent=bridge?(done?(task.s===1?"+":"−")+(task.gb-task.db):"?"):tensActive?"?":"+"+task.delta;
   $("changeA").className=bridge?"bridge-label":"more";$("changeB").className=bridge?"bridge-label":"same";$("changeR").className=bridge?"bridge-label":"more";
   $("dwarfFieldLabel").textContent=bridge?"Bis zur 10":"Maus-Plättchen";$("giantFieldLabel").textContent=bridge?"Über den Zehner weiter":"Die gleiche Mausaufgabe";
   $("dwarfCountLabel").textContent=rowsForTask()*10+" Felder";$("giantCountLabel").textContent=rowsForTask()*10+" Felder";
@@ -157,11 +161,12 @@ function render(){
   if(!bridge)renderTens();
   $("dwarfActions").hidden=!dwarfActive;$("dwarfCount").textContent=dCount+(task.s===1?" dazugelegt":" weggestrichen");$("dwarfUndo").disabled=!dwarfActive||dCount===0;
   $("giantActions").hidden=!giantActive||!bridge;$("giantCount").textContent=gCount+(task.s===1?" dazugelegt":" weggestrichen");$("giantUndo").disabled=!giantActive||gCount<=task.db;
-  $("tenControls").hidden=!giantActive||bridge;$("undoTen").disabled=!giantActive||tens===0;$("addTen").disabled=!giantActive||tens>=task.delta/10;
+  $("tenControls").hidden=!tensActive||bridge;$("undoTen").disabled=!tensActive||tens===0;$("addTen").disabled=!tensActive||tens>=maxTens();
+  $("ganswer").disabled=!giantActive;
   $("opLegend").innerHTML=task.s===1?'<i class="dot b"></i>Dazugelegte Plättchen':'<i class="dot x"></i>Weggestrichene Plättchen';
-  $("connection").hidden=dwarfActive;
-  if(!dwarfActive){$("connA").textContent=bridge?10:tens*10;$("connALabel").textContent=bridge?"Zehnerstopp":"Zusätzliche Zehner";
-    $("connB").textContent=bridge?task.gb-task.db:task.dr;$("connBLabel").textContent=bridge?"Noch weiter":"Ergebnis der Maus";
+  $("connection").hidden=dwarfActive||tensActive;
+  if(!dwarfActive&&!tensActive){$("connA").textContent=bridge?10:tens*10;$("connALabel").textContent=bridge?"Zehnerstopp":"Zusätzliche Zehner";
+    $("connB").textContent=bridge?(done?task.gb-task.db:"?"):task.dr;$("connBLabel").textContent=bridge?"Noch weiter":"Ergebnis der Maus";
     $("connSign").textContent=bridge&&task.s===-1?"−":"+";$("connR").textContent=done?task.gr:"?";}
 }
 function readNum(id){const v=$(id).value.trim();return /^\d{1,3}$/.test(v)?Number(v):null;}
@@ -170,24 +175,28 @@ function check(){
   if(stage==="dwarf"){
     if(dCount!==task.db){feedback("Schau noch einmal: "+(task.s===1?"Lege":"Streiche")+" genau "+task.db+" Plättchen "+(task.s===1?"dazu.":"weg."),"error");return;}
     if(readNum("danswer")!==task.dr){feedback("Zähle die übrigen Plättchen und trage das Ergebnis ein.","error");$("danswer").focus();return;}
-    stage="giant";gCount=dCount;$("danswer").disabled=true;$("ga").disabled=task.bridge;$("ganswer").disabled=false;
-    feedback(task.bridge?"Super! Jetzt rechne von 10 weiter.":"Super! Die Mausaufgabe bleibt gleich. Lege die zusätzlichen Zehnerreihen dazu.","success");render();return;
+    stage=task.bridge?"giant":"tens";gCount=dCount;$("danswer").disabled=true;
+    $("check").textContent=task.bridge?"Ergebnis prüfen":"Zehner prüfen";
+    feedback(task.bridge?"Super! Rechne nun über die 10 weiter.":"Super! Vergleiche die Startzahlen. Wie viele Zehner hat der Elefant mehr?","success");render();if(!task.bridge)$("addTen").focus();return;
   }
-  if(!task.bridge&&tens!==task.delta/10){feedback("Lege zuerst "+task.delta/10+(task.delta===10?" Zehnerreihe":" Zehnerreihen")+" aus je 10 roten Plättchen dazu.","error");return;}
+  if(stage==="tens"){
+    if(tens!==task.delta/10){feedback((tens<task.delta/10?"Du hast noch zu wenige Zehner gelegt. ":"Du hast zu viele Zehner gelegt. ")+"Vergleiche die Startzahlen der Maus und des Elefanten.","error");return;}
+    stage="giant";$("check").textContent="Ergebnis prüfen";
+    feedback("Richtig! Jetzt nutze das Ergebnis der Maus und rechne die zusätzlichen Zehner dazu.","success");render();$("ganswer").focus();return;
+  }
   if(task.bridge&&gCount!==task.gb){feedback("Die Elefantenaufgabe braucht insgesamt "+task.gb+" "+(task.s===1?"dazugelegte":"weggestrichene")+" Plättchen.","error");return;}
-  if(readNum("ga")!==task.ga){feedback("Welche Startzahl hat der Elefant? Rechne die zusätzlichen Zehner zur Startzahl der Maus.","error");$("ga").focus();return;}
-  if(readNum("ganswer")!==task.gr){feedback("Überlege noch einmal: Wie viele Plättchen sind jetzt da?","error");$("ganswer").focus();return;}
-  stage="done";solved++;$("ga").disabled=true;$("ganswer").disabled=true;$("check").textContent=round===9?"Ergebnis anzeigen":"Nächste Aufgabe";
+  if(readNum("ganswer")!==task.gr){feedback(task.bridge?"Überlege noch einmal: Wie viele Plättchen sind jetzt da?":"Überlege noch einmal: Wie kannst du das Mausergebnis und die zusätzlichen Zehner nutzen?","error");$("ganswer").focus();return;}
+  stage="done";solved++;$("ganswer").disabled=true;$("check").textContent=round===9?"Ergebnis anzeigen":"Nächste Aufgabe";
   feedback(task.bridge?"Richtig! Du hast den Zehner als Zwischenstopp genutzt.":"Richtig! Die Startzahl und das Ergebnis des Elefanten sind jeweils um "+task.delta+" größer.","success");render();updateProgress();
 }
 function reset(){range=Number($("range").value);round=0;solved=0;previous="";$("game").classList.remove("hidden");$("complete").classList.add("hidden");begin();}
 $("check").addEventListener("click",check);
-$("addTen").addEventListener("click",()=>{if(stage!=="giant"||task.bridge||tens>=task.delta/10)return;tens++;render();feedback(tens===task.delta/10?"Trage nun die Startzahl und das Ergebnis des Elefanten ein.":"Lege noch "+(task.delta/10-tens)+" Zehner dazu.");if(tens===task.delta/10)$("ga").focus();});
-$("undoTen").addEventListener("click",()=>{if(stage==="giant"&&!task.bridge&&tens>0){tens--;render();feedback("Du kannst die Zehnerreihen wieder verändern.");}});
+$("addTen").addEventListener("click",()=>{if(stage!=="tens"||task.bridge||tens>=maxTens())return;tens++;render();feedback("Vergleiche die Startzahlen und prüfe, ob du genug Zehner gelegt hast.");});
+$("undoTen").addEventListener("click",()=>{if(stage==="tens"&&!task.bridge&&tens>0){tens--;render();feedback("Du kannst die Zehnerreihen wieder verändern.");}});
 $("dwarfUndo").addEventListener("click",()=>{if(stage==="dwarf"&&dCount>0){dCount--;gCount=dCount;render();feedback("Du kannst die Plättchen noch einmal verändern.");}});
 $("giantUndo").addEventListener("click",()=>{if(stage==="giant"&&task.bridge&&gCount>task.db){gCount--;render();feedback("Du kannst die Plättchen noch einmal verändern.");}});
 ["range","op","cross"].forEach(id=>$(id).addEventListener("change",reset));$("restart").addEventListener("click",reset);$("again").addEventListener("click",reset);
-["danswer","ga","ganswer"].forEach(id=>{$(id).addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,3));$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check();}})});
+["danswer","ganswer"].forEach(id=>{$(id).addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,3));$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check();}})});
 try{const saved=JSON.parse(localStorage.getItem('mathezeitMalFontV2')||'null');if(saved?.data&&/grund[\s_-]*schrift/i.test(saved.name||'')){const font=new FontFace('Grundschrift','url('+saved.data+')');font.load().then(f=>document.fonts.add(f)).catch(()=>{})}}catch{}
 reset();
 </script>
