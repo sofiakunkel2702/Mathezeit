@@ -27,7 +27,7 @@
  .knowledge-layout .light-legend,.explain-row .light-legend{font-size:14px;gap:7px 12px}
  .knowledge-text .task p{font-size:16px;line-height:1.35}
 }
-/* Gut erkennbare Bild-Wortkarten für das leichte Niveau */
+/* Gut erkennbare Bild-Wortkarten für beide Niveaus */
 .wordbank .picture-word,.choices .picture-word{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;min-height:130px;min-width:120px;max-width:185px;padding:8px 10px;overflow-wrap:anywhere;line-height:1.2}
 .choices .picture-word{max-width:none;min-width:0}
 .picture-word .word-picture{display:grid;place-items:center;flex:none;width:110px;height:96px;max-width:100%;border-radius:10px;overflow:hidden;background:#fffefa}
@@ -39,4 +39,7 @@
 .match-col .word-picture{width:88px;height:78px}
 @media(max-width:600px){.wordbank .picture-word{min-width:105px;max-width:145px;font-size:16px;min-height:112px}.picture-word .word-picture{width:94px;height:80px}.match-col .word-picture{width:56px;height:56px}.match-col .picture-word{gap:5px;min-height:65px}.word-picture .emoji{font-size:37px}.match-col .word-picture .emoji{font-size:31px}}
 
-</style></head><body><header><div class="brand" id="brand">Mathezeit · Sachunterricht</div><div class="controls"><button id="back">← Übersicht</button><button id="present">⛶ Tafelmodus</button><button id="exit" hidden>Zurück zur Reihe</button></div></header><main id="app"></main><footer>Mathezeit · Unsere Sinne · Originale digitale Begleitaufgaben</footer><script src="content.js?v=1"></script><script src="diagrams.js?v=3"></script><script src="app.js?v=4"></script></body></html>
+.pupil-scene-label{position:absolute;top:8px;left:8px;background:#fffefaed;color:#293b31;border:1px solid #d5dacd;border-radius:20px;padding:4px 10px;font-size:clamp(12px,1.9vw,16px);font-weight:bold;max-width:70%;pointer-events:none}
+.pupil-controls{max-width:820px;margin:12px auto 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.pupil-controls input{width:100%;margin:0;min-width:0;accent-color:var(--green)}.pupil-controls button{white-space:nowrap}.pupil-lab>p{margin:6px 0 10px}.pupil-lab .feedback{margin:10px 0 6px}
+@media(max-width:600px){.pupil-controls{gap:7px}.pupil-controls button{font-size:15px;padding:8px}.pupil-scene-label{top:4px;left:4px;padding:3px 7px}}
+</style></head><body><header><div class="brand" id="brand">Mathezeit · Sachunterricht</div><div class="controls"><button id="back">← Übersicht</button><button id="present">⛶ Tafelmodus</button><button id="exit" hidden>Zurück zur Reihe</button></div></header><main id="app"></main><footer>Mathezeit · Unsere Sinne · Originale digitale Begleitaufgaben</footer><script src="content.js?v=1"></script><script src="diagrams.js?v=3"></script><script src="app.js?v=5"></script></body></html>
