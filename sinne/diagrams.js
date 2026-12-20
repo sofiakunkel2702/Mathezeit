@@ -1,7 +1,7 @@
 /* Original vereinfachte plastische Modelle. Koordinaten und Markierungen sind didaktisch gesetzt. */
 const DIAGRAMS={
  eye:{title:'Auge von außen',parts:[['die Pupille',360,195],['die Iris',400,165],['die Wimpern',502,130],['die Augenbraue',345,66],['das Augenlid',218,161],['die Lederhaut',475,206]]},
- 'eye-inner':{title:'Auge im Querschnitt',parts:[['die Hornhaut',162,180],['die Linse',225,180],['der Glaskörper',380,180],['die Netzhaut',488,245],['der Sehnerv',570,215]]},
+ 'eye-inner':{title:'Auge im Querschnitt',parts:[['die Hornhaut',152,143],['die Pupille',196,181],['die Linse',252,132],['der Glaskörper',382,181],['die Netzhaut',506,247],['der Sehnerv',574,219]]},
  ear:{title:'Ohr von außen',parts:[['die Ohrmuschel',402,93],['das Ohrläppchen',352,298],['der Gehörgang',344,193]]},
  'ear-inner':{title:'Ohr im Querschnitt',parts:[['die Ohrmuschel',145,100],['das Ohrläppchen',148,292],['der Gehörgang',260,185],['das Trommelfell',359,189],['die Gehörknöchelchen',408,146],['die Hörschnecke',522,208]]},
  nose:{title:'Nase von außen',parts:[['der Nasenrücken',358,82],['die Nasenspitze',360,231],['der Nasenflügel',263,238],['das Nasenloch',417,262]]},
@@ -23,10 +23,16 @@ function drawDiagram(canvas,type,opts={}){canvas.width=720;canvas.height=360;con
   for(let i=0;i<17;i++){let x=189+i*20,y=190-69*Math.sin(i/16*Math.PI);line(c,`M${x} ${y} Q${x-4} ${y-15} ${x+(i-8)*2.6} ${y-27}`,'#77503d',3)}
   plast(c,'M191 90 Q252 27 351 29 Q444 28 536 85 Q451 54 353 55 Q266 53 191 90Z',['#9e7651','#66472e','#3d2c24'],300,30,340,86,true);
  }else if(type==='eye-inner'){
+  // The cornea, iris aperture and lens are drawn separately, so light can be traced through them.
   plast(c,'M485 189 C530 175 590 184 634 204 L625 246 C566 224 532 217 478 229Z',['#ffdfaa','#e5ac65','#c98d5c'],510,175,600,255,true,'#bb9067');line(c,'M502 209 Q575 201 629 225','#f4e3b2',9);
-  ell(c,385,181,163,145,['#fffffc','#eee9db','#bdb7ad'],true);ell(c,382,181,150,132,['#f6c29d','#e09073','#bd745c']);ell(c,370,181,138,121,['#ffe3bd','#e7b997','#d49b7d']);
-  plast(c,'M220 80 Q126 116 141 190 Q135 245 220 278 Q185 234 183 180 Q184 125 220 80Z',['#c6ebf0','#7cbcc5','#508a99'],145,100,230,260,true,'#6c9ea4');ell(c,223,181,29,75,['#f8fffb','#c7e4dc','#75aca8']);
-  line(c,'M225 114 L215 144 M215 216 L225 248','#598a69',11);line(c,'M433 57 Q523 87 531 176 Q528 254 454 297','#c45649',8);line(c,'M434 69 Q510 99 519 175 Q513 246 461 280','#f8c176',4);
+  ell(c,385,181,163,145,['#fffffc','#eee9db','#bdb7ad'],true);ell(c,382,181,150,132,['#f6c29d','#e09073','#bd745c']);ell(c,372,181,138,121,['#ffe3bd','#e7b997','#d49b7d']);
+  plast(c,'M234 80 Q143 88 136 180 Q136 260 234 282 L258 245 L258 117Z',['#e8faf6','#bce2de','#92cbd1'],145,95,258,260,false);
+  plast(c,'M234 80 Q134 95 131 180 Q134 262 234 282 L229 268 Q150 245 149 180 Q150 111 229 94Z',['#d8f6f7','#8ac4cd','#5794a1'],139,85,230,280,true,'#689da5');
+  ell(c,247,181,29,71,['#fafffc','#d2ede6','#83b6b5'],true);
+  line(c,'M223 111 Q202 130 200 157 M200 205 Q202 233 223 251','#537f64',12);
+  line(c,'M433 57 Q523 87 531 176 Q528 254 454 297','#c45649',8);line(c,'M434 69 Q510 99 519 175 Q513 246 461 280','#f8c176',4);
+  if(opts.lightPath)drawLightRays(c);
+
  }else if(type==='ear'||type==='ear-inner'){
   c.save();if(type==='ear-inner'){c.translate(-100,0);c.scale(.65,1)}
   plast(c,'M340 34 C445 30 493 114 457 184 C437 224 465 248 416 304 C381 344 304 335 283 278 C267 229 263 170 269 119 C274 73 300 40 340 34Z',flesh,285,38,450,330,true,'#ad7658');
@@ -60,4 +66,93 @@ function drawDiagram(canvas,type,opts={}){canvas.width=720;canvas.height=360;con
   line(c,'M539 181 C515 204 528 250 488 279','#c99545',5);ell(c,539,181,20,13,['#fff09c','#dbab58','#b98235']);line(c,'M530 178 l18 4','#edd18a',2);
  }
  if(opts.mark){const found=DIAGRAMS[type]?.parts.find(p=>p[0]===opts.mark);if(found){c.strokeStyle='#537d4f';c.lineWidth=5;c.beginPath();c.arc(found[1],found[2],16,0,Math.PI*2);c.stroke();ell(c,found[1],found[2],5,5,['#fff','#4f7b50'])}}
+}
+
+// Light ends at the retina; only the neural signal travels along the nerve.
+function drawLightRays(c){
+ const amber='#bd790c',gold='#ffdc68',blue='#397e9e';
+ const rays=['M30 133 L141 133 L219 162 L264 164 L518 175','M30 175 L143 175 L219 175 L264 175 L518 175','M30 217 L141 217 L219 190 L264 186 L518 175'];
+ c.save();
+ for(const path of rays){line(c,path,amber,5.5);line(c,path,gold,2.8)}
+ for(const y of [133,175,217]){line(c,`M77 ${y-6} L89 ${y} L77 ${y+6}`,amber,3)}
+ const focus=new Path2D();focus.ellipse(518,175,7,7,0,0,Math.PI*2);c.fillStyle='#ffdc68';c.fill(focus);c.lineWidth=2;c.strokeStyle=amber;c.stroke(focus);
+ c.setLineDash([6,7]);line(c,'M519 184 Q523 198 529 206 Q580 201 665 235',blue,4);c.setLineDash([]);line(c,'M652 222 L667 235 L648 239',blue,4);
+ c.font='bold 18px sans-serif';c.fillStyle=amber;c.fillText('Licht',30,117);
+ c.fillStyle=blue;c.font='bold 16px sans-serif';c.fillText('Signale',578,267);c.font='15px sans-serif';c.fillText('zum Gehirn',578,286);c.restore();
+}
+
+// Vocabulary cards are independent models/details, never a full diagram with a dot.
+function drawWordPart(canvas,type,word){
+ canvas.width=720;canvas.height=360;
+ const c=canvas.getContext('2d'),g=c.createRadialGradient(350,150,55,360,195,330);g.addColorStop(0,'#fffefa');g.addColorStop(1,'#faf1e2');c.fillStyle=g;c.fillRect(0,0,720,360);
+ const shape=(d,colors=flesh)=>plast(c,d,colors,250,65,455,305,true);
+ const oval=(x,y,rx,ry,col,shadow=true)=>ell(c,x,y,rx,ry,col,shadow);
+ const teal=['#ecfcfa','#bce2df','#71aeb6'],white=['#fff','#eae9dd','#bfbcb1'],nerve=['#ffe9b2','#dab06e','#aa7849'],rose=['#ffd3c6','#ed9895','#bc5969'];
+ function iris(x,r,p){oval(x,180,r,r,['#c8d6a9','#66996d','#36594c']);for(let i=0;i<36;i++){let t=i*Math.PI/18;line(c,`M${x+(p+6)*Math.cos(t)} ${180+(p+6)*Math.sin(t)} L${x+(r-6)*Math.cos(t)} ${180+(r-6)*Math.sin(t)}`,'#36594c66',2)}oval(x,180,p,p,['#303d43','#10212a','#061014'],false)}
+ function tonguePart(){shape('M267 80 Q360 49 453 80 Q500 138 445 248 Q410 307 360 313 Q310 307 275 248 Q220 138 267 80Z',rose);line(c,'M360 90 Q346 158 360 230','#a85b67',4);for(let i=0;i<48;i++){let x=280+(i*59%160),y=100+(i*29%160);if(((x-360)/88)**2+((y-176)/98)**2<.95)oval(x,y,3,2,['#ffcec2','#d98084'],false)}}
+ word=word.replace(' (Regenbogenhaut)','');
+ if(type==='eye'||type==='eye-inner'){
+  switch(word){
+   case 'die Hornhaut':shape('M435 63 Q260 72 253 180 Q260 288 435 297 L429 273 Q292 250 286 180 Q292 110 429 87Z',teal);line(c,'M414 78 Q272 110 270 180','#f3ffff',4);break;
+   case 'die Linse':shape('M360 55 Q432 91 432 180 Q432 269 360 305 Q288 269 288 180 Q288 91 360 55Z',teal);line(c,'M352 79 Q304 131 305 174','#ffffffb0',5);break;
+   case 'die Netzhaut':shape('M267 64 Q466 53 478 181 Q470 309 267 296 L274 275 Q443 282 454 181 Q443 79 274 85Z',['#ffd6ae','#ed9374','#be5c52']);line(c,'M286 78 Q458 81 466 181 Q459 277 286 283','#ffe0a2',5);break;
+   case 'der Sehnerv':shape('M220 125 Q343 107 494 166 L479 238 Q345 180 215 198Z',nerve);for(let i=0;i<5;i++)line(c,`M227 ${137+i*11} Q348 ${126+i*11} 485 ${177+i*11}`,'#fff0c7',3);oval(220,162,20,36,['#eed9a3','#bc8f5a'],false);break;
+   case 'der Glaskörper':oval(360,180,131,121,['#fffef3','#f5e1c4','#d8b399']);oval(326,134,40,22,['#ffffffcc','#ffffff00'],false);break;
+   case 'die Iris':iris(360,122,47);break;
+   case 'die Pupille':iris(360,113,80);break;
+   case 'die Pupillenreaktion':iris(207,104,68);iris(513,104,28);break;
+   case 'die Augenbraue':shape('M190 209 Q265 103 360 106 Q461 106 533 203 Q450 158 360 155 Q255 156 190 209Z',['#b08a62','#7c5235','#493022']);for(let i=0;i<25;i++){let x=216+i*12,y=181-52*Math.sin(i/24*Math.PI);line(c,`M${x} ${y+11} q13 -23 23 -19`,'#60422e',2.5)}break;
+   case 'die Wimpern':line(c,'M210 235 Q360 153 510 235','#a66c58',12);for(let i=0;i<13;i++){let x=218+i*24,y=230-41*Math.sin(i/12*Math.PI);line(c,`M${x} ${y} Q${x+(i-6)*3} ${y-49} ${x+(i-6)*7} ${y-72}`,'#63402d',5)}break;
+   case 'das Augenlid':shape('M180 211 Q266 82 360 90 Q459 82 540 211 Q460 157 360 160 Q260 157 180 211Z',flesh);line(c,'M197 204 Q357 117 523 204','#a36b59',5);break;
+   case 'die Lederhaut':shape('M292 59 Q490 54 493 180 Q490 306 292 301 L300 277 Q469 280 469 180 Q469 80 300 83Z',white);break;
+   default:drawDiagram(canvas,type);
+  }return;
+ }
+ if(type==='ear'||type==='ear-inner'){
+  switch(word){
+   case 'die Ohrmuschel':drawDiagram(canvas,'ear');break;
+   case 'das Ohrläppchen':oval(360,185,101,91,flesh);break;
+   case 'der Gehörgang':shape('M205 119 Q364 96 507 132 L507 228 Q361 198 205 219Z',flesh);oval(205,169,32,49,['#9b6150','#5b3632','#c18a72'],false);oval(507,180,23,48,['#e2a982','#945840'],false);break;
+   case 'das Trommelfell':oval(360,180,102,126,teal);line(c,'M319 94 Q297 173 322 251','#f8ffffb0',5);break;
+   case 'die Gehörknöchelchen':line(c,'M233 128 L257 190 L289 219 M346 120 L351 196 L379 218','#9c7d56',21);line(c,'M233 128 L257 190 L289 219 M346 120 L351 196 L379 218','#f1dbaf',14);oval(229,115,23,22,nerve);oval(345,111,25,24,nerve);line(c,'M455 192 L477 135 L499 192 L455 192','#b69a68',15);line(c,'M455 192 L477 135 L499 192 L455 192','#f0d7a2',8);break;
+   case 'die Hörschnecke':oval(360,180,133,117,['#eadcf5','#b38acb','#78539b']);line(c,'M267 183 C257 76 466 80 466 184 C466 284 286 278 288 183 C290 119 422 124 422 184 C422 237 333 236 334 184','#775193',24);line(c,'M267 183 C257 76 466 80 466 184 C466 284 286 278 288 183 C290 119 422 124 422 184 C422 237 333 236 334 184','#e6c6f0',10);break;
+   default:drawDiagram(canvas,type);
+  }return;
+ }
+ if(type==='nose'||type==='nose-inner'){
+  switch(word){
+   case 'der Nasenrücken':shape('M300 55 Q360 22 420 55 Q420 158 450 250 Q360 218 270 250 Q300 158 300 55Z');break;
+   case 'die Nasenspitze':oval(360,180,124,96,flesh);oval(329,145,35,16,['#ffeddb','#ffffff00'],false);break;
+   case 'der Nasenflügel':shape('M262 233 Q250 136 341 111 Q411 91 474 175 Q421 157 385 206 Q354 268 295 255Z');break;
+   case 'das Nasenloch':oval(360,180,124,72,flesh);oval(360,180,93,43,['#936052','#54312c','#392526'],false);break;
+   case 'die Nasenhöhle':shape('M237 87 Q395 42 478 141 Q524 203 479 273 L427 252 Q449 215 410 203 Q320 234 242 197 L175 224 L186 180 Q225 154 237 87Z',rose);line(c,'M206 188 Q325 160 443 188','#a65363',10);break;
+   case 'die Riechzellen':for(let i=0;i<6;i++){let x=235+i*48;oval(x,180,14,55,['#e2edb7','#9db66c','#69904c']);for(let j=-1;j<=1;j++)line(c,`M${x} 131 l${j*9} -24`,'#568049',3);line(c,`M${x} 230 q-12 22 12 38`,'#779b60',4)}break;
+   case 'der Riechnerv':for(let i=0;i<5;i++){line(c,`M228 ${100+i*36} Q339 ${122+i*22} 385 180 Q450 122 502 180`,'#ae8548',8);line(c,`M228 ${100+i*36} Q339 ${122+i*22} 385 180 Q450 122 502 180`,'#ffe3a2',4)}break;
+   default:drawDiagram(canvas,type);
+  }return;
+ }
+ if(type==='tongue'){
+  switch(word){
+   case 'die Zunge':tonguePart();break;
+   case 'die Zungenspitze':shape('M248 90 Q360 120 472 90 Q463 263 360 290 Q257 263 248 90Z',rose);line(c,'M360 123 Q350 159 360 184','#aa5e6b',4);break;
+   case 'die Zungenrinne':shape('M245 61 Q361 85 475 61 L475 292 Q360 320 245 292Z',rose);line(c,'M360 82 Q337 169 360 277','#9e5363',13);line(c,'M355 88 Q336 169 356 270','#b86874',4);break;
+   case 'der Zungenrücken':oval(360,180,142,110,rose);for(let i=0;i<60;i++){let x=233+i*37%254,y=90+i*23%180;if(((x-360)/133)**2+((y-180)/105)**2<.94)oval(x,y,4,3,['#ffdbd2','#c96e79'],false)}break;
+   case 'die Zungenwurzel':shape('M248 259 Q201 165 274 95 Q352 42 440 92 Q521 160 472 259 Q360 228 248 259Z',rose);for(let i=0;i<9;i++)oval(275+i*21,120+Math.abs(i-4)*12,12,10,['#ffd0bf','#c66b75'],false);break;
+   case 'die Geschmacksknospen':for(let i=0;i<3;i++){let x=250+i*110;shape(`M${x} 82 Q${x-88} 162 ${x-44} 247 Q${x} 277 ${x+44} 247 Q${x+88} 162 ${x} 82Z`,rose);for(let j=-2;j<=2;j++)line(c,`M${x} 94 Q${x+j*22} 165 ${x+j*16} 235`,'#ffe1c1',5);line(c,`M${x} 252 v24`,'#c89b56',7)}break;
+   default:drawDiagram(canvas,type);
+  }return;
+ }
+ if(type==='skin'){
+  const slab=colors=>{shape('M164 121 L493 91 L556 137 L556 231 L228 263 L164 217Z',colors);plast(c,'M164 121 L493 91 L556 137 L228 167Z',colors.slice().reverse(),170,90,540,160,false)};
+  switch(word){
+   case 'die Oberhaut':shape('M164 152 L493 122 L556 165 L556 194 L228 228 L164 185Z',flesh);plast(c,'M164 152 L493 122 L556 165 L228 197Z',['#ffe3c3','#f5bc9b'],170,120,540,197,false);break;
+   case 'die Lederhaut':slab(rose);break;
+   case 'die Unterhaut':slab(['#fff1c1','#e9c578','#cba35b']);for(let i=0;i<11;i++)oval(245+i*27,231-i*2.7,14,12,['#fff0b6','#dbb86a'],false);break;
+   case 'das Haar':line(c,'M317 280 Q336 163 406 51','#61402c',17);line(c,'M315 277 Q334 163 404 51','#986c52',5);oval(315,279,13,22,['#b68b6f','#704c36']);break;
+   case 'die Schweißdrüse':line(c,'M350 237 Q299 178 354 140 Q380 115 363 60','#b66c80',9);for(let i=0;i<5;i++){c.strokeStyle='#ad5c76';c.lineWidth=9;c.beginPath();c.ellipse(350,238-i*13,57-i*6,20,0,0,Math.PI*2);c.stroke()}break;
+   case 'der Tastkörper':oval(360,170,75,100,['#fff0b1','#dbab58','#b98235']);for(let i=0;i<5;i++){c.strokeStyle='#b78438';c.lineWidth=3;c.beginPath();c.ellipse(360,170,64-i*10,86-i*13,0,0,Math.PI*2);c.stroke()}line(c,'M360 270 Q359 298 390 315','#c89b56',8);break;
+   default:drawDiagram(canvas,type);
+  }return;
+ }
+ drawDiagram(canvas,type);
 }
