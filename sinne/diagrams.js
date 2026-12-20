@@ -71,7 +71,7 @@ function drawDiagram(canvas,type,opts={}){canvas.width=720;canvas.height=360;con
 // Light ends at the retina; only the neural signal travels along the nerve.
 function drawLightRays(c){
  const amber='#bd790c',gold='#ffdc68',blue='#397e9e';
- const rays=['M30 133 L141 133 L219 162 L264 164 L518 175','M30 175 L143 175 L219 175 L264 175 L518 175','M30 217 L141 217 L219 190 L264 186 L518 175'];
+ const rays=['M30 133 L141 133 L192 166 L264 164 L518 175','M30 175 L143 175 L219 175 L264 175 L518 175','M30 217 L141 217 L192 191 L264 186 L518 175'];
  c.save();
  for(const path of rays){line(c,path,amber,5.5);line(c,path,gold,2.8)}
  for(const y of [133,175,217]){line(c,`M77 ${y-6} L89 ${y} L77 ${y+6}`,amber,3)}
