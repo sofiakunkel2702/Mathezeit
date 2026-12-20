@@ -27,4 +27,16 @@
  .knowledge-layout .light-legend,.explain-row .light-legend{font-size:14px;gap:7px 12px}
  .knowledge-text .task p{font-size:16px;line-height:1.35}
 }
-</style></head><body><header><div class="brand" id="brand">Mathezeit · Sachunterricht</div><div class="controls"><button id="back">← Übersicht</button><button id="present">⛶ Tafelmodus</button><button id="exit" hidden>Zurück zur Reihe</button></div></header><main id="app"></main><footer>Mathezeit · Unsere Sinne · Originale digitale Begleitaufgaben</footer><script src="content.js?v=1"></script><script src="diagrams.js?v=3"></script><script src="app.js?v=2"></script></body></html>
+/* Gut erkennbare Bild-Wortkarten für das leichte Niveau */
+.wordbank .picture-word,.choices .picture-word{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;min-height:130px;min-width:120px;max-width:185px;padding:8px 10px;overflow-wrap:anywhere;line-height:1.2}
+.choices .picture-word{max-width:none;min-width:0}
+.picture-word .word-picture{display:grid;place-items:center;flex:none;width:110px;height:96px;max-width:100%;border-radius:10px;overflow:hidden;background:#fffefa}
+.word-picture canvas{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+.word-picture .emoji{font-size:clamp(38px,5vw,55px);line-height:1.2;display:block}
+.optic-picture{display:block;height:100%;aspect-ratio:1;max-width:100%;background-image:url('wordcards-optik.png');background-size:400% 200%;background-repeat:no-repeat}
+.picture-word-label{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.match-col .picture-word{align-items:center;min-height:82px}
+.match-col .word-picture{width:88px;height:78px}
+@media(max-width:600px){.wordbank .picture-word{min-width:105px;max-width:145px;font-size:16px;min-height:112px}.picture-word .word-picture{width:94px;height:80px}.match-col .word-picture{width:56px;height:56px}.match-col .picture-word{gap:5px;min-height:65px}.word-picture .emoji{font-size:37px}.match-col .word-picture .emoji{font-size:31px}}
+
+</style></head><body><header><div class="brand" id="brand">Mathezeit · Sachunterricht</div><div class="controls"><button id="back">← Übersicht</button><button id="present">⛶ Tafelmodus</button><button id="exit" hidden>Zurück zur Reihe</button></div></header><main id="app"></main><footer>Mathezeit · Unsere Sinne · Originale digitale Begleitaufgaben</footer><script src="content.js?v=1"></script><script src="diagrams.js?v=3"></script><script src="app.js?v=3"></script></body></html>
