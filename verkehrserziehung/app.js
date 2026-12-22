@@ -17,7 +17,7 @@ let view=({reihe:'overview',wortspeicher:'words',stunden:'lesson',escape:'escape
 let lessonId=routes[grade].includes(qp.get('stunde'))?qp.get('stunde'):routes[grade][0];
 let difficulty=read('mzVerkehrDiff','normal');if(!['help','normal','plus'].includes(difficulty))difficulty='normal';
 let history=read('mzVerkehrProgress',{});if(!history||typeof history!=='object'||Array.isArray(history))history={};
-let speech=false, lessonIndex=0, lessonDone=false, activity=null, query='',wordFilter='grade',routeMode=qp.get('ansicht')==='reihe'?'list':'cards';
+let speech=false, lessonIndex=0, lessonDone=false, activity=null, query='',wordFilter='grade',routeMode='map';
 const escState=Object.fromEntries([1,2,3,4].map(g=>[g,{started:false,room:0,done:false,solved:false,state:null}]));
 const getLesson=id=>L.find(x=>x.id===id);
 const goal=l=>l.goal[l.grades.indexOf(grade)];
@@ -47,9 +47,13 @@ $('speakToggle').onclick=()=>{if(!('speechSynthesis' in window)){alert('Vorlesen
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Vollbild ist in diesem Browser oder Fenster nicht verfügbar. Verwende ggf. die Vollbildfunktion der Mathezeit-Tafel.')}};
 function overview(root){
  const d=e('section','panel'),intro=e('div','intro'),body=e('div');body.append(e('p','eyebrow','Klasse '+grade),e('h2','',gradeIntro[grade]),e('p','','Schritt für Schritt wirst du zum Verkehrsprofi.'));intro.append(mascot(),body);d.append(intro);
- let p=row(e('strong','',numComplete()+' von '+routes[grade].length+' Stunden geübt'),prog(numComplete(),routes[grade].length));p.classList.add('spread');d.append(p);
- let r=row(button('Lernkarten',()=>{routeMode='cards';render()},routeMode==='cards'?'primary':''),button('Reihentransparenz',()=>{routeMode='list';render()},routeMode==='list'?'primary':''),button('Drucken',()=>window.print()));r.style.marginTop='16px';d.append(r);
- if(routeMode==='cards'){
+ let p=row(e('strong','',numComplete()+' von '+routes[grade].length+' Stunden geübt'),prog(numComplete(),routes[grade].length));p.classList.add('spread');if(routeMode!=='map'||!window.MZLernweg)d.append(p);
+ let r=row(button('Lernweg',()=>{routeMode='map';render()},routeMode==='map'?'primary':''),button('Lernkarten',()=>{routeMode='cards';render()},routeMode==='cards'?'primary':''),button('Reihentransparenz',()=>{routeMode='list';render()},routeMode==='list'?'primary':''),button('Drucken',()=>window.print()));r.style.marginTop='16px';d.append(r);
+ if(routeMode==='map'&&window.MZLernweg){
+ const labels={verkehr:'Im Verkehr',richtungen:'Links und rechts',queren:'Straße überqueren',ampel:'Ampel',schilder:'Verkehrszeichen',sicht:'Gesehen werden',schulweg:'Mein Schulweg',bus:'Bus und Haltestelle',gefahren:'Gefahren erkennen',fahrrad:'Mein Fahrrad',rad:'Sicher Rad fahren',kreuzung:'Kreuzung und Vorfahrt'};
+ const title={1:'Ich bin sicher unterwegs!',2:'Ich kenne wichtige Verkehrsregeln!',3:'Ich bin sicher zu Fuß und mit dem Rad unterwegs!',4:'Ich fahre vorausschauend und sicher Rad!'};
+ d.append(MZLernweg.create({subtitle:'Verkehrserziehung · Klasse '+grade,goal:title[grade],stations:routes[grade].map(id=>{const l=getLesson(id);return {label:labels[id]||l.title,goal:goal(l),done:complete(id),art:()=>art(id==='sicht'?'vest':l.icon,l.title),open:()=>openLesson(id)}})}));
+ }else if(routeMode==='cards'){
   const grid=e('div','lesson-grid');
   routes[grade].forEach((id,i)=>{const l=getLesson(id),b=button('',()=>openLesson(id),'tile'),a=e('div','tile-art');a.style.setProperty('--accent',l.color);a.append(art(l.icon,l.title),mascot());let bottom=e('div','tile-bottom');bottom.append(e('span','',complete(id)?'✓ Geübt':'Öffnen'),e('span','',complete(id)?'':'›'));b.append(a,e('strong','',(i+1)+'. '+l.title),e('small','',goal(l)),bottom);grid.append(b)});d.append(grid);
  }else{
