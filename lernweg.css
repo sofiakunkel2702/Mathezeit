@@ -48,3 +48,9 @@
 @media(max-width:700px){.mz-lw{padding:10px}.mz-lw-progress{padding:3px 0;min-width:min(100%,165px)}}
 @media(prefers-reduced-motion:reduce){.mz-lw *{animation:none!important;transition:none!important}}
 @media print{.mz-lw{break-inside:avoid;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.mz-lw-map{height:420px}.mz-lw-pages{display:none!important}.mz-lw-current .mz-lw-status{animation:none}}
+
+/* Mehr Abstand an Start/Ziel; ruhige Beschriftungen direkt auf dem Grund. */
+.mz-lw .mz-lw-label,.mz-lw .mz-lw-goal{background:transparent;text-shadow:0 1px 2px #fff7eb,0 -1px 2px #fff7eb}
+.mz-lw-map.mz-lw-many:not(.mz-lw-narrow){height:clamp(480px,52vw,650px)}
+.mz-lw .mz-lw-traffic-sprite{width:100%;height:100%;max-width:100%;display:block;background-image:url('lernweg-verkehr.webp');background-repeat:no-repeat;background-size:300% 300%}
+.mz-lw-picture:has(.clay-art){filter:none}

@@ -8,6 +8,8 @@ function atlas(key){
   const pos=tiles[key];if(!pos)return null;
   const e=node('span','mz-lw-sprite');e.style.backgroundPosition=(pos[0]*100/3)+'% '+(pos[1]*100/3)+'%';e.setAttribute('aria-hidden','true');return e
 }
+const trafficTiles={left:[1,0],zebra:[2,0],pedlight:[0,1],vest:[1,1],school:[2,1],danger:[0,2],bike:[1,2],bus:[2,2]};
+function trafficAtlas(key){const pos=trafficTiles[key];if(!pos)return null;const e=node('span','mz-lw-traffic-sprite');e.style.backgroundPosition=(pos[0]*50)+'% '+(pos[1]*50)+'%';e.setAttribute('aria-hidden','true');return e}
 function button(text,action,cls=''){const b=node('button',cls,text);b.type='button';b.addEventListener('click',action);return b}
 function compact(list){return Array.from(list||[]).filter(s=>s&&s.label&&typeof s.open==='function')}
 function split(list){
@@ -18,12 +20,12 @@ function split(list){
 }
 function layout(n){
  // Die sieben Stationen orientieren sich am minimalistischen Mathezeit-Entwurf.
- if(n===7)return [[8,84],[14,70],[17,46],[33,27],[51,21],[70,32],[63,61],[78,79],[92,79]];
- if(n===8)return [[8,80],[13,63],[19,34],[39,20],[60,20],[80,30],[82,56],[66,76],[43,73],[24,80]];
- if(n===9)return [[8,80],[13,64],[19,34],[36,19],[55,19],[76,25],[85,47],[77,71],[58,79],[38,72],[22,80]];
- if(n===6)return [[8,82],[15,66],[21,35],[39,22],[63,22],[77,45],[66,75],[92,79]];
- if(n===5)return [[8,82],[17,60],[31,26],[56,25],[77,41],[66,76],[92,80]];
- if(n===4)return [[8,82],[20,60],[37,25],[63,28],[78,58],[92,80]];
+ if(n===7)return [[8,86],[18,64],[18,34],[34,21],[53,20],[74,30],[63,61],[77,65],[92,85]];
+ if(n===8)return [[8,15],[23,19],[42,18],[62,17],[82,24],[81,52],[60,51],[37,53],[51,82],[82,85]];
+ if(n===9)return [[8,15],[22,19],[40,18],[58,18],[79,21],[88,45],[70,48],[49,50],[30,53],[48,81],[80,85]];
+ if(n===6)return [[8,86],[20,63],[22,33],[43,21],[65,24],[79,47],[65,73],[92,85]];
+ if(n===5)return [[8,87],[20,62],[31,26],[56,25],[77,41],[65,73],[92,85]];
+ if(n===4)return [[8,87],[20,60],[37,25],[63,28],[78,58],[92,85]];
  if(n===3)return [[8,73],[27,48],[51,24],[74,47],[92,76]];
  if(n===2)return [[8,72],[34,36],[65,36],[92,72]];
  if(n===1)return [[9,70],[50,32],[91,70]];
@@ -34,7 +36,7 @@ const observer=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{f
 function drawPath(map,canvas,nodes){
  if(!map.isConnected)return;
  const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;
- const narrow=w<665;if(map.classList.contains('mz-lw-narrow')!==narrow){map.classList.toggle('mz-lw-narrow',narrow);requestAnimationFrame(()=>drawPath(map,canvas,nodes));return}
+ const narrow=w<840;if(map.classList.contains('mz-lw-narrow')!==narrow){map.classList.toggle('mz-lw-narrow',narrow);requestAnimationFrame(()=>drawPath(map,canvas,nodes));return}
  const box=map.getBoundingClientRect(),ratio=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
  const c=canvas.getContext('2d');if(!c)return;c.scale(ratio,ratio);
  const points=nodes.map(n=>{const r=n.querySelector('.mz-lw-picture').getBoundingClientRect();return [r.left-box.left+r.width*.5,r.top-box.top+r.height*.82]});
@@ -65,13 +67,13 @@ function create(options){
  function paint(){
    choose.replaceChildren();if(blocks.length>1){let offset=0;blocks.forEach((b,i)=>{const a=offset+1;offset+=b.length;const x=button('Etappe '+(i+1)+' · '+a+'–'+offset,()=>{page=i;paint()},'mz-lw-page');x.setAttribute('aria-pressed',String(i===page));choose.append(x)})}else choose.hidden=true;
    const block=blocks[page],offset=blocks.slice(0,page).reduce((a,b)=>a+b.length,0),map=node('div','mz-lw-map'),canvas=node('canvas','mz-lw-path');canvas.setAttribute('aria-hidden','true');map.append(canvas);
-   const coords=layout(block.length),nodes=[];
+   const coords=layout(block.length),nodes=[];if(block.length>=8)map.classList.add('mz-lw-many');
    function position(item,i){item.style.setProperty('--x',coords[i][0]+'%');item.style.setProperty('--y',coords[i][1]+'%');map.append(item);nodes.push(item)}
    function endpoint(kind,label,detail,action){
      let item=action?button('',action,'mz-lw-node mz-lw-endpoint'):node('div','mz-lw-node mz-lw-endpoint');
      item.append(artFor(kind),node('span','mz-lw-label',label));if(detail)item.append(node('span','mz-lw-goal',detail));return item
    }
-   position(endpoint('start',page===0?'Start':'Etappe '+(page+1),null,page>0?()=>{page--;paint()}:null),0);
+   position(endpoint('start',page===0?'Start':'Zurück',page>0?'Zu Etappe '+page:null,page>0?()=>{page--;paint()}:null),0);
    block.forEach((s,i)=>{
      const index=offset+i,b=button('',s.open,'mz-lw-node mz-lw-station');
      if(index===firstOpen){b.classList.add('mz-lw-current');b.setAttribute('aria-current','step')}
@@ -92,5 +94,5 @@ function create(options){
  }
  paint();return root
 }
-window.MZLernweg={create,atlas};
+window.MZLernweg={create,atlas,trafficAtlas};
 })();
