@@ -1,15 +1,18 @@
 /* Gemeinsam gestaltete 3D-Clay-Bildwelt. Objekte aus eigener Bildtafel,
    Verkehrssituationen und Regelzeichen als fachlich eindeutige Relief-Dioramen. */
 const clayTiles={bike:[0,0],helmet:[1,0],bus:[2,0],school:[3,0],vest:[0,1],bell:[1,1],brake:[2,1],frontlight:[3,1],backlight:[0,2],reflect:[1,2],football:[2,2],car:[3,2],lorry:[0,3],eye:[1,3],right:[2,3],left:[2,3],cone:[3,3]};
+const sceneTiles={road:[0,0],walkway:[1,0],curb:[2,0],zebra:[0,1],cross:[0,2],obstacle:[1,2],street:[0,0]};
+const sceneLabels={road:'Fahrbahn mit Autos',walkway:'Gehweg mit Kindern',curb:'Bordstein zwischen Gehweg und Fahrbahn',zebra:'Zebrastreifen',cross:'Straßenkreuzung',obstacle:'Parkende Autos am Straßenrand',street:'Straße mit Gehwegen'};
 const clayLabels={bike:'Fahrrad',helmet:'Fahrradhelm',bus:'Bus',school:'Schule',vest:'Warnweste mit reflektierenden Streifen',bell:'Fahrradklingel',brake:'Bremshebel am Lenker',frontlight:'Weißer Fahrradscheinwerfer',backlight:'Rotes Fahrradrücklicht',reflect:'Gelber Rückstrahler',football:'Fußball',car:'Auto',lorry:'Lastwagen',eye:'Auge',right:'Pfeil nach rechts',left:'Pfeil nach links',cone:'Verkehrskegel'};
 function clayArt(key,label=''){
  const e=document.createElement('div'), pic=document.createElement('span');
- e.className='clay-art'; e.setAttribute('role','img');e.setAttribute('aria-label',label||clayLabels[key]||'Verkehrsbild');
- pic.className='clay-sprite'+(key==='left'?' mirrored':'');pic.style.backgroundPosition=(clayTiles[key][0]*100/3)+'% '+(clayTiles[key][1]*100/3)+'%';pic.setAttribute('aria-hidden','true');
+ e.className='clay-art'; e.setAttribute('role','img');e.setAttribute('aria-label',label||sceneLabels[key]||clayLabels[key]||'Verkehrsbild');
+ const scene=!!sceneTiles[key], tile=scene?sceneTiles[key]:clayTiles[key], n=scene?2:3;
+ pic.className='clay-sprite'+(scene?' scene-sprite':'')+(key==='left'?' mirrored':'');pic.style.backgroundPosition=(tile[0]*100/n)+'% '+(tile[1]*100/n)+'%';pic.setAttribute('aria-hidden','true');
  e.append(pic);return e;
 }
-function art(key, label=''){
- if(clayTiles[key])return clayArt(key,label);
+function art(key, label='',precise=false){
+ if(clayTiles[key]||(!precise&&sceneTiles[key]))return clayArt(key,label);
  const e=document.createElement('canvas');e.className='clay-diagram';e.width=600;e.height=400;e.setAttribute('role','img');e.setAttribute('aria-label',label||({left:'Pfeil nach links',right:'Pfeil nach rechts',redman:'Rotes stehendes Ampelmännchen',greenman:'Grünes gehendes Ampelmännchen',map:'Beispielkarte eines Schulwegs'}[key]||'Verkehrsbild'));
  const c=e.getContext('2d');c.scale(2,2);const ink='#283b32', gray='#65736c', red='#c93637',blue='#1764b4',green='#36814a',white='#fffefa';
  // Rounded clay pieces are lit from the upper left; high-contrast road markings

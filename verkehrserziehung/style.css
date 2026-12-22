@@ -131,3 +131,10 @@ details summary{font-weight:bold;cursor:pointer}
 @media(max-width:390px){.hero-art{display:none}.route-row :is(canvas,.clay-art){display:none}.visual-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.pictured-option :is(canvas,.clay-art){height:70px}.lock small{font-size:10px}.door-stage{height:68px}.door-frame{width:36px;height:56px}.lock .door-latch{top:28px}.lock .door-num{top:5px}.lock .door-frame{border-radius:12px 12px 4px 4px}.match-card :is(canvas,.clay-art){width:65px;height:52px}.word-grid{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{body{background:white!important}*{box-shadow:none!important;text-shadow:none!important;animation:none!important}.clay-art{-webkit-print-color-adjust:exact;print-color-adjust:exact}.word-card .word-art{height:90px}.word-card .word-art :is(canvas,.clay-art){height:86px}.route-row :is(canvas,.clay-art){width:52px;height:45px}.teacher-step,.word-card,.route-row{break-inside:avoid}.panel{border:0}}
+
+/* Bilder ohne harte Bildkanten in die Clay-Karten einbetten. */
+.clay-art{isolation:auto;mix-blend-mode:multiply}
+.clay-sprite{mix-blend-mode:normal;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.clay-art:has(.scene-sprite){mix-blend-mode:normal}
+.scene-sprite{background-image:url('verkehr-szenen-3d.webp');background-size:300% 300%;mask-image:none}
+.tile-art .clay-art,.route-row .clay-art{filter:none}

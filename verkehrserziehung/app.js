@@ -141,7 +141,7 @@ const hints={
 };
 function renderTask(root,t,s,cfg){
  function paint(){root.replaceChildren();const card=e('section','task'+(!s.painted?' task-enter':'')+(s.correct?' task-solved':'')+(s.wrong?' task-retry':''));s.painted=true;const top=row(e('span','pill',({choice:'Wähle eine Antwort',multi:'Mehrere Antworten möglich',order:'Bringe in Reihenfolge',match:'Ordne zu',memory:'Memory'})[t.type]));top.classList.add('spread');top.append(button('🔊 Aufgabe hören',()=>speak(t.q+(t.opts?'. '+t.opts.join('. '):'')),'small'));card.append(top,e('h3','question',t.q));
- if(t.visual){let v=e('div','task-visual'),stage=e('div','illustration-stage');stage.append(art(t.visual));v.append(stage);card.append(v)}
+ if(t.visual){let v=e('div','task-visual'),stage=e('div','illustration-stage');stage.append(art(t.visual,'',['street','zebra','cross','obstacle'].includes(t.visual)));v.append(stage);card.append(v)}
  function success(){if(s.correct)return;s.correct=true;s.wrong=false;s.message=t.why;cfg.onSuccess?.();paint();if(speech)speak('Richtig. '+t.why);root.querySelector('[data-next]')?.focus({preventScroll:true})}
  function fail(msg){s.wrong=true;s.message=msg;paint();if(speech)speak(msg)}
  if(t.type==='choice'||t.type==='multi'){
