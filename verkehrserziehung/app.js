@@ -104,6 +104,34 @@ function initTask(t,help=false){let s={correct:false,selected:[],order:[],messag
  if(t.type==='memory'){s.deck=shuffle(t.pairs.flatMap((_,i)=>[{i,kind:'pic'},{i,kind:'txt'}]))}
  return s
 }
+// Lernrelevante Bildhinweise: nie allein richtig/falsch farbig markieren.
+// Identische Lösungsbilder werden in Zuordnung und Wort-Memory bewusst nicht dupliziert.
+function optionVisual(t,label){
+ const x=label.trim().replace(/[.!?]$/,'').toLowerCase();
+ if(/welche richtung zeigt der pfeil/i.test(t.q))return null;
+ const exact={
+  'links':'left','rechts':'right','links schauen':'left','rechts schauen':'right','noch einmal links schauen':'left',
+  'auf dem gehweg':'walkway','auf den gehweg':'walkway','mitten auf der fahrbahn':'road','auf die fahrbahn':'road','gehweg':'walkway','fahrbahn':'road','freie sicht':'eye',
+  'sofort hinterherlaufen':'run','stehen bleiben und hilfe holen':'help','zwischen parkenden autos':'obstacle','am gut einsehbaren zebrastreifen':'zebra','warten und sicherstellen, dass es hält':'wait','einfach auf die straße springen':'run',
+  'ich warte':'wait','warten':'wait','ich gehe los':'walk','ich laufe blind los':'run','ich schaue, dann gehe ich, wenn es sicher ist':'eye',
+  'auf der fahrbahn stehen bleiben':'wait','zügig und aufmerksam weitergehen':'walk',
+  'dunkle kleidung ohne reflexmaterial':'darkcoat','helle kleidung mit reflexmaterial':'vest','dahinter hervorspringen':'run','eine übersichtliche querungsstelle suchen':'zebra',
+  'ein kurzer weg zwischen parkenden autos':'obstacle','ein weg über den gehweg und einen gut einsehbaren überweg':'map',
+  'einfach auf die fahrbahn gehen':'road','am sicheren ort bleiben und eine vertraute erwachsene person um hilfe bitten':'help',
+  'rennen zwischen autos':'run','ball auf der fahrbahn hinterherlaufen':'ball','am gehweg warten':'wait','zwischen autos hervorlaufen':'obstacle',
+  'davor vorbeirennen':'run','an einer sicheren stelle warten und hilfe holen':'help','schnell loslaufen':'run',
+  'am bordstein stehen bleiben':'curb','links, rechts, links und rundum schauen':'eye','warten, bis der weg sicher ist':'wait','zügig gehen und weiter schauen':'walk',
+  'klingel':'bell','bremse':'brake','scheinwerfer':'frontlight','rücklicht':'backlight','reflektor':'reflect','fahrradhelm':'helmet','bus':'bus','auto':'car',
+  'fahrrad':'bike','stoppschild':'stop','radweg':'bikepath','fußgängerüberweg':'crosssign','zebrastreifen':'zebra','verbot der einfahrt':'noentry','einbahnstraße':'oneway','vorfahrt gewähren':'yield',
+  'ich bleibe stehen und hole hilfe':'help','ich laufe hinterher':'run','reflexmaterial an heller kleidung':'vest','dunkle jacke ohne reflektoren':'darkcoat','losrennen':'run','stehen bleiben':'wait','alle richtungen prüfen':'eye','zügig gehen und weiter schauen':'walk',
+  'fußgängerampel':'pedlight','fahrzeugampel':'light','zwei unabhängige bremsen':'brake','helltönende klingel':'bell','pedalrückstrahler':'reflect'
+ };
+ return exact[x]||null
+}
+function decoratedOption(b,t,label,key){
+ if(!key)return;
+ b.textContent='';let img=art(key);img.setAttribute('aria-hidden','true');img.removeAttribute?.('role');b.append(img,e('span','option-text',label));b.classList.add('pictured-option')
+}
 const hints={
  choice:'Schau genau auf das Bild. Überlege: Welche Handlung schützt dich und andere? Oder welches Wort passt genau?',
  multi:'Prüfe jede Antwort einzeln. Es können mehrere Antworten richtig sein.',
@@ -112,18 +140,18 @@ const hints={
  memory:'Merke dir, wo das Bild oder das passende Wort liegt.'
 };
 function renderTask(root,t,s,cfg){
- function paint(){root.replaceChildren();const card=e('section','task'),top=row(e('span','pill',({choice:'Wähle eine Antwort',multi:'Mehrere Antworten möglich',order:'Bringe in Reihenfolge',match:'Ordne zu',memory:'Memory'})[t.type]));top.classList.add('spread');top.append(button('🔊 Aufgabe hören',()=>speak(t.q+(t.opts?'. '+t.opts.join('. '):'')),'small'));card.append(top,e('h3','question',t.q));
- if(t.visual){let v=e('div','task-visual');v.append(art(t.visual));card.append(v)}
+ function paint(){root.replaceChildren();const card=e('section','task'+(!s.painted?' task-enter':'')+(s.correct?' task-solved':'')+(s.wrong?' task-retry':''));s.painted=true;const top=row(e('span','pill',({choice:'Wähle eine Antwort',multi:'Mehrere Antworten möglich',order:'Bringe in Reihenfolge',match:'Ordne zu',memory:'Memory'})[t.type]));top.classList.add('spread');top.append(button('🔊 Aufgabe hören',()=>speak(t.q+(t.opts?'. '+t.opts.join('. '):'')),'small'));card.append(top,e('h3','question',t.q));
+ if(t.visual){let v=e('div','task-visual'),stage=e('div','illustration-stage');stage.append(art(t.visual));v.append(stage);card.append(v)}
  function success(){if(s.correct)return;s.correct=true;s.wrong=false;s.message=t.why;cfg.onSuccess?.();paint();if(speech)speak('Richtig. '+t.why);root.querySelector('[data-next]')?.focus({preventScroll:true})}
  function fail(msg){s.wrong=true;s.message=msg;paint();if(speech)speak(msg)}
  if(t.type==='choice'||t.type==='multi'){
-  let grid=e('div','choices');for(const i of s.pool){let selected=s.selected.includes(i),b=button(t.opts[i],()=>{if(s.correct)return;if(t.type==='choice')s.selected=[i];else s.selected=selected?s.selected.filter(x=>x!==i):[...s.selected,i];s.wrong=false;s.message='';paint()},'choice'+(selected?' selected':'')+(s.correct&&selected?' good':'')+(s.wrong&&selected?' bad':''));b.disabled=s.correct;b.setAttribute('aria-pressed',String(selected));grid.append(b)}card.append(grid);
+  let grid=e('div','choices');const pictureKeys=s.pool.map(i=>optionVisual(t,t.opts[i]));const usePictures=pictureKeys.every(Boolean);if(usePictures)grid.classList.add('visual-choices');for(const i of s.pool){let selected=s.selected.includes(i),b=button(t.opts[i],()=>{if(s.correct)return;if(t.type==='choice')s.selected=[i];else s.selected=selected?s.selected.filter(x=>x!==i):[...s.selected,i];s.wrong=false;s.message='';paint()},'choice'+(selected?' selected':'')+(s.correct&&selected?' good':'')+(s.wrong&&selected?' bad':''));b.disabled=s.correct;b.setAttribute('aria-pressed',String(selected));if(usePictures)decoratedOption(b,t,t.opts[i],optionVisual(t,t.opts[i]));grid.append(b)}card.append(grid);
   if(!s.correct){let ck=button('Prüfen',()=>{let yes=t.type==='choice'?s.selected.length===1&&s.selected[0]===t.a:s.selected.length===t.a.length&&t.a.every(i=>s.selected.includes(i));if(yes)success();else fail('Noch nicht ganz. Prüfe deine Auswahl und versuche es noch einmal.')},'primary');ck.disabled=!s.selected.length;card.append(row(ck))}
  } else if(t.type==='order'){
   let area=e('div','order-area');area.append(e('p','small muted','Deine Reihenfolge (antippen zum Entfernen):'));
   if(!s.order.length)area.append(e('div','order-empty','Wähle den ersten Schritt.'));
   s.order.forEach((v,pos)=>{let b=button('',()=>{if(!s.correct){s.order.splice(pos,1);s.message='';s.wrong=false;paint()}},'order-item'+(s.correct?' good':''));b.disabled=s.correct;b.append(e('span','',String(pos+1)),e('b','',t.opts[v]),e('small','','×'));area.append(b)});card.append(area);
-  if(!s.correct){let pool=e('div','pool');s.pool.filter(v=>!s.order.includes(v)).forEach(v=>pool.append(button(t.opts[v],()=>{s.order.push(v);s.wrong=false;s.message='';paint()},'secondary')));card.append(pool);let b=button('Reihenfolge prüfen',()=>{if(s.order.length===t.a.length&&s.order.every((v,i)=>v===t.a[i]))success();else fail('Die Reihenfolge passt noch nicht. Tippe einen Schritt an, um ihn zu verändern.')},'primary');b.disabled=s.order.length!==t.opts.length;card.append(row(b,button('Neu ordnen',()=>{s.order=[];s.message='';s.wrong=false;paint()})))}
+  if(!s.correct){let pool=e('div','pool');const pictured=t.opts.every(label=>optionVisual(t,label));if(pictured)pool.classList.add('picture-pool');s.pool.filter(v=>!s.order.includes(v)).forEach(v=>{let b=button(t.opts[v],()=>{s.order.push(v);s.wrong=false;s.message='';paint()},'secondary');if(pictured)decoratedOption(b,t,t.opts[v],optionVisual(t,t.opts[v]));pool.append(b)});card.append(pool);let b=button('Reihenfolge prüfen',()=>{if(s.order.length===t.a.length&&s.order.every((v,i)=>v===t.a[i]))success();else fail('Die Reihenfolge passt noch nicht. Tippe einen Schritt an, um ihn zu verändern.')},'primary');b.disabled=s.order.length!==t.opts.length;card.append(row(b,button('Neu ordnen',()=>{s.order=[];s.message='';s.wrong=false;paint()})))}
  }else if(t.type==='match'){
   let grid=e('div','match-grid'),left=e('div','match-col'),right=e('div','match-col');
   for(const i of s.left){let b=button('',()=>{s.first=i;s.wrong=false;s.message='';paint()},'match-card'+(s.matched.includes(i)?' good':'')+(s.first===i?' selected':''));b.append(art(t.pairs[i][0]));b.setAttribute('aria-label','Bild '+(s.left.indexOf(i)+1));b.setAttribute('aria-pressed',String(s.first===i));b.disabled=s.correct||s.matched.includes(i);left.append(b)}
@@ -131,22 +159,27 @@ function renderTask(root,t,s,cfg){
  }else if(t.type==='memory'){
   const grid=e('div','memory');s.deck.forEach((pair,j)=>{let matched=s.memoryMatched.includes(j),open=s.memoryOpen.includes(j)||matched,b=button('',()=>{if(s.busy||open||s.correct)return;s.memoryOpen.push(j);if(s.memoryOpen.length===2){let [a,b]=s.memoryOpen;let same=s.deck[a].i===s.deck[b].i&&s.deck[a].kind!==s.deck[b].kind;if(same){s.memoryMatched.push(a,b);s.memoryOpen=[];s.message='Paar gefunden!';if(s.memoryMatched.length===s.deck.length){success();return}}else{s.busy=true;s.message='Merke dir die Karten. Versuche ein weiteres Paar.';setTimeout(()=>{s.busy=false;s.memoryOpen=[];if(root.isConnected)paint()},900)}}paint()},(open?'open ':'')+(matched?'good':''));b.disabled=s.busy||matched||s.correct;b.setAttribute('aria-label',open?(pair.kind==='pic'?'Bildkarte '+pair.i:t.pairs[pair.i][1]):'Verdeckte Karte '+(j+1));if(!open)b.textContent='?';else if(pair.kind==='pic')b.append(art(t.pairs[pair.i][0]));else b.textContent=t.pairs[pair.i][1];grid.append(b)});card.append(grid);
  }
- let feedback=e('div','feedback'+(s.wrong?' error':''),s.correct?'✓ '+s.message:s.message);feedback.setAttribute('role','status');card.append(feedback);
+ let feedback=e('div','feedback'+(s.wrong?' error':'')+(s.correct?' feedback-success':'')+(s.message?' has-message':''));feedback.setAttribute('role','status');if(s.message)feedback.append(mascot(),e('span','',s.correct?'✓ '+s.message:s.message));card.append(feedback);
  if(s.correct){let b=button(cfg.nextLabel,()=>{if(s.correct)cfg.onNext()},'primary');b.dataset.next='true';card.append(row(b))}
  else {let hb=button(s.hint?'Tipp schließen':'💡 Tipp',()=>{s.hint=!s.hint;paint()},'small');card.append(row(hb));if(s.hint){let h=e('div','hint');h.append(mascot(),e('p','',hints[t.type]));let lessonHint=cfg.hint;if(lessonHint)h.append(e('p','',lessonHint));card.append(h)}}
  root.append(card);syncPets()
  }
  paint()
 }
+function decorateDoor(box,done,cur,n){
+ const stage=e('div','door-stage'),frame=e('div','door-frame'),leaf=e('div','door-leaf');
+ stage.setAttribute('aria-hidden','true');leaf.append(e('div','door-inset'),e('span','door-num',String(n)),e('span','door-latch',done?'🔓':'🔒'));
+ frame.append(leaf);stage.append(frame);box.append(stage,e('strong','door-status',done?'Offen':cur?'Dein Raum':'Gesperrt'));
+}
 function escapeView(root){
  let st=escState[grade],rooms=escape[grade],d=e('section','panel'),hero=e('div','escape-hero'),tx=e('div');tx.append(e('p','eyebrow','Escape Room · Klasse '+grade),e('h2','','Mission: Sicher zur Schule!'),e('p','','Die Verkehrszentrale ist verschlossen. Dein Klassentier braucht dich: Löse fünf Rätsel und öffne alle Türen.'));hero.append(mascot(),tx);d.append(hero);
- const locks=e('div','locks');rooms.forEach((r,i)=>{let done=st.done||i<st.room||(i===st.room&&st.solved),cur=st.started&&!st.done&&i===st.room,box=e('div','lock'+(done?' done':cur?' current':''));box.append(e('span','',done?'🔓':cur?'🔑':'🔒'),e('strong','',done?'Offen':cur?'Dein Raum':'Gesperrt'),e('small','',r.room));locks.append(box)});d.append(locks);
+ const locks=e('div','locks');rooms.forEach((r,i)=>{let done=st.done||i<st.room||(i===st.room&&st.solved),cur=st.started&&!st.done&&i===st.room,box=e('div','lock'+(done?' done':cur?' current':''));decorateDoor(box,done,cur,i+1);box.append(e('small','',r.room));locks.append(box)});d.append(locks);
  if(!st.started){d.append(e('p','','Du kommst nur mit der richtigen Lösung in den nächsten Raum. Du darfst so oft versuchen, wie du möchtest. Es gibt keine Zeitbegrenzung.'),button('Mission starten',()=>{st.started=true;st.room=0;st.state=null;render();focusHeading($('screen'))},'primary'))}
  else if(st.done){let f=e('div','finish');f.append(mascot(),e('h3','','Alle fünf Räume geöffnet!'),e('p','','Du hast die Verkehrszentrale gerettet. Besprecht gemeinsam: Welche Regel hilft dir morgen auf dem Schulweg?'),e('p','pill','5 von 5 Räumen geschafft'),row(button('Zum Lernweg',()=>setView('overview'),'primary'),button('Noch einmal spielen',()=>{Object.assign(st,{started:false,room:0,done:false,solved:false,state:null});render()})));d.append(f)}
  else {
   let r=rooms[st.room];d.append(row(e('span','pill','Raum '+(st.room+1)+' von '+rooms.length),prog(st.room+(st.solved?1:0),rooms.length)),e('h3','',r.room));let box=e('div');d.append(box);
   if(!st.state)st.state=initTask(r.task,false);
-  renderTask(box,r.task,st.state,{onSuccess:()=>{st.solved=true;/* no navigation until learner chooses next */locks.children[st.room].classList.add('done');locks.children[st.room].children[0].textContent='🔓';locks.children[st.room].children[1].textContent='Offen';let bar=d.querySelector('.progress');bar.setAttribute('aria-valuenow',String(st.room+1));bar.firstChild.style.width=(100*(st.room+1)/rooms.length)+'%'},onNext:()=>{if(!st.solved||!st.state?.correct)return;if(st.room===rooms.length-1){st.done=true}else{st.room++;st.solved=false;st.state=null}render();focusHeading($('screen'))},nextLabel:st.room===rooms.length-1?'Letzte Tür öffnen':'Nächsten Raum öffnen ›'});
+  renderTask(box,r.task,st.state,{onSuccess:()=>{st.solved=true;/* no navigation until learner chooses next */const door=locks.children[st.room];door.classList.add('done','just-opened');door.querySelector('.door-status').textContent='Offen';door.querySelector('.door-latch').textContent='🔓';let bar=d.querySelector('.progress');bar.setAttribute('aria-valuenow',String(st.room+1));bar.firstChild.style.width=(100*(st.room+1)/rooms.length)+'%'},onNext:()=>{if(!st.solved||!st.state?.correct)return;if(st.room===rooms.length-1){st.done=true}else{st.room++;st.solved=false;st.state=null}render();focusHeading($('screen'))},nextLabel:st.room===rooms.length-1?'Letzte Tür öffnen':'Nächsten Raum öffnen ›'});
   d.append(button('Mission neu starten',()=>{if(confirm('Möchtest du wirklich erneut bei Raum 1 beginnen?')){Object.assign(st,{started:false,room:0,done:false,solved:false,state:null});render()}},'small'))
  }
  d.append(e('p','small muted','Der Escape Room bleibt während dieser Seite geöffnet. Beim Neuladen beginnt die Mission erneut.'));root.append(d)

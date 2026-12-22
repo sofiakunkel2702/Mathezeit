@@ -8,3 +8,126 @@
 @media(max-width:740px){header,main{padding:10px 12px}.hero{padding:18px;grid-template-columns:1fr 110px}.hero-art{min-height:155px}.hero-art img{height:145px}.hero-street{width:180%;height:42px}.hero-crossing{height:42px;width:35px;bottom:18px}.hero p:not(.eyebrow){font-size:17px}.grades button{min-width:74px;font-size:16px;padding:6px 8px}.tabs button{min-width:100px;font-size:16px;padding:8px}.toptools button{font-size:14px;padding:8px}.lesson-layout{grid-template-columns:1fr}.lesson-side{order:-1}.lesson-side .level-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson-side img{display:none}.level-grid button{padding:7px;font-size:14px}.lesson-head .visual-card{width:86px}.lesson-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.tile{min-height:185px}.tile strong{font-size:18px}.tile-art{height:90px}.route-row{gap:7px;padding:8px}.route-row canvas{width:50px;height:44px}.route-row strong{font-size:17px}.route-row .stepno{width:26px;height:26px}.route-row button{font-size:14px;padding:7px}.intro>img{width:75px;height:75px}.choice{min-height:65px;font-size:18px}.match-card{padding:7px;min-height:70px;font-size:16px}.match-card canvas{width:63px;height:50px}.escape-hero img{width:90px;height:90px}.locks{gap:4px}.lock{font-size:12px;padding:8px 2px}.lock span{font-size:22px}.word-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.word-card h3{font-size:19px}.word-card .word-art{height:105px}.word-card canvas{height:92px;width:135px}.hero h1{font-size:32px}.subbrand{display:none}}
 @media(max-width:390px){.hero{grid-template-columns:1fr}.hero-art{display:none}.route-row canvas{display:none}.route-row small{display:none}.choices{grid-template-columns:1fr}.lesson-side .level-grid{grid-template-columns:1fr}.lesson-head .visual-card{display:none}.match-grid{grid-template-columns:1fr 1.2fr}.match-card canvas{width:52px;height:45px}.lock{font-size:11px}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{body{background:white;font-size:13px}.top,.hero,.tabs,footer,button,.toptools,.lesson-side,.word-tools{display:none!important}main{padding:0;max-width:none}.panel{box-shadow:none;border:0;margin:0;padding:0}.teacher-step,.word-card,.route-row{break-inside:avoid}.word-grid{grid-template-columns:repeat(3,1fr)}.word-card canvas{height:80px}.word-card .word-art{height:90px}.teacher-grid{grid-template-columns:1fr 1fr}.route-row{padding:5px}.route-row canvas{width:48px;height:40px}}
+
+/* Einheitliche Mathezeit-Clay-Welt – ruhige 3D-Oberflächen und gezielte Bewegung */
+:root{--clay-cream:#f7f1e6;--clay-paper:#fffdf6;--clay-sage:#d8e6c6;--clay-edge:#d6cbb7;--clay-shadow:#524c3821;--clay-deep:#456a48;--clay-ochre:#b98649}
+body{background:radial-gradient(ellipse at 86% 6%,#e9edd9 0,transparent 36%),linear-gradient(180deg,#f9f4e9,#f2e9dc 100%);background-attachment:fixed}
+.top{padding-top:16px}.brand img{filter:drop-shadow(0 3px 2px #4a433047)}
+button{border:1.5px solid #d6cbb8;background:linear-gradient(160deg,#fffefa,#f7f1e4);box-shadow:0 3px 0 #d9cfba,0 6px 12px #584d3410;transition:box-shadow .16s ease,transform .16s ease,background .16s ease,border-color .16s ease}
+button:hover:not(:disabled){background:linear-gradient(155deg,#fffefa,#eaf0de);border-color:#9bb18e;transform:translateY(-2px);box-shadow:0 5px 0 #c6d1b6,0 9px 14px #4a553224}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #d0c6b3}
+.primary,button[aria-pressed=true]{background:linear-gradient(155deg,#64845c,#416447);border-color:#416447;box-shadow:0 3px 0 #2f5037,0 7px 12px #374c3027}
+.primary:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled){background:linear-gradient(155deg,#6a8b61,#355a40);border-color:#365b3c;box-shadow:0 5px 0 #2f5037,0 9px 14px #3d4b3330}
+button:disabled{opacity:.55}.primary:disabled{opacity:.56}.good:disabled,.choice.good:disabled,.memory .good:disabled,.match-card.good:disabled{opacity:1}
+.hero{background:radial-gradient(ellipse at 80% 6%,#faf6e4aa 0%,transparent 55%),linear-gradient(145deg,#e1eccd,#c4d5b9);border:1px solid #b8cbae;border-radius:32px;box-shadow:0 7px 0 #b8c7a6,0 16px 30px #43543d18,inset 0 2px 3px #ffffffbb;min-height:235px;isolation:isolate;position:relative}
+.hero::before{content:'';position:absolute;inset:auto -12% -40% 40%;height:90%;z-index:-1;background:radial-gradient(ellipse,#a2bd8699,transparent 68%)}
+.hero h1{text-shadow:0 2px 0 #ffffff66;margin-bottom:8px}.hero p:not(.eyebrow){font-weight:500}.hero-art{perspective:600px;min-height:242px}.hero-art img{height:216px;position:relative;z-index:4;filter:drop-shadow(0 12px 9px #2c42235d);animation:pet-arrival .68s cubic-bezier(.22,.75,.22,1) both}
+.hero-street{height:74px;width:175%;bottom:21px;border:9px solid #d5ccba;border-radius:12px;background:linear-gradient(180deg,#87958a 0%,#61746b 100%);transform:rotate(-17deg) skewX(-5deg);box-shadow:0 9px 0 #a9a58f,0 17px 15px #32533f38,inset 0 -7px 0 #53645d;z-index:0}
+.hero-crossing{width:53px;height:53px;bottom:32px;right:13%;transform:rotate(-17deg) skewX(-5deg);background:repeating-linear-gradient(to bottom,#fffdf5 0 6px,transparent 6px 12px);z-index:2;filter:drop-shadow(0 1px 0 #4f625b)}
+.hero-decoration{position:absolute;right:1%;top:0;width:90px;height:90px;z-index:1;pointer-events:none;opacity:.86}
+.hero-decoration.school-mini{left:-7%;right:auto;top:17%;width:105px;height:105px}.hero-decoration .clay-sprite{width:100%;height:100%}
+.tabs{margin:22px 0 16px}.tabs button{border-radius:16px;font-weight:700;min-height:51px}
+.panel{border-radius:28px;background:linear-gradient(155deg,#fffefa,#fffcf4);border:1px solid #e4d8c4;box-shadow:0 5px 0 #ded3bf,0 12px 30px #4d49351b,inset 0 2px 0 #fff;overflow:visible}
+.intro>img,.lesson-side img,.finish img,.escape-hero img{filter:drop-shadow(0 8px 5px #43563c3c)}
+.lesson-grid{gap:17px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{min-height:244px;border-radius:22px;border-color:#e4d7c0;padding:9px 10px 12px;background:linear-gradient(155deg,#fffdf6,#f9f4e9);box-shadow:0 4px 0 #e1d4bd,0 8px 18px #50432918}
+.tile-art{height:132px;border-radius:15px;position:relative;background:radial-gradient(ellipse at 40% 12%,#fffdf4b0,transparent 74%),linear-gradient(160deg,var(--accent),#fcf8ed);border:1px solid #f4eddd;box-shadow:inset 0 2px 3px #ffffffb0,inset 0 -5px 0 #61573813;isolation:isolate;overflow:hidden}
+.tile-art::after{content:'';position:absolute;width:87%;height:16%;bottom:4%;border-radius:50%;background:#59594716;filter:blur(4px);z-index:-1}
+.tile-art :is(canvas,.clay-art){display:block;width:60%;height:100%;max-height:125px;object-fit:contain;filter:drop-shadow(0 5px 3px #6a654124);flex:1}
+.tile-art img{width:42%;height:100%;filter:drop-shadow(0 6px 4px #38533546);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover:not(:disabled) .tile-art img{transform:translateY(-4px) rotate(2deg)}
+.tile strong{font-size:20px}.tile-bottom{border-top-color:#e8dfcb;padding-top:8px}
+.route-row{background:linear-gradient(155deg,#fffcf5,#f5eddf);border-color:#e6d9c3;border-radius:17px;box-shadow:0 2px 0 #ded1b9,0 4px 10px #6157380b}
+.route-row .stepno{background:linear-gradient(150deg,#e5edcf,#b9cda6);box-shadow:0 3px 0 #a1b78d;color:#324d35}
+.route-row :is(canvas,.clay-art){width:82px;height:64px;flex:none;filter:drop-shadow(0 3px 2px #534f3f20)}
+.progress{height:14px;background:#dfe3d3;box-shadow:inset 0 2px 4px #646d5b2a}
+.progress span{background:linear-gradient(180deg,#a4bc87,#709b6f);box-shadow:inset 0 2px 0 #d5e0bb,0 1px 2px #3b63354a}
+.goal{border-left:5px solid #8eac80;background:linear-gradient(135deg,#edf3df,#e3edd8);box-shadow:0 3px 0 #d6e0cb}
+.clay-art{position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;isolation:isolate}
+.clay-sprite{display:block;width:auto;height:100%;max-width:100%;aspect-ratio:1 / 1;background-image:url('verkehr-3d.webp');background-repeat:no-repeat;background-size:400% 400%;mix-blend-mode:multiply}
+.clay-sprite.mirrored{transform:scaleX(-1)}
+.clay-diagram{display:block;width:100%;height:auto;object-fit:contain}
+.visual-card .clay-art{width:100%;aspect-ratio:3/2}.visual-card .clay-sprite{height:100%;width:auto}
+.lesson-side{background:linear-gradient(160deg,#faf1dc,#e8ead5);border:1px solid #e0d6bf;border-radius:21px;box-shadow:0 4px 0 #d8cbb1,inset 0 2px 0 #fff9}
+.lesson-pick{background:#fffaf0;border:1.5px solid #d9ccb5;box-shadow:0 3px 0 #e7dcc8}
+details{border-radius:15px;background:#f8f3e7;padding:12px 15px;margin-bottom:14px;border:1px solid #e6dcc9}
+details summary{font-weight:bold;cursor:pointer}
+.task{background:linear-gradient(155deg,#fcf8ef,#f5eee0);border:1px solid #ded0b6;border-radius:25px;box-shadow:0 5px 0 #e0d4bd,0 11px 20px #65533415,inset 0 2px 0 #fff}
+.task.task-enter{animation:task-in .38s cubic-bezier(.22,.75,.22,1) both}
+.task.task-solved{border-color:#a6c197;background:linear-gradient(150deg,#f7faec,#e7efd9);box-shadow:0 5px 0 #c4d6b7,0 12px 20px #4c693921}
+.task .pill{background:linear-gradient(155deg,#e3ead3,#d5e1c1);box-shadow:0 2px 0 #bfcdae;color:#395840;font-size:15px}
+.task .question{margin:12px auto 16px;font-size:clamp(23px,3vw,31px);max-width:700px}
+.task-visual{position:relative;max-width:510px;margin:12px auto 20px;background:linear-gradient(140deg,#e6ebd6,#e0d9c9);border-radius:23px;border:1px solid #d7d4be;box-shadow:inset 0 3px 10px #605b4320,0 4px 0 #d2c8b3;padding:10px;overflow:visible}
+.illustration-stage{width:100%;height:210px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#fffdf3 0%,#f8f1e2 65%,#eee6d4 100%);box-shadow:inset 0 0 0 1px #fff9;position:relative;isolation:isolate}
+.illustration-stage::before{content:'';position:absolute;bottom:9px;left:14%;right:14%;height:20px;background:#9c927b22;border-radius:50%;filter:blur(5px);z-index:-1}
+.task-visual :is(canvas,.clay-art){width:min(100%,327px);height:100%;max-height:207px;object-fit:contain;background:none}
+.task-visual .clay-sprite{height:100%;width:auto;max-height:205px}
+.choices{gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:13px}
+.choice{position:relative;background:linear-gradient(150deg,#f0f5e5,#dce8cf);border:1.5px solid #bfcfae;box-shadow:0 4px 0 #b9cba7,0 8px 12px #5b6d4317;min-height:92px;border-radius:19px;padding:14px 12px}
+.choice:nth-child(2n){background:linear-gradient(155deg,#fff4d8,#f5e4b9);border-color:#e4cfa1;box-shadow:0 4px 0 #dac28f,0 8px 12px #79633212}
+.choice:nth-child(3n){background:linear-gradient(155deg,#f3eef7,#e9e0ef);border-color:#d5c6e2;box-shadow:0 4px 0 #d0c1db,0 8px 12px #69517b12}
+.choice.selected{border:2px solid #527751;background:linear-gradient(145deg,#e5f1d9,#c8ddbc);box-shadow:0 3px 0 #91ae84,0 0 0 3px #bbcfae66;padding:13px 11px;color:#2b4934}
+.choice.good,.good{background:linear-gradient(150deg,#ecf8e7,#d4eacd)!important;box-shadow:0 3px 0 #aacaa2!important}
+.choice.bad,.bad{background:#f9e3d8!important;box-shadow:0 3px 0 #dba68d!important}
+.pictured-option{gap:8px}.pictured-option :is(.clay-art,canvas){display:block;width:100%;height:107px;max-width:160px;object-fit:contain;margin:auto}
+.pictured-option .option-text{font-size:18px;line-height:1.32;display:block;text-align:center;min-width:0}
+.visual-choices .choice{min-height:165px;align-content:center}
+.order-item{background:linear-gradient(155deg,#fffefa,#e9efda);border:1.5px solid #cdd9be;border-radius:17px;box-shadow:0 3px 0 #c5d0b6}
+.order-item span{background:linear-gradient(150deg,#e7eed5,#c6dbb2);box-shadow:0 2px 0 #aebf98}
+.order-empty{border-radius:18px;border:2px dashed #b6c8a9;background:#fff9ed}
+.pool{gap:10px}.pool button.secondary{background:linear-gradient(155deg,#fffcf0,#ece3ce);border-color:#d9cbb1;min-height:52px}
+.picture-pool{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.picture-pool .pictured-option{display:grid;align-content:center;justify-items:center;min-height:120px}.picture-pool .pictured-option :is(canvas,.clay-art){height:70px;max-width:125px}.picture-pool .option-text{font-size:16px}
+.match-grid{gap:16px}.match-col{gap:11px}.match-card{min-height:98px;background:linear-gradient(155deg,#fffdf6,#ede5d3);border:1px solid #dfcfb4;border-radius:18px;box-shadow:0 4px 0 #d9cbb0,0 6px 10px #67563310;justify-content:center;text-align:center}
+.match-card:has(.clay-art),.match-card:has(canvas){background:linear-gradient(160deg,#fffdf6,#e5ead7)}
+.match-card :is(canvas,.clay-art){width:132px;height:84px;object-fit:contain;flex:none}
+.match-card.selected{border:2px solid #ac8b48;background:linear-gradient(155deg,#fff6d8,#f0dfa9);box-shadow:0 3px 0 #d1b679,0 0 0 3px #e6d9b2}
+.memory{gap:12px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.memory button{min-height:130px;border-radius:19px;background:radial-gradient(ellipse at 35% 20%,#e7efd7,#a9c49b);box-shadow:0 4px 0 #91af85,0 7px 12px #485a3722;border:1.5px solid #a4be98;font-size:34px;text-shadow:0 2px 0 #fff6}
+.memory button.open{background:linear-gradient(155deg,#fffdf6,#f0e9d8);border-color:#d9ccb5;font-size:17px;text-shadow:none;animation:flip-card .27s ease-out both}
+.memory :is(canvas,.clay-art){width:100%;height:92px;max-width:140px;object-fit:contain}
+.feedback{min-height:28px}.feedback.has-message{display:flex;align-items:center;gap:12px;background:#fffaf0;border:1px solid #dfd6bf;border-radius:17px;padding:9px 13px;box-shadow:0 3px 0 #d8cdb5;min-height:76px}.feedback img{width:68px;height:68px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 3px #645a3f33)}.feedback span{flex:1}
+.feedback.feedback-success{background:#e8f2de;border-color:#b4cda9;box-shadow:0 3px 0 #aec8a3}.feedback.feedback-success img{animation:pet-celebrate .48s cubic-bezier(.2,.75,.2,1) both}
+.feedback.error{background:#f9ebdf;border-color:#e7ccb6;box-shadow:0 3px 0 #e1c3a9}
+.hint{background:linear-gradient(150deg,#fff5d8,#f2e6c4);box-shadow:0 3px 0 #e0d0a6}
+.word-grid{gap:16px}.word-card{border:1px solid #e2d4bc;border-radius:22px;background:linear-gradient(155deg,#fffdf6,#f8f0df);box-shadow:0 4px 0 #decfb7,0 9px 15px #594d3916;padding:10px 11px 12px;min-width:0}
+.word-card .word-art{position:relative;background:radial-gradient(ellipse at 45% 20%,#fffdf4,#e8ebd9);border:1px solid #e7dfc9;border-radius:15px;box-shadow:inset 0 2px 2px #fff,inset 0 -5px 0 #6a6e4a12;height:148px;overflow:hidden}
+.word-card .word-art :is(canvas,.clay-art){max-width:100%;height:140px;width:min(100%,206px);object-fit:contain;transition:transform .24s ease}
+.word-card .word-art:hover :is(canvas,.clay-art){transform:scale(1.035)}
+.word-card h3{margin-top:12px}.word-card .row button{font-size:14px;min-height:37px}
+.escape-hero{position:relative;overflow:hidden;border-radius:25px;background:linear-gradient(150deg,#f0e9d4,#d6e3c9);border:1px solid #ccd4ba;box-shadow:0 5px 0 #c8d0b6,inset 0 2px 0 #fff7;min-height:145px}
+.escape-hero img{height:132px;width:132px;animation:pet-arrival .55s ease-out both}
+.locks{gap:12px;margin:21px 0 19px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.lock{border-radius:20px;background:linear-gradient(150deg,#f0eadc,#e2d8c4);border:1px solid #d5c8b0;box-shadow:0 4px 0 #cbbda3;padding:12px 5px 10px;gap:5px;min-width:0}
+.lock.current{background:linear-gradient(155deg,#fff2ce,#f3dc9e);border-color:#d3ad58;box-shadow:0 4px 0 #cbab67,0 0 0 3px #efd69b69}
+.lock.done{background:linear-gradient(155deg,#edf6df,#d3e6c7);border-color:#afc5a2;box-shadow:0 4px 0 #a4bc99}
+.door-stage{width:100%;height:113px;display:grid;place-items:center;perspective:320px;position:relative;isolation:isolate}
+.door-stage::after{content:'';position:absolute;bottom:1px;left:12%;right:12%;height:12px;background:#695a4229;filter:blur(4px);border-radius:50%;z-index:-1}
+.door-frame{position:relative;width:65px;height:96px;border:6px solid #947351;border-radius:24px 24px 8px 8px;background:radial-gradient(ellipse at 45% 22%,#ffffce,#a3c78c 40%,#5f9469 80%);box-shadow:0 4px 0 #6d5943,0 7px 10px #55452b2e,inset 0 0 12px #5a6e4877;transform-style:preserve-3d}
+.door-leaf{position:absolute;inset:-1px;border-radius:17px 17px 3px 3px;background:linear-gradient(120deg,#d9bc8f,#ae875e);border:1px solid #926d48;box-shadow:inset 2px 2px 2px #eedbb3,inset -3px -3px 0 #87694a;transform-origin:left center;transform:rotateY(0);transition:transform .7s cubic-bezier(.15,.55,.2,1);display:grid;place-items:center}
+.door-inset{position:absolute;inset:8px 7px 9px;border-radius:11px 11px 3px 3px;border:2px solid #87694577;box-shadow:inset 1px 2px 1px #8e6d48,inset -1px -1px 0 #e7cda5}
+.lock .door-num{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#f9e8bc;color:#634d39;border:1px solid #aa875b;border-radius:50%;font-size:13px;width:20px;height:20px;display:grid;place-items:center;box-shadow:0 2px 0 #99714855}
+.lock .door-latch{position:absolute;right:5px;top:46px;font-size:17px;line-height:1;filter:drop-shadow(0 1px 0 #5c4532aa)}
+.lock.current .door-leaf{background:linear-gradient(125deg,#f2c96f,#c69747);box-shadow:inset 2px 2px 2px #ffe2af,inset -3px -3px 0 #a67e3b}
+.lock.done .door-leaf{transform:rotateY(-70deg)}.lock.just-opened .door-frame{animation:door-reward .65s ease-out}
+.door-status{font-size:15px}.lock small{font-size:14px;overflow-wrap:anywhere}
+.finish{border:1px solid #bed3ae;border-radius:25px;box-shadow:0 5px 0 #b8cfae;background:radial-gradient(ellipse at 50% 3%,#fffce7,#e1efda);text-align:center}
+.finish img{animation:pet-celebrate .65s cubic-bezier(.2,.75,.2,1) both}
+.teacher-step{background:linear-gradient(150deg,#fffdf5,#f2e8d6);border:1px solid #e2d4ba;box-shadow:0 3px 0 #deceb1;border-radius:18px}
+@keyframes task-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pet-arrival{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pet-celebrate{0%,100%{transform:translateY(0) rotate(0)}38%{transform:translateY(-7px) rotate(-3deg)}72%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes flip-card{from{transform:perspective(450px) rotateY(-16deg);opacity:.65}to{transform:perspective(450px) rotateY(0);opacity:1}}
+@keyframes door-reward{0%{box-shadow:0 4px 0 #6d5943,0 0 0 #fff0}40%{box-shadow:0 4px 0 #6d5943,0 0 22px 6px #f4d781}100%{box-shadow:0 4px 0 #6d5943,0 7px 10px #55452b2e}}
+@media(max-width:740px){
+ .hero{min-height:180px;border-radius:25px}.hero-art{min-height:162px}.hero-art img{height:152px}.hero-street{height:49px;bottom:15px;border-width:6px}.hero-crossing{height:35px;bottom:23px;width:33px}.hero-decoration{display:none}
+ .tabs{margin:17px 0 12px}.tabs button{min-height:43px}.tile{min-height:205px}.tile-art{height:100px}.tile-art :is(canvas,.clay-art){max-height:95px}.lesson-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+ .route-row :is(canvas,.clay-art){width:57px;height:46px}.panel{padding:16px}.task{padding:13px}.illustration-stage{height:170px}.task-visual :is(canvas,.clay-art){max-height:167px}.task-visual .clay-sprite{max-height:160px}.task-visual{max-width:390px}.choice{min-height:76px}.choice.selected{padding:10px}
+ .choices{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.pictured-option :is(canvas,.clay-art){height:84px}.pictured-option .option-text{font-size:16px}.visual-choices .choice{min-height:138px}
+ .word-card .word-art{height:110px}.word-card .word-art :is(canvas,.clay-art){height:104px}
+ .lock{padding:8px 2px;gap:3px;border-radius:13px}.locks{gap:5px}.door-stage{height:84px}.door-frame{width:44px;height:66px;border-width:4px;border-radius:16px 16px 5px 5px}.door-leaf{border-radius:12px 12px 2px 2px}.door-inset{inset:6px 4px 5px}.lock .door-num{top:7px;width:16px;height:16px;font-size:10px}.lock .door-latch{font-size:12px;right:4px;top:33px}.door-status{font-size:12px}.lock small{font-size:11px}
+ .match-card{min-height:84px}.match-card :is(canvas,.clay-art){width:85px;height:65px}.memory button{min-height:105px}.memory :is(canvas,.clay-art){height:80px}.escape-hero img{width:94px;height:94px}
+}
+@media(max-width:390px){.hero-art{display:none}.route-row :is(canvas,.clay-art){display:none}.visual-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.pictured-option :is(canvas,.clay-art){height:70px}.lock small{font-size:10px}.door-stage{height:68px}.door-frame{width:36px;height:56px}.lock .door-latch{top:28px}.lock .door-num{top:5px}.lock .door-frame{border-radius:12px 12px 4px 4px}.match-card :is(canvas,.clay-art){width:65px;height:52px}.word-grid{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{body{background:white!important}*{box-shadow:none!important;text-shadow:none!important;animation:none!important}.clay-art{-webkit-print-color-adjust:exact;print-color-adjust:exact}.word-card .word-art{height:90px}.word-card .word-art :is(canvas,.clay-art){height:86px}.route-row :is(canvas,.clay-art){width:52px;height:45px}.teacher-step,.word-card,.route-row{break-inside:avoid}.panel{border:0}}
