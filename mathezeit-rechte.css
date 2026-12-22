@@ -1,0 +1,29 @@
+/* Mathezeit: dezenter, barrierearmer Rechtehinweis */
+.mz-rights {
+  box-sizing: border-box;
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  padding: .65rem .85rem;
+  margin: 0;
+  color: #526457;
+  font: normal 500 .875rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.mz-rights a {
+  color: #426746;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.mz-rights a:focus-visible { outline: 2px solid #426746; outline-offset: 3px; border-radius: 2px; }
+.mz-rights--embedded { padding: .35rem 0 0; }
+@media print {
+  .mz-rights { color: #333; padding: .35rem 0; font-size: 10pt; break-inside: avoid; }
+  .mz-rights a { color: #333; }
+}

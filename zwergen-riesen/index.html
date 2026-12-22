@@ -27,6 +27,7 @@ h1,h2,h3,p{margin:0}.wrap{max-width:1180px;margin:0 auto;padding:20px clamp(13px
 @media(max-width:360px){.panel-main{grid-template-columns:1fr}.animal-label{flex-direction:row;text-align:left;align-items:center}.animal-wrap{width:45px;height:45px}.animal-wrap.big{width:55px;height:55px}.animal-label p{font-size:.77rem}.stage-status{display:none}.field{width:100%}.relation{grid-template-columns:1fr}.relation .relation-text,.relation .changes{grid-column:1}.header h1{font-size:1.16rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="../mathezeit-rechte.css">
 </head>
 <body>
 <div class="wrap">
@@ -206,5 +207,7 @@ $("giantUndo").addEventListener("click",()=>{if(stage==="giant"&&task.bridge&&gC
 try{const saved=JSON.parse(localStorage.getItem('mathezeitMalFontV2')||'null');if(saved?.data&&/grund[\s_-]*schrift/i.test(saved.name||'')){const font=new FontFace('Grundschrift','url('+saved.data+')');font.load().then(f=>document.fonts.add(f)).catch(()=>{})}}catch{}
 reset();
 </script>
+
+<footer class="mz-rights" aria-label="Urheberrecht"><span>© 2026 Mathezeit · Eigene geschützte Inhalte</span><a href="../nutzungsbedingungen.html" target="_blank" rel="noopener" aria-label="Urheberrecht und Nutzung (öffnet in neuem Tab)">Urheberrecht &amp; Nutzung</a></footer>
 </body>
 </html>

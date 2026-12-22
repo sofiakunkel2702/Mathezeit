@@ -9,11 +9,12 @@
 @media(max-width:850px){.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.cash-money{width:calc(var(--cw)*.8)}.mini .cash-money{width:calc(var(--cw)*.56)}.cash-row{gap:8px 12px}.word-grid{grid-template-columns:1fr}.word-picture{min-height:100px}.word-picture .cash-money{width:calc(var(--cw)*.74)}}
 @media print{.cash-note img{display:none!important}.cash-note::after{content:attr(data-print-label);padding:5px;border:1px solid #777;border-radius:3px;font-size:16px}.cash-note{width:auto}}
-</style><script src="../mathezeit-vorlesestimme.js?v=1"></script><script src="../website-schrift.js?v=5"></script><script src="../klassentiere.js?v=1"></script><script src="../klassentier.js?v=3"></script><script src="./assets/euro-muenzen.js?v=1"></script><script src="./assets/euro-scheine.js?v=1"></script></head>
+</style><script src="../mathezeit-vorlesestimme.js?v=1"></script><script src="../website-schrift.js?v=5"></script><script src="../klassentiere.js?v=1"></script><script src="../klassentier.js?v=3"></script><script src="./assets/euro-muenzen.js?v=1"></script><script src="./assets/euro-scheine.js?v=1"></script><link rel="stylesheet" href="../mathezeit-rechte.css">
+</head>
 <body><header><div class="brand"><b>€</b> Mathezeit · Geld</div><div class="toolbar"><button id="overviewBtn" type="button">Unterrichtsreihe</button><button id="wordsBtn" type="button">Wortspeicher</button><button id="printBtn" type="button" class="small">Drucken</button><button id="full" type="button" class="small">Vollbild</button></div></header>
 <main id="main"></main>
 <dialog id="wordDialog"><div class="sectionhead"><h2>Wortspeicher Geld</h2><button id="closeWords" type="button">Schließen</button></div><div id="globalWords"></div></dialog>
-<footer class="footer">Mathezeit · Geldbeträge in Euro und Cent · Beispielpreise · Münzbilder: <a href="https://economy-finance.ec.europa.eu/euro/euro-coins-and-notes/euro-coins_en" target="_blank" rel="noopener noreferrer">Europäische Kommission</a> · Banknoten: <a href="https://www.ecb.europa.eu/euro/banknotes/images/html/index.de.html" target="_blank" rel="noopener noreferrer">EZB (Specimen)</a></footer>
+<footer class="footer">Mathezeit · Geldbeträge in Euro und Cent · Beispielpreise · Münzbilder: <a href="https://economy-finance.ec.europa.eu/euro/euro-coins-and-notes/euro-coins_en" target="_blank" rel="noopener noreferrer">Europäische Kommission</a> · Banknoten: <a href="https://www.ecb.europa.eu/euro/banknotes/images/html/index.de.html" target="_blank" rel="noopener noreferrer">EZB (Specimen)</a><span class="mz-rights mz-rights--embedded"><span>© 2026 Mathezeit · Eigene geschützte Inhalte</span><a href="../nutzungsbedingungen.html" target="_blank" rel="noopener" aria-label="Urheberrecht und Nutzung (öffnet in neuem Tab)">Urheberrecht &amp; Nutzung</a></span></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
