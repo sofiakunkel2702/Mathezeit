@@ -2,6 +2,17 @@
 (function boardTools(){
 'use strict';
 const NS='http://www.w3.org/2000/svg',D=document;
+// The standalone board waits for Cloud.prepare() before creating its DOM.
+// Do not mount the ink surface or bind the dock until that DOM exists.
+if(D.body.hasAttribute('data-mzw-standalone')&&(!D.getElementById('mzWidgetBoard')||!D.getElementById('mzwDock')?.querySelector('button[aria-label="Stift"]'))){
+ const observer=new MutationObserver(()=>{
+  if(!D.getElementById('mzWidgetBoard')||!D.getElementById('mzwDock')?.querySelector('button[aria-label="Stift"]'))return;
+  observer.disconnect();boardTools();
+ });
+ observer.observe(D.body,{childList:true,subtree:true});
+ return;
+}
+if(D.getElementById('mzInkLayer'))return;
 const el=(tag,cls)=>{const a=D.createElement(tag);if(cls)a.className=cls;return a};
 const svg=(tag,attrs={},parent)=>{const a=D.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,String(v));if(parent)parent.append(a);return a};
 const style=el('style');style.textContent=`
@@ -183,7 +194,6 @@ button(actions,'Schließen',()=>{controls.hidden=true;toggle.setAttribute('aria-
 toggle.onclick=()=>{controls.hidden=!controls.hidden;toggle.setAttribute('aria-expanded',String(!controls.hidden));if(controls.hidden)setMode('select')};
 D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!controls.hidden){setMode('select')}});
 window.addEventListener('resize',()=>{for(const o of objects.values()){o.x=Math.min(o.x,innerWidth);o.y=Math.min(o.y,innerHeight);position(o)}});
-window.mzTafelTools={open(){controls.hidden=!controls.hidden;toggle.setAttribute('aria-expanded',String(!controls.hidden));if(controls.hidden)setMode('select')},choose(m){if(tools.has(m)){if(mode!==m)setMode(m);else if(m!=='select')setMode('select');controls.hidden=true;toggle.setAttribute('aria-expanded','false')}},geometry(k){if(geoButtons.has(k)){geometryTool(k);controls.hidden=false;toggle.setAttribute('aria-expanded','true')}},undo(){undo.click()},current(){return mode},serializeDrawing,restoreDrawing};window.dispatchEvent(new Event('mz-board-ink-ready'));
 
 let dockMenu=null,dockAnchor=null,dockType=null,dockCloseTimer=null,dockTouch=false;
 const toolPrefs={pen:{color:'#293b31',width:4},marker:{color:'#f4d03f',width:5},shapes:{color:'#293b31',width:3}};
@@ -284,5 +294,8 @@ function initDockMenus(){
  window.addEventListener('resize',positionDockMenu);dock.addEventListener('scroll',closeDockMenu);
 }
 
-initDockMenus();setMode('select');redraw();
+initDockMenus();setMode('select');undo.disabled=true;
+// Publish only after all tools and menus are initialized; the board can now restore saved ink.
+window.mzTafelTools={open(){controls.hidden=!controls.hidden;toggle.setAttribute('aria-expanded',String(!controls.hidden));if(controls.hidden)setMode('select')},choose(m){if(tools.has(m)){if(mode!==m)setMode(m);else if(m!=='select')setMode('select');controls.hidden=true;toggle.setAttribute('aria-expanded','false')}},geometry(k){if(geoButtons.has(k)){geometryTool(k);controls.hidden=false;toggle.setAttribute('aria-expanded','true')}},undo(){undo.click()},current(){return mode},serializeDrawing,restoreDrawing};
+window.dispatchEvent(new Event('mz-board-ink-ready'));
 })();
