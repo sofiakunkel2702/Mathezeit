@@ -147,8 +147,19 @@ function precisePicture(type){
    block(154,75,10,10,12,6.6,20);block(335,102,10,1,13,7.2,22);block(420,232,1,1,26,13,38);
    label('100',154,247,26);label('10',405,212,26);label('1',420,291,26);
   }else{
-   const areas=[['H',100,10,10,'#dbe8cf'],['Z',300,10,1,'#d8e6f4'],['E',500,1,1,'#f3d9d6']];
-   for(const [name,x,w,d,tone] of areas){rounded(x-91,38,182,268,16,tone,'#c4b8aa');label(name,x,67,33);if(w===10&&d===10)block(x,120,10,10,8,5.3,17,false);else if(w===10)block(x-64,136,10,1,11,6.4,18,false);else block(x,150,1,1,29,15,44,false);}
+   // Stellenwerttafel arbeitet mit gleich großen Plättchen, nicht mit Dienes-Material.
+   // Das Beispiel zeigt exakt 2 Hunderter, 3 Zehner und 4 Einer (234).
+   const areas=[['H',100,2,'#e3efdf','#43834d','#a9ce9d'],['Z',300,3,'#e1ebfa','#3a72b5','#a0c9f0'],['E',500,4,'#f8e2e3','#bc4148','#f39b9f']];
+   for(const [name,x,count,tone,ink,light] of areas){
+    rounded(x-91,28,182,284,16,tone,ink);label(name,x,61,34,ink);line([x-79,88],[x+79,88],ink,2);
+    for(let i=0;i<count;i++){
+     const px=x-35+(i%2)*70,py=137+Math.floor(i/2)*68,r=27;oval(px+2,py+10,r*.95,r*.35,.14);
+     g.fillStyle=ink;g.beginPath();g.ellipse(px,py+3,r,r*.79,0,0,Math.PI*2);g.fill();
+     const grd=g.createRadialGradient(px-r*.38,py-r*.4,r*.10,px,py,r);grd.addColorStop(0,light);grd.addColorStop(.82,ink);grd.addColorStop(1,ink);
+     g.fillStyle=grd;g.beginPath();g.ellipse(px,py,r,r*.79,0,0,Math.PI*2);g.fill();g.strokeStyle=ink;g.lineWidth=1.5;g.stroke();
+    }
+    line([x-79,255],[x+79,255],ink,2);label(String(count),x,282,30,ink);
+   }
   }
  }else if(type==='ten-frame'){
   rounded(47,45,506,250,22,gradient(47,45,250,'#fffdf7','#e8d8c2'),'#ad987c');

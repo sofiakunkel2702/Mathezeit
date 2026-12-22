@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#efd6ca;--ink:#49362f;--green:#9a5849;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Grundschrift Regular','Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script><script src="./bibliothek-design.js?v=20261222-3d"></script><script src="./erfolgsfeuerwerk.js"></script><script src="./stellenwert.js?v=1"></script><script src="./rechenrahmen.js?v=3"></script><script src="./klassentiere.js?v=1"></script><script src="./klassentier-reaktionen.js?v=1"></script><script src="./laermampel.js?v=11"></script><script src="./website-schrift.js?v=4"></script><script defer src="./mathezeit-schriften.js?v=4"></script><script src="./mathezeit-plan-cloud.js?v=1"></script><link rel="stylesheet" href="./bibliothek-3d.css?v=20261222-3d"><link rel="stylesheet" href="./mathezeit-rechte.css">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#efd6ca;--ink:#49362f;--green:#9a5849;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Grundschrift Regular','Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script><script src="./bibliothek-design.js?v=20261222-3d-2"></script><script src="./erfolgsfeuerwerk.js"></script><script src="./stellenwert.js?v=1"></script><script src="./rechenrahmen.js?v=3"></script><script src="./klassentiere.js?v=1"></script><script src="./klassentier-reaktionen.js?v=1"></script><script src="./laermampel.js?v=11"></script><script src="./website-schrift.js?v=4"></script><script defer src="./mathezeit-schriften.js?v=4"></script><script src="./mathezeit-plan-cloud.js?v=1"></script><link rel="stylesheet" href="./bibliothek-3d.css?v=20261222-3d"><link rel="stylesheet" href="./mathezeit-rechte.css">
 </head><body data-mzw-standalone><style>
 #mzwDirectQuick{position:fixed;right:12px;bottom:12px;z-index:10020;max-width:calc(100vw - 24px);font:inherit;color:#293b31}
 #mzwDirectQuick summary{list-style:none;display:block;width:max-content;margin-left:auto;background:#fffefa;border:2px solid #d5dacd;border-radius:24px;padding:10px 15px;cursor:pointer;box-shadow:0 3px 14px #26352c22}
@@ -488,6 +488,73 @@ body.mzw-solo-geometry #mzInkPanel{bottom:8px}
 #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-compact=true] .mzw-phase-copy :is(small,p){display:none}
 #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-compact=true]:is([data-mzw-shape=circle],[data-mzw-shape=oval],[data-mzw-shape=pill]) .mzw-widget-head{width:72%;margin:8% 0 0}
 #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-compact=true]:is([data-mzw-shape=circle],[data-mzw-shape=oval],[data-mzw-shape=pill]) .mzw-phase-card{width:84%;margin:0 0 8%;align-self:center}
+
+/* Einheitliches Mathezeit-Design – Tonrosa-Akzente nur an den Bedienelementen.
+   Tafelhintergrund, Lineatur, Widget-Positionen und gespeicherte Inhalte bleiben unverändert. */
+#mzWidgetBoard:not(.mzw-solo){
+ --board-rose:#98515e;--board-rose-dark:#6d3946;--board-rose-soft:#f5e6e4;--board-border:#e3c9c8;
+ --board-paper:#fffdf9;background:#fffaf6;color:#52383d;
+}
+#mzWidgetBoard:not(.mzw-solo) #mzwHeader{
+ background:linear-gradient(180deg,#fffaf6,#f7eae8);
+ border:0;border-bottom:1px solid var(--board-border);padding:7px 12px;gap:7px;box-shadow:0 2px 6px #80535b0d;z-index:6;
+}
+#mzWidgetBoard:not(.mzw-solo) #mzwHeader strong{font-size:clamp(17px,1.8vw,23px);font-weight:700;color:#52383d}
+#mzWidgetBoard:not(.mzw-solo) :is(#mzwToolbar,#mzwPages){background:#fbf1ef;border-color:var(--board-border);padding:7px 10px}
+#mzWidgetBoard:not(.mzw-solo) #mzwDock{
+ background:#f7ebe9;border-top:1px solid var(--board-border);padding:6px 9px;gap:5px;min-height:62px;box-shadow:0 -3px 14px #85515b16;
+}
+#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock) button{
+ border:1px solid #e0c9c7;background:#fffdf9;color:#52383d;border-radius:11px;
+ box-shadow:0 2px 4px #80535b0a;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock) button:hover{border-color:#b9808a;background:#fff8f4;box-shadow:0 3px 7px #80535b18}
+#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar) .mzw-primary{
+ background:#98515e;border-color:#98515e;color:#fff;box-shadow:0 3px 7px #98515e24;
+}
+#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar) .mzw-primary:hover{background:#834653;color:white}
+#mzWidgetBoard:not(.mzw-solo) #mzwDock button{min-width:50px;min-height:49px;padding:4px 7px;gap:3px;font-size:12px;line-height:1.15}
+#mzWidgetBoard:not(.mzw-solo) :is(#mzwDock,#mzwPages) button[aria-pressed=true]{
+ background:#eac8ca;border-color:#ba808c;color:#623040;font-weight:700;box-shadow:inset 0 0 0 1px #cb969f,0 2px 5px #85515b14;
+}
+#mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-separator{height:39px;background:#dcbfbf;margin:0 3px}
+#mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-page-count{color:#76595d;background:#fffaf6;border:1px solid #e3c9c8;border-radius:9px;padding:5px 8px;white-space:nowrap}
+#mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-dock-icon{display:inline-grid;place-items:center;flex:none;width:25px;height:25px;line-height:1;font-size:21px}
+#mzWidgetBoard:not(.mzw-solo).mzw-has-dock-art #mzwDock .mzw-dock-icon[data-icon-tile]{
+ background-image:url('./assets/bibliothek-3d/tafelwerkzeuge.webp');background-repeat:no-repeat;background-size:400% 400%;border-radius:5px;
+ color:transparent;font-size:0;mix-blend-mode:multiply;
+}
+#mzWidgetBoard:not(.mzw-solo) #mzwDock button[aria-pressed=true] .mzw-dock-icon{mix-blend-mode:normal}
+#mzWidgetBoard:not(.mzw-solo) button:focus-visible,#mzwEditor button:focus-visible,#mzwBackgroundDialog button:focus-visible{outline:2px solid #98515e;outline-offset:2px}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget{border-radius:16px;box-shadow:0 3px 12px #6746501c;border-color:var(--widget-line,#e3c9c8)}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget.mzw-selected{outline:2px solid #98515e;outline-offset:1px}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=math],#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=geometry]{--widget-accent:#dcebf9;--widget-ink:#254e80;--widget-line:#aac9e6}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=science]{--widget-accent:#dbe9df;--widget-ink:#2f5947;--widget-line:#a9c5b4}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=german]{--widget-accent:#f5dcdf;--widget-ink:#8b3545;--widget-line:#d7a2aa}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget:is([data-mzw-tone=ritual],[data-mzw-tone=time],[data-mzw-tone=class]){--widget-accent:#f8e2cd;--widget-ink:#8b4b1f;--widget-line:#e4ba92}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=design]{--widget-accent:#eee3f4;--widget-ink:#67447c;--widget-line:#cdb6db}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=media]{--widget-accent:#f3e7d8;--widget-ink:#795537;--widget-line:#ddc8ab}
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone] .mzw-widget-head,
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget:has(.mzw-numberline) .mzw-widget-head,
+#mzWidgetBoard:not(.mzw-solo) .mzw-widget:has(.mzw-phase-card) .mzw-widget-head{
+ background:var(--widget-accent,#f5e6e4);color:var(--widget-ink,#52383d);border-color:var(--widget-line,#e3c9c8);
+}
+#mzWidgetBoard:not(.mzw-solo) .mzw-timer-graphic [data-mzw-ring]{stroke:#d69b60}
+#mzWidgetBoard:not(.mzw-solo) .mzw-timer-graphic :is([data-mzw-timer],[data-mzw-timer-state]){fill:#8b4b1f}
+#mzWidgetBoard:not(.mzw-solo) .mzw-timer-move{color:#8b4b1f}
+#mzwEditor,#mzwTemplateDialog,#mzwBackgroundDialog{background:#fffaf6;border-color:#e3c9c8;color:#52383d;box-shadow:0 12px 38px #68465322}
+#mzwEditor::backdrop,#mzwTemplateDialog::backdrop,#mzwBackgroundDialog::backdrop{background:#4f353d44}
+#mzwEditor :is(button,input:not([type=color]),textarea,select),#mzwTemplateDialog :is(button,input,select),#mzwBackgroundDialog button{border-color:#e3c9c8;border-radius:10px;background:#fffdf9;color:#52383d}
+#mzwEditor .mzw-primary,#mzwTemplateDialog .mzw-primary{background:#98515e;color:white;border-color:#98515e}
+#mzwBackgroundDialog button[aria-pressed=true]{background:#eac8ca;color:#623040;border-color:#ba808c}
+@media(max-width:700px){
+ #mzWidgetBoard:not(.mzw-solo) #mzwHeader{padding:5px 7px}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock{padding:5px 6px;min-height:58px}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock button{min-width:43px;min-height:45px;padding:3px 6px;font-size:11px}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-dock-icon{width:23px;height:23px}
+}
+@media(prefers-reduced-motion:reduce){#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock) button{transition:none}}
+
 `;D.head.append(css);
 const board=make('section');board.id='mzWidgetBoard';board.hidden=true;board.setAttribute('aria-label','Meine Unterrichtstafel');D.body.append(board);
 const head=make('div');head.id='mzwHeader';board.append(head);append(head,make('strong','','Meine Unterrichtstafel'));
@@ -521,7 +588,9 @@ const pages=make('div');pages.id='mzwPages';board.append(pages);
 const stage=make('div');stage.id='mzwStage';board.append(stage);
 let inkPageId=null,inkSize='';function restorePageInk(force=false){if(soloMode||!window.mzTafelTools?.restoreDrawing)return;const p=page();if(!p)return;const r=stage.getBoundingClientRect(),size=[r.left,r.top,r.width,r.height].join(':');if(!force&&inkPageId===p.id&&inkSize===size)return;inkPageId=p.id;inkSize=size;window.mzTafelTools.restoreDrawing(p.ink||null)}window.addEventListener('mz-board-ink-ready',()=>restorePageInk(true));window.addEventListener('mz-board-ink-change',e=>{if(soloMode||!shown||inkPageId!==page()?.id)return;page().ink=e.detail;scheduleSave()});
 const dock=make('footer');dock.id='mzwDock';board.append(dock);
-function dockButton(icon,label,fn){const b=button(dock,'',fn);b.append(make('span','',icon),make('span','',label));b.title=label;b.setAttribute('aria-label',label);return b}
+const dockArt={'Auswahl':0,'Stift':1,'Marker':2,'Radierer':3,'Linie':4,'Formen / Farben':5,'Rückgängig':6,'Text':7,'Timer':8,'Sozialform':9,'Bibliothek':10,'Bild':11,'Geodreieck':12,'Hintergrund':13,'Tafel':14,'Speichern':15};
+const dockArtImage=new Image();dockArtImage.onload=()=>board.classList.add('mzw-has-dock-art');dockArtImage.src='./assets/bibliothek-3d/tafelwerkzeuge.webp';
+function dockButton(icon,label,fn){const b=button(dock,'',fn),glyph=make('span','mzw-dock-icon',icon);glyph.setAttribute('aria-hidden','true');if(Object.hasOwn(dockArt,label)){const tile=dockArt[label];glyph.dataset.iconTile=String(tile);glyph.style.backgroundPosition=(tile%4*100/3)+'% '+(Math.floor(tile/4)*100/3)+'%'}b.append(glyph,make('span','',label));b.title=label;b.setAttribute('aria-label',label);return b}
 function sep(){dock.append(make('span','mzw-separator'))}
 function callDraw(name,arg){const t=window.mzTafelTools;if(!t&&document.readyState==='loading'){window.addEventListener('DOMContentLoaded',()=>callDraw(name,arg),{once:true});return}if(!t||typeof t[name]!=='function'){status.textContent='Tafelwerkzeuge konnten nicht geladen werden. Bitte die Seite neu laden.';return}t[name](arg);refreshDock()}
 const drawBtns=new Map();for(const [id,icon,label] of [['select','↖','Auswahl'],['pen','✎','Stift'],['marker','▰','Marker'],['erase','◇','Radierer'],['line','╱','Linie']])drawBtns.set(id,dockButton(icon,label,()=>callDraw('choose',id)));
