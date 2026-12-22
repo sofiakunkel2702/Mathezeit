@@ -1,0 +1,86 @@
+/* Mathezeit · Materialsammlung in Tonrosa mit realistischen 3D-Symbolen */
+body[data-studio-page="home"],body[data-studio-page="folder"]{
+  background-color:#ebd0d0;
+  background-image:linear-gradient(145deg,#efdada 0%,#e7c7c9 100%);
+}
+#homePage.mz-master,#library.mz-master,#mzwLibrary{
+  --rose-ink:#52383d;--rose-muted:#76595d;--rose-edge:#e3c9c8;--rose-soft:#f5e6e4;--rose-active:#e9c2c6;--rose-strong:#98515e;
+  color:var(--rose-ink);background:#f4e1df!important;border-color:var(--rose-edge)!important;
+  box-shadow:0 12px 42px #85515b16;
+}
+#homePage.mz-master .mzw-lib-header,#library.mz-master .mzw-lib-header,#mzwLibrary .mzw-lib-header{background:#fffaf6;border-color:var(--rose-edge)}
+#homePage.mz-master .mzw-lib-main,#library.mz-master .mzw-lib-main,#mzwLibrary .mzw-lib-main{background:#f1dddc;color:var(--rose-ink);padding-top:20px}
+#homePage.mz-master .mzw-lib-sidebar,#library.mz-master .mzw-lib-sidebar,#mzwLibrary .mzw-lib-sidebar{background:#f8eeeb;border-color:var(--rose-edge)}
+#homePage.mz-master .mzw-lib-nav,#library.mz-master .mzw-lib-nav,#mzwLibrary .mzw-lib-nav{border-radius:11px;min-height:44px}
+#homePage.mz-master .mzw-lib-nav:hover,#library.mz-master .mzw-lib-nav:hover,#mzwLibrary .mzw-lib-nav:hover{background:#f2dedc}
+#homePage.mz-master .mzw-lib-nav[aria-pressed=true],#library.mz-master .mzw-lib-nav[aria-pressed=true],#mzwLibrary .mzw-lib-nav[aria-pressed=true]{
+  background:#ebc8c9;border-color:#c9959e;color:#643944;font-weight:700;
+}
+#homePage.mz-master .mz-master-top h3,#library.mz-master .mz-master-top h3,#mzwLibrary .mzw-lib-titleline h3{font-size:clamp(23px,2.4vw,32px);line-height:1.24;color:#52383d}
+#homePage.mz-master #mzSearch,#library.mz-master input[type=search],#mzwLibrary .mzw-lib-search{background:#fffefa;border-color:#d6b8b8;border-radius:14px}
+#homePage.mz-master .mz-grade-filter{background:#f9efed;border-color:#dec0c1;border-radius:13px;padding:12px}
+#homePage.mz-master .mz-grade-filter button{background:#fffaf7;border:1px solid #d9bfc0;border-radius:10px;color:#52383d}
+#homePage.mz-master .mz-grade-filter button[aria-pressed=true]{background:#e8c1c5;border-color:#ba808c;color:#60333f;font-weight:700}
+#homePage.mz-master .mz-grade-filter small{color:#76595d}
+#homePage.mz-master #mzHomeFavorites{margin:16px 0 20px;background:#fff8f4;border:1px solid #e1c4c3;border-radius:16px;padding:10px 14px}
+#homePage.mz-master #mzHomeFavorites .mzw-lib-empty{padding:9px 5px;text-align:left;color:#76595d}
+#homePage.mz-master #mzHomeFavorites .mz-shelf-label{margin-top:0}
+#homePage.mz-master .mzw-lib-card,#library.mz-master .mzw-lib-card,#mzwLibrary .mzw-lib-card{
+  --lib-accent:#e8e0d6;--lib-ink:#57483d;position:relative;
+  border:1px solid #e0cac4;border-radius:19px;background:#fffdf9;padding:10px;
+  box-shadow:0 4px 11px #8b5e5e14;transition:box-shadow .22s ease,transform .22s ease;
+}
+#homePage.mz-master .mzw-lib-card:hover,#library.mz-master .mzw-lib-card:hover,#mzwLibrary .mzw-lib-card:hover{
+  transform:translateY(-3px);box-shadow:0 9px 20px #85515b26;
+}
+#homePage.mz-master .mzw-lib-card[data-tone=math],#library.mz-master .mzw-lib-card[data-tone=math],#mzwLibrary .mzw-lib-card[data-tone=math]{--lib-accent:#e5eedc;--lib-ink:#31553b}
+#homePage.mz-master .mzw-lib-card[data-tone=class],#library.mz-master .mzw-lib-card[data-tone=class],#mzwLibrary .mzw-lib-card[data-tone=class]{--lib-accent:#eee7f5;--lib-ink:#644e83}
+#homePage.mz-master .mzw-lib-card[data-tone=design],#library.mz-master .mzw-lib-card[data-tone=design],#mzwLibrary .mzw-lib-card[data-tone=design]{--lib-accent:#fcf0d7;--lib-ink:#755520}
+#homePage.mz-master .mzw-lib-card[data-tone=geometry],#library.mz-master .mzw-lib-card[data-tone=geometry],#mzwLibrary .mzw-lib-card[data-tone=geometry]{--lib-accent:#e3edf6;--lib-ink:#365a73}
+#homePage.mz-master .mzw-lib-card[data-tone=time],#library.mz-master .mzw-lib-card[data-tone=time],#mzwLibrary .mzw-lib-card[data-tone=time]{--lib-accent:#dfebec;--lib-ink:#3b6267}
+#homePage.mz-master .mzw-lib-card[data-tone=media],#library.mz-master .mzw-lib-card[data-tone=media],#mzwLibrary .mzw-lib-card[data-tone=media]{--lib-accent:#f6e2d4;--lib-ink:#774d35}
+#homePage.mz-master .mzw-lib-card .mzw-lib-preview,#library.mz-master .mzw-lib-card .mzw-lib-preview,#mzwLibrary .mzw-lib-card .mzw-lib-preview{
+  position:relative;border-radius:13px;aspect-ratio:1.5;overflow:hidden;background:var(--lib-accent);display:grid;place-items:center;
+}
+.mzw-lib-preview .mzw-3d-art,.mzw-lib-preview .mzw-3d-precise{transition:transform .26s ease;transform-origin:center}
+.mzw-lib-card:hover .mzw-3d-art,.mzw-lib-card:hover .mzw-3d-precise{transform:scale(1.035)}
+#homePage.mz-master .mzw-lib-card .mzw-lib-name,#library.mz-master .mzw-lib-card .mzw-lib-name,#mzwLibrary .mzw-lib-card .mzw-lib-name{color:#332a2b;line-height:1.23;font-size:clamp(16px,1.55vw,21px)}
+#homePage.mz-master .mzw-lib-card .mzw-lib-tag,#library.mz-master .mzw-lib-card .mzw-lib-tag,#mzwLibrary .mzw-lib-card .mzw-lib-tag{color:var(--lib-ink);font-weight:600}
+#homePage.mz-master .mzw-lib-card .mzw-lib-desc,#library.mz-master .mzw-lib-card .mzw-lib-desc,#mzwLibrary .mzw-lib-card .mzw-lib-desc{color:#6e5d60;line-height:1.4}
+#homePage.mz-master .mzw-lib-card button.mzw-lib-star,#library.mz-master .mzw-lib-card button.mzw-lib-star,#mzwLibrary .mzw-lib-card button.mzw-lib-star{color:#a46b15;background:#fffdf7;box-shadow:0 2px 6px #4837291a;transition:transform .18s ease,background .18s ease}
+#homePage.mz-master .mzw-lib-card button.mzw-lib-star[aria-pressed=true],#library.mz-master .mzw-lib-card button.mzw-lib-star[aria-pressed=true],#mzwLibrary .mzw-lib-card button.mzw-lib-star[aria-pressed=true]{color:#b16f0d;background:#fff0c8}
+.mzw-lib-card button.mzw-lib-star:active{transform:scale(.88)}
+#homePage.mz-master .mzw-lib-card .mzw-lib-actions,#library.mz-master .mzw-lib-card .mzw-lib-actions,#mzwLibrary .mzw-lib-card .mzw-lib-actions{border-color:#eee1dd;gap:6px;flex-wrap:wrap}
+#homePage.mz-master .mzw-lib-card button.mzw-lib-start,#library.mz-master .mzw-lib-card button.mzw-lib-start,#mzwLibrary .mzw-lib-card button.mzw-lib-start{
+  color:var(--lib-ink);background:var(--lib-accent);padding:7px 12px;flex:1;text-align:center;border-radius:11px;min-height:42px;font-weight:700;
+}
+#homePage.mz-master .mzw-lib-card button.mzw-lib-plus,#library.mz-master .mzw-lib-card button.mzw-lib-plus,#mzwLibrary .mzw-lib-card button.mzw-lib-plus{background:#edd6d5;color:#793c4b;border-radius:11px}
+#homePage.mz-master .mzw-lib-card button.mzw-lib-plus[data-added=true],#library.mz-master .mzw-lib-card button.mzw-lib-plus[data-added=true],#mzwLibrary .mzw-lib-card button.mzw-lib-plus[data-added=true]{background:#98515e;color:white}
+#homePage.mz-master button:focus-visible,#library.mz-master button:focus-visible,#mzwLibrary button:focus-visible{outline:3px solid #98515e;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.mzw-lib-card,.mzw-lib-card .mzw-3d-art,.mzw-lib-card .mzw-3d-precise,.mzw-lib-card button.mzw-lib-star{transition:none!important;transform:none!important}}
+
+/* Fachfarben sind über alle Kartenebenen hinweg fest zugeordnet. */
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-tone=math]{--lib-accent:#dcebf9;--lib-ink:#254e80;--type-edge:#6296ca}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-tone=science]{--lib-accent:#dbe9df;--lib-ink:#2f5947;--type-edge:#719b83}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-tone=german]{--lib-accent:#f5dcdf;--lib-ink:#8b3545;--type-edge:#c46c7a}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-tone=ritual]{--lib-accent:#f8e2cd;--lib-ink:#8b4b1f;--type-edge:#db9b5b}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-tone=design]{--lib-accent:#eee3f4;--lib-ink:#67447c;--type-edge:#ad8bbd}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-tone=media]{--lib-accent:#f3e7d8;--lib-ink:#795537;--type-edge:#c9a981}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card:is([data-tone=math],[data-tone=science],[data-tone=german],[data-tone=ritual]) .mzw-lib-preview{
+ background:var(--lib-accent)!important;
+}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-card-type=unit]{border-top:5px solid var(--type-edge,#aa7d85);padding-top:7px}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[data-card-type=exercise]{border:1.5px solid var(--type-edge,#d8b8b5);background:#fffdf9}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;min-height:0}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-type-badge{display:inline-flex;font-size:12px;line-height:1.3;font-weight:700;border-radius:6px;padding:3px 7px;color:var(--lib-ink);background:var(--lib-accent);border:1px solid transparent;white-space:normal}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) [data-card-type=exercise] .mzw-lib-type-badge{background:#fffefa;border:1px solid var(--type-edge,#d8b8b5)}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) [data-card-type=unit] .mzw-lib-type-badge{background:var(--lib-ink);color:#fff}
+:is(#homePage.mz-master,#library.mz-master,#mzwLibrary) .mzw-lib-card[hidden]{display:none!important}
+.mz-type-filter{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0 15px}
+.mz-type-filter strong{font-size:14px;color:#66464d}
+.mz-type-filter button{font:inherit;font-size:14px;padding:8px 11px;border:1px solid #d5b3b6;border-radius:9px;background:#fffaf6;color:#633b46;cursor:pointer}
+.mz-type-filter button[aria-pressed=true]{background:#e8c1c5;color:#5d303b;border-color:#b77c89;font-weight:bold}
+:is(#homePage.mz-master,#library.mz-master) .mzw-lib-card[data-tone=math] .mz-folder-color,
+:is(#homePage.mz-master,#library.mz-master) .mzw-lib-card[data-tone=science] .mz-folder-color,
+:is(#homePage.mz-master,#library.mz-master) .mzw-lib-card[data-tone=german] .mz-folder-color,
+:is(#homePage.mz-master,#library.mz-master) .mzw-lib-card[data-tone=ritual] .mz-folder-color{display:none!important}
