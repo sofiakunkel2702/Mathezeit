@@ -28,7 +28,7 @@ const style=el('style');style.textContent=`
 #mzInkPanel input[type=color]{height:35px;width:42px;border:1px solid var(--line);border-radius:6px;background:white}
 @media(max-width:600px){#mzInkPanel{bottom:8px;left:8px}#mzInkPanel button{padding:7px;font-size:13px}}
 `;
-style.textContent+=`body[data-mzw-standalone] #mzInkLayer{z-index:4}body[data-mzw-standalone] #mzwHeader,body[data-mzw-standalone] #mzwToolbar,body[data-mzw-standalone] #mzwPages{position:relative;z-index:6}`;
+style.textContent+=`body[data-mzw-standalone] #mzInkLayer{z-index:4}body[data-mzw-standalone] #mzInkLayer.mz-ink-active{z-index:5}body[data-mzw-standalone] #mzwDock{position:relative;z-index:6}body[data-mzw-standalone] #mzwHeader,body[data-mzw-standalone] #mzwToolbar,body[data-mzw-standalone] #mzwPages{position:relative;z-index:6}`;
 D.head.append(style);
 const surface=svg('svg',{id:'mzInkLayer','aria-label':'Zeichenfläche und Geometriewerkzeuge'});(D.body.hasAttribute('data-mzw-standalone')&&D.getElementById('mzWidgetBoard')||D.body).append(surface);
 const ink=svg('g',{},surface),preview=svg('g',{},surface),geo=svg('g',{id:'mzGeometryObjects'},surface);
@@ -198,7 +198,7 @@ function syncDockSelection(){
 function activateDock(id){if(mode!==id)setMode(id);syncDockSelection()}
 function applyDockPrefs(type){const p=toolPrefs[type];color=p.color;width=p.width;cp.value=color;wr.value=width}
 function closeDockMenu(){clearTimeout(dockCloseTimer);if(dockAnchor)dockAnchor.setAttribute('aria-expanded','false');if(dockMenu)dockMenu.hidden=true;dockAnchor=null;dockType=null;dockTouch=false}
-function scheduleDockClose(){clearTimeout(dockCloseTimer);if(!dockTouch)dockCloseTimer=setTimeout(closeDockMenu,220)}
+function scheduleDockClose(){clearTimeout(dockCloseTimer);if(!dockTouch)dockCloseTimer=setTimeout(closeDockMenu,450)}
 function positionDockMenu(){
  if(!dockAnchor||!dockMenu||dockMenu.hidden)return;
  const r=dockAnchor.getBoundingClientRect();dockMenu.style.left='8px';dockMenu.style.bottom=Math.max(8,innerHeight-r.top+5)+'px';
