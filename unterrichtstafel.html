@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#efd6ca;--ink:#49362f;--green:#9a5849;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Grundschrift Regular','Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script><script src="./bibliothek-design.js?v=20261222-3d-2"></script><script src="./erfolgsfeuerwerk.js"></script><script src="./stellenwert.js?v=1"></script><script src="./rechenrahmen.js?v=3"></script><script src="./klassentiere.js?v=1"></script><script src="./klassentier-reaktionen.js?v=1"></script><script src="./laermampel.js?v=11"></script><script src="./website-schrift.js?v=4"></script><script defer src="./mathezeit-schriften.js?v=4"></script><script src="./mathezeit-plan-cloud.js?v=1"></script><link rel="stylesheet" href="./bibliothek-3d.css?v=20261222-3d"><link rel="stylesheet" href="./mathezeit-rechte.css">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathezeit – Meine Unterrichtstafel</title><style>:root{--bg:#f7f1e6;--sage:#e6ecdf;--ink:#344637;--green:#426746;--paper:#fffefa;--line:#e4dccb;--font:Grundschrift,'Grundschrift Regular','Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}#mzwLoading{padding:30px;text-align:center}#mzwLoading a{color:var(--green)}</style><script src="./timer-phasenbilder.js?v=20261215-3"></script><script src="./bibliothek-design.js?v=20261222-3d-2"></script><script src="./erfolgsfeuerwerk.js"></script><script src="./stellenwert.js?v=1"></script><script src="./rechenrahmen.js?v=3"></script><script src="./klassentiere.js?v=1"></script><script src="./klassentier-reaktionen.js?v=1"></script><script src="./laermampel.js?v=11"></script><script src="./website-schrift.js?v=4"></script><script defer src="./mathezeit-schriften.js?v=4"></script><script src="./mathezeit-plan-cloud.js?v=1"></script><link rel="stylesheet" href="./bibliothek-3d.css?v=20261222-3d"><link rel="stylesheet" href="./mathezeit-rechte.css">
 </head><body data-mzw-standalone><style>
 #mzwDirectQuick{position:fixed;right:12px;bottom:12px;z-index:10020;max-width:calc(100vw - 24px);font:inherit;color:#293b31}
 #mzwDirectQuick summary{list-style:none;display:block;width:max-content;margin-left:auto;background:#fffefa;border:2px solid #d5dacd;border-radius:24px;padding:10px 15px;cursor:pointer;box-shadow:0 3px 14px #26352c22}
@@ -39,7 +39,7 @@ function getPhase(d){return phaseList.find(p=>p[0]===d.phase)||phaseList[0]}
 function getNoise(d){return noiseList.some(n=>n[0]===d.noise)?d.noise:phaseNoise[getPhase(d)[0]]}
 function changePhase(d,id){if(!phaseList.some(p=>p[0]===id)||d.phase===id)return;d.phase=id;d.noise=phaseNoise[id];delete d.phaseName;delete d.instruction;delete d.phaseImage}
 const defaults={material:{id:'',title:''},text:{text:'Guten Morgen, liebe Klasse!'},tasks:{text:'Bearbeite die Aufgaben.'},timer:{minutes:5,left:300,end:0},phase:{phase:'single',assignment:''},noise:{phase:'single'},day:{text:'Morgenkreis\nMathematik\nFrühstückspause\nDeutsch',done:[]},clock:{},random:{text:'',result:''},image:{url:'',alt:'Eigenes Bild'},canva:{url:''},genially:{url:''},web:{url:''},calc:{value:'0'},numberline:{max:20,start:0,end:20,section:false,arrows:[],mode:'board',ticks:'auto'},beads:{rows:[0,0,0,0,0,0,0,0,0,0]},place:{h:0,t:0,o:0},counters:{cells:Array(20).fill(0)},traffic:{light:'green'},date:{},dice:{value:1},ruler:{},triangle:{},angle:{}};
-function newPage(name='Tafelseite'){return {id:uid(),name,bg:'#f7f1e6',grid:'blank',gridSize:56,widgets:[]}}
+function newPage(name='Tafelseite'){return {id:uid(),name,bg:'#faf7f2',grid:'blank',gridSize:56,widgets:[]}}
 function read(k,fallback){try{const raw=Cloud&&[key,templatesKey].includes(k)?Cloud.read('board',k):localStorage.getItem(k);const x=JSON.parse(raw||'null');return x??fallback}catch{return fallback}}
 const soloMode=!!soloId&&soloId!=='material'&&Object.hasOwn(catalog,soloId);let book=soloMode?null:read(key,null);if(!book||!Array.isArray(book.pages)||!book.pages.length)book={pages:[newPage('Meine Unterrichtstafel')],current:null};
 book.pages=book.pages.filter(p=>p&&Array.isArray(p.widgets));if(!book.pages.length)book.pages=[newPage('Meine Unterrichtstafel')];book.current=book.pages.some(p=>p.id===book.current)?book.current:book.pages[0].id;const missingRequestedPage=!!requestedPage&&!book.pages.some(p=>p.id===requestedPage);if(requestedPage&&!missingRequestedPage)book.current=requestedPage;
@@ -489,78 +489,91 @@ body.mzw-solo-geometry #mzInkPanel{bottom:8px}
 #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-compact=true]:is([data-mzw-shape=circle],[data-mzw-shape=oval],[data-mzw-shape=pill]) .mzw-widget-head{width:72%;margin:8% 0 0}
 #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-compact=true]:is([data-mzw-shape=circle],[data-mzw-shape=oval],[data-mzw-shape=pill]) .mzw-phase-card{width:84%;margin:0 0 8%;align-self:center}
 
-/* Einheitliches Mathezeit-Design – Tonrosa-Akzente nur an den Bedienelementen.
-   Tafelhintergrund, Lineatur, Widget-Positionen und gespeicherte Inhalte bleiben unverändert. */
-#mzWidgetBoard:not(.mzw-solo){
- --board-rose:#98515e;--board-rose-dark:#6d3946;--board-rose-soft:#f5e6e4;--board-border:#e3c9c8;
- --board-paper:#fffdf9;background:#fffaf6;color:#52383d;
-}
-#mzWidgetBoard:not(.mzw-solo) #mzwHeader{
- background:linear-gradient(180deg,#fffaf6,#f7eae8);
- border:0;border-bottom:1px solid var(--board-border);padding:7px 12px;gap:7px;box-shadow:0 2px 6px #80535b0d;z-index:6;
-}
-#mzWidgetBoard:not(.mzw-solo) #mzwHeader strong{font-size:clamp(17px,1.8vw,23px);font-weight:700;color:#52383d}
-#mzWidgetBoard:not(.mzw-solo) :is(#mzwToolbar,#mzwPages){background:#fbf1ef;border-color:var(--board-border);padding:7px 10px}
-#mzWidgetBoard:not(.mzw-solo) #mzwDock{
- background:#f7ebe9;border-top:1px solid var(--board-border);padding:6px 9px;gap:5px;min-height:62px;box-shadow:0 -3px 14px #85515b16;
-}
-#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock) button{
- border:1px solid #e0c9c7;background:#fffdf9;color:#52383d;border-radius:11px;
- box-shadow:0 2px 4px #80535b0a;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
-}
-#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock) button:hover{border-color:#b9808a;background:#fff8f4;box-shadow:0 3px 7px #80535b18}
-#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar) .mzw-primary{
- background:#98515e;border-color:#98515e;color:#fff;box-shadow:0 3px 7px #98515e24;
-}
-#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar) .mzw-primary:hover{background:#834653;color:white}
-#mzWidgetBoard:not(.mzw-solo) #mzwDock button{min-width:50px;min-height:49px;padding:4px 7px;gap:3px;font-size:12px;line-height:1.15}
-#mzWidgetBoard:not(.mzw-solo) :is(#mzwDock,#mzwPages) button[aria-pressed=true]{
- background:#eac8ca;border-color:#ba808c;color:#623040;font-weight:700;box-shadow:inset 0 0 0 1px #cb969f,0 2px 5px #85515b14;
-}
-#mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-separator{height:39px;background:#dcbfbf;margin:0 3px}
-#mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-page-count{color:#76595d;background:#fffaf6;border:1px solid #e3c9c8;border-radius:9px;padding:5px 8px;white-space:nowrap}
-#mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-dock-icon{display:inline-grid;place-items:center;flex:none;width:25px;height:25px;line-height:1;font-size:21px}
-#mzWidgetBoard:not(.mzw-solo).mzw-has-dock-art #mzwDock .mzw-dock-icon[data-icon-tile]{
- background-image:url('./assets/bibliothek-3d/tafelwerkzeuge.webp');background-repeat:no-repeat;background-size:400% 400%;border-radius:5px;
- color:transparent;font-size:0;mix-blend-mode:multiply;
-}
-#mzWidgetBoard:not(.mzw-solo) #mzwDock button[aria-pressed=true] .mzw-dock-icon{mix-blend-mode:normal}
-#mzWidgetBoard:not(.mzw-solo) button:focus-visible,#mzwEditor button:focus-visible,#mzwBackgroundDialog button:focus-visible{outline:2px solid #98515e;outline-offset:2px}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget{border-radius:16px;box-shadow:0 3px 12px #6746501c;border-color:var(--widget-line,#e3c9c8)}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget.mzw-selected{outline:2px solid #98515e;outline-offset:1px}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=math],#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=geometry]{--widget-accent:#dcebf9;--widget-ink:#254e80;--widget-line:#aac9e6}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=science]{--widget-accent:#dbe9df;--widget-ink:#2f5947;--widget-line:#a9c5b4}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=german]{--widget-accent:#f5dcdf;--widget-ink:#8b3545;--widget-line:#d7a2aa}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget:is([data-mzw-tone=ritual],[data-mzw-tone=time],[data-mzw-tone=class]){--widget-accent:#f8e2cd;--widget-ink:#8b4b1f;--widget-line:#e4ba92}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=design]{--widget-accent:#eee3f4;--widget-ink:#67447c;--widget-line:#cdb6db}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=media]{--widget-accent:#f3e7d8;--widget-ink:#795537;--widget-line:#ddc8ab}
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone] .mzw-widget-head,
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget:has(.mzw-numberline) .mzw-widget-head,
-#mzWidgetBoard:not(.mzw-solo) .mzw-widget:has(.mzw-phase-card) .mzw-widget-head{
- background:var(--widget-accent,#f5e6e4);color:var(--widget-ink,#52383d);border-color:var(--widget-line,#e3c9c8);
-}
-#mzWidgetBoard:not(.mzw-solo) .mzw-timer-graphic [data-mzw-ring]{stroke:#d69b60}
-#mzWidgetBoard:not(.mzw-solo) .mzw-timer-graphic :is([data-mzw-timer],[data-mzw-timer-state]){fill:#8b4b1f}
-#mzWidgetBoard:not(.mzw-solo) .mzw-timer-move{color:#8b4b1f}
-#mzwEditor,#mzwTemplateDialog,#mzwBackgroundDialog{background:#fffaf6;border-color:#e3c9c8;color:#52383d;box-shadow:0 12px 38px #68465322}
-#mzwEditor::backdrop,#mzwTemplateDialog::backdrop,#mzwBackgroundDialog::backdrop{background:#4f353d44}
-#mzwEditor :is(button,input:not([type=color]),textarea,select),#mzwTemplateDialog :is(button,input,select),#mzwBackgroundDialog button{border-color:#e3c9c8;border-radius:10px;background:#fffdf9;color:#52383d}
-#mzwEditor .mzw-primary,#mzwTemplateDialog .mzw-primary{background:#98515e;color:white;border-color:#98515e}
-#mzwBackgroundDialog button[aria-pressed=true]{background:#eac8ca;color:#623040;border-color:#ba808c}
-@media(max-width:700px){
- #mzWidgetBoard:not(.mzw-solo) #mzwHeader{padding:5px 7px}
- #mzWidgetBoard:not(.mzw-solo) #mzwDock{padding:5px 6px;min-height:58px}
- #mzWidgetBoard:not(.mzw-solo) #mzwDock button{min-width:43px;min-height:45px;padding:3px 6px;font-size:11px}
- #mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-dock-icon{width:23px;height:23px}
-}
-@media(prefers-reduced-motion:reduce){#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock) button{transition:none}}
+/* Mathezeit: ruhige helle Tafel, dezente Tonrosa-Akzente; gespeicherte Tafeln unverändert. */
+ #mzWidgetBoard:not(.mzw-solo){--board-rose:#ac7163;--board-rose-dark:#814c40;--board-rose-soft:#f5e8e1;--board-border:#ded5c7;--board-paper:#fffdf9;--board-ink:#344637;background:#faf7f2;color:var(--board-ink)}
+ #mzWidgetBoard:not(.mzw-solo) #mzwHeader{background:#faf7f2;border:0;border-bottom:1px solid var(--board-border);padding:10px 14px;gap:8px;box-shadow:0 2px 6px #5945330c;z-index:6}
+ #mzWidgetBoard:not(.mzw-solo) #mzwHeader strong{font-size:clamp(17px,2vw,24px);font-weight:750;color:#344637;flex:1;margin:0;text-align:center}
+ #mzWidgetBoard:not(.mzw-solo) #mzwHeader .mzw-home{order:-1;font-weight:700}
+ #mzWidgetBoard:not(.mzw-solo) :is(#mzwToolbar,#mzwPages){background:#f6f1e9;border-color:var(--board-border);padding:7px 10px}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock{background:#eee6db;border-color:var(--board-border);padding:8px;gap:5px;min-height:62px;box-shadow:0 -2px 10px #5945330d}
+ #mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock,#mzwPageDock) button{border:1px solid #ded5c7;background:#fffdf9;color:var(--board-ink);border-radius:11px;box-shadow:0 2px 3px #59453313;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
+ #mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock,#mzwPageDock) button:hover{border-color:#b89986;background:#fffaf4;box-shadow:0 3px 7px #59453316}
+ #mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar) .mzw-primary{background:#e6ecdf;border-color:#a4b29b;color:#344637;font-weight:700}
+ #mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar) .mzw-primary:hover{background:#d9e3d1;border-color:#819675}
+ #mzWidgetBoard:not(.mzw-solo) #mzwHeader .mzw-save{background:var(--board-rose-dark);border-color:var(--board-rose-dark);color:#fff;font-weight:700}
+ #mzWidgetBoard:not(.mzw-solo) #mzwHeader .mzw-save:hover{background:#704238;color:#fff}
+ #mzWidgetBoard:not(.mzw-solo) :is(#mzwDock,#mzwPages,#mzwPageDock) button[aria-pressed=true]{background:var(--board-rose-soft);border-color:var(--board-rose);color:#653d33;font-weight:700;box-shadow:inset 0 0 0 1px #c99c90,0 2px 4px #59453312}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock button{min-width:50px;min-height:49px;padding:4px 7px;gap:3px;font-size:12px;line-height:1.15}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-separator{height:36px;background:#d8cbbd;margin:0 3px}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-dock-title{display:none}
+ #mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-dock-icon{display:inline-grid;place-items:center;flex:none;width:29px;height:29px;line-height:1;font-size:21px}
+ #mzWidgetBoard:not(.mzw-solo).mzw-has-dock-art #mzwDock .mzw-dock-icon[data-icon-tile]{background-image:url('./assets/bibliothek-3d/tafelwerkzeuge.webp');background-repeat:no-repeat;background-size:400% 400%;border-radius:5px;color:transparent;font-size:0;mix-blend-mode:multiply}
+ #mzWidgetBoard:not(.mzw-solo).mzw-has-dock-art #mzwDock .mzw-dock-icon[data-icon-atlas=grundlagen]{background-image:url('./assets/bibliothek-3d/grundlagen.webp')}
+ #mzWidgetBoard:not(.mzw-solo) button:focus-visible,#mzwEditor button:focus-visible,#mzwBackgroundDialog button:focus-visible{outline:2px solid #814c40;outline-offset:2px}
+ #mzWidgetBoard:not(.mzw-solo) #mzwStage{border:1px solid #ded5c7;border-radius:14px;margin:6px;min-width:0;min-height:0}
+ #mzWidgetBoard:not(.mzw-solo).mzw-present #mzwStage{border-radius:0;margin:0;border:0}
+ #mzwPageDock{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:46px;padding:5px 12px;background:#faf7f2;border-top:1px solid #ded5c7;overflow-x:auto;white-space:nowrap}
+ #mzwPageDock button{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:13px;min-height:34px;padding:5px 9px}
+ #mzwPageDock .mzw-dock-icon{font-size:18px}
+ #mzwPageDock .mzw-page-count{color:#653d33;background:#f5e8e1;border:1px solid #c99c90;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
+ #mzWidgetBoard.mzw-solo #mzwPageDock{display:none!important}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget{box-shadow:0 3px 10px #59453319;border-color:var(--widget-line,#ded5c7)}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget.mzw-selected{outline:2px solid var(--board-rose);outline-offset:1px}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=math],#mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=geometry]{--widget-accent:#e8eff6;--widget-ink:#284e79;--widget-line:#aac9e6}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=science]{--widget-accent:#e3ede6;--widget-ink:#315846;--widget-line:#a9c5b4}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=german]{--widget-accent:#f3e1df;--widget-ink:#843f3d;--widget-line:#d5a39d}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget:is([data-mzw-tone=ritual],[data-mzw-tone=time],[data-mzw-tone=class]){--widget-accent:#f4eadb;--widget-ink:#795128;--widget-line:#d9bb8f}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=design]{--widget-accent:#f5e8e1;--widget-ink:#754b3e;--widget-line:#c99c90}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone=media]{--widget-accent:#f3eadf;--widget-ink:#675240;--widget-line:#ddc8ab}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-widget[data-mzw-tone] .mzw-widget-head,#mzWidgetBoard:not(.mzw-solo) .mzw-widget:has(.mzw-numberline) .mzw-widget-head,#mzWidgetBoard:not(.mzw-solo) .mzw-widget:has(.mzw-phase-card) .mzw-widget-head{background:var(--widget-accent,#f6efe5);color:var(--widget-ink,#344637);border-color:var(--widget-line,#ded5c7)}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-timer-graphic [data-mzw-ring]{stroke:#819675}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-timer-graphic :is([data-mzw-timer],[data-mzw-timer-state]){fill:#344637}
+ #mzWidgetBoard:not(.mzw-solo) .mzw-timer-move{color:#53634d}
+ #mzwEditor,#mzwTemplateDialog,#mzwBackgroundDialog{background:#faf7f2;border-color:#ded5c7;color:#344637;box-shadow:0 12px 38px #59453324}
+ #mzwEditor::backdrop,#mzwTemplateDialog::backdrop,#mzwBackgroundDialog::backdrop{background:#34463744}
+ #mzwEditor :is(button,input:not([type=color]),textarea,select),#mzwTemplateDialog :is(button,input,select),#mzwBackgroundDialog button{border-color:#ded5c7;border-radius:10px;background:#fffdf9;color:#344637}
+ #mzwEditor .mzw-primary,#mzwTemplateDialog .mzw-primary{background:#426746;color:white;border-color:#426746}
+ #mzwBackgroundDialog button[aria-pressed=true]{background:#e6ecdf;color:#344637;border-color:#819675}
+ #mzwLibrary{--boho-sage:#e6ecdf;--boho-green:#426746}
+ #mzwLibrary .mzw-lib-nav[aria-pressed=true],#mzwLibrary .mzw-lib-plus{color:#426746;border-color:#c5d3bf}
+ #mzwLibrary .mzw-lib-plus:hover,#mzwLibrary .mzw-lib-start:hover{background:#e6ecdf}
+ #mzwLibrary .mzw-lib-plus[data-added=true]{background:#426746;color:#fff}
+ body[data-mzw-standalone]:not(.mzw-solo-native) #mzInkPanel{bottom:116px}
+ @media(min-width:1000px) and (min-height:590px){
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present){display:grid;grid-template-columns:clamp(158px,14vw,214px) minmax(0,1fr);grid-template-areas:'head head' 'toolbar toolbar' 'pages pages' 'alert alert' 'dock stage' 'pagebar pagebar';grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwHeader{grid-area:head}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwToolbar{grid-area:toolbar}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwPages{grid-area:pages}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwMissingPage{grid-area:alert}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwStage{grid-area:stage;margin:8px 10px 8px 0}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwPageDock{grid-area:pagebar}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwDock{grid-area:dock;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow-x:hidden;overflow-y:auto;margin:8px;padding:9px;min-height:0;min-width:0;border:1px solid #ded5c7;border-radius:15px;box-shadow:none}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwDock .mzw-dock-title{display:block;position:sticky;top:-9px;z-index:1;background:#eee6db;color:#344637;font-weight:750;font-size:16px;padding:7px 5px 6px;flex:none}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwDock button{flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:8px;white-space:normal;min-height:43px;min-width:0;flex-shrink:0;padding:5px 8px;font-size:clamp(12px,1.05vw,15px)}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwDock .mzw-dock-icon{width:33px;height:33px}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwDock .mzw-separator{width:auto;height:1px;margin:4px 3px;flex-shrink:0}
+  #mzWidgetBoard:not(.mzw-solo):not(.mzw-present) #mzwDock .mzw-spacer{display:none}
+  body[data-mzw-standalone]:has(#mzWidgetBoard:not(.mzw-solo):not(.mzw-present)) #mzInkPanel{left:clamp(170px,15vw,230px);bottom:56px}
+ }
+ @media(max-width:700px){
+  #mzWidgetBoard:not(.mzw-solo) #mzwHeader{padding:6px 8px}
+  #mzWidgetBoard:not(.mzw-solo) #mzwHeader strong{width:100%;flex:auto;font-size:16px;order:-2}
+  #mzWidgetBoard:not(.mzw-solo) #mzwDock{padding:5px 6px;min-height:56px}
+  #mzWidgetBoard:not(.mzw-solo) #mzwDock button{min-width:43px;min-height:45px;padding:3px 6px;font-size:11px}
+  #mzWidgetBoard:not(.mzw-solo) #mzwDock .mzw-dock-icon{width:25px;height:25px}
+  #mzWidgetBoard:not(.mzw-solo) #mzwPageDock{justify-content:flex-start;padding:4px 6px;min-height:41px}
+  #mzwPageDock button{padding:4px 7px;font-size:12px}
+  #mzwPageDock .mzw-page-count{padding:5px 7px}
+ }
+ @media(prefers-reduced-motion:reduce){#mzWidgetBoard:not(.mzw-solo) :is(#mzwHeader,#mzwToolbar,#mzwPages,#mzwDock,#mzwPageDock) button{transition:none}}
 
 `;D.head.append(css);
 const board=make('section');board.id='mzWidgetBoard';board.hidden=true;board.setAttribute('aria-label','Meine Unterrichtstafel');D.body.append(board);
 const head=make('div');head.id='mzwHeader';board.append(head);append(head,make('strong','','Meine Unterrichtstafel'));
 const modeButton=button(head,'Präsentieren',()=>setEdit(!edit),'mzw-primary');
+ button(head,'Speichern',()=>save(),'mzw-save');
 button(head,'⛶ Vollbild',async()=>{try{if(D.fullscreenElement)await D.exitFullscreen();else await D.documentElement.requestFullscreen()}catch{status.textContent='Vollbild bitte im Browser einschalten.'}});
-button(head,'← Zurück zu Mathezeit',()=>{save();if(D.body.hasAttribute('data-mzw-standalone'))window.location.assign('./index.html');else close()});
+button(head,'← Zurück zu Mathezeit',()=>{save();if(D.body.hasAttribute('data-mzw-standalone'))window.location.assign('./index.html');else close()},'mzw-home');
 const toolbar=make('div');toolbar.id='mzwToolbar';board.append(toolbar);
 const widgetType=selectBox(toolbar,[['','Widget auswählen …'],...Object.entries(catalog).filter(([id])=>id!=='material')],'',()=>{},'Widget auswählen');
 const addWidgetButton=button(toolbar,'＋ Widget hinzufügen',()=>{if(!edit)return;if(widgetType.value)add(widgetType.value);else{status.textContent='Bitte zuerst ein Widget im Auswahlfeld auswählen.';widgetType.focus()}},'mzw-primary');
@@ -587,18 +600,19 @@ const importInput=make('input');importInput.type='file';importInput.accept='.jso
 const pages=make('div');pages.id='mzwPages';board.append(pages);
 const stage=make('div');stage.id='mzwStage';board.append(stage);
 let inkPageId=null,inkSize='';function restorePageInk(force=false){if(soloMode||!window.mzTafelTools?.restoreDrawing)return;const p=page();if(!p)return;const r=stage.getBoundingClientRect(),size=[r.left,r.top,r.width,r.height].join(':');if(!force&&inkPageId===p.id&&inkSize===size)return;inkPageId=p.id;inkSize=size;window.mzTafelTools.restoreDrawing(p.ink||null)}window.addEventListener('mz-board-ink-ready',()=>restorePageInk(true));window.addEventListener('mz-board-ink-change',e=>{if(soloMode||!shown||inkPageId!==page()?.id)return;page().ink=e.detail;scheduleSave()});
-const dock=make('footer');dock.id='mzwDock';board.append(dock);
+const dock=make('aside');dock.id='mzwDock';dock.setAttribute('aria-label','Werkzeuge');board.append(dock);dock.append(make('strong','mzw-dock-title','Werkzeuge'));
+ const pageDock=make('nav');pageDock.id='mzwPageDock';pageDock.setAttribute('aria-label','Tafelseiten');board.append(pageDock);
 const dockArt={'Auswahl':0,'Stift':1,'Marker':2,'Radierer':3,'Linie':4,'Formen / Farben':5,'Rückgängig':6,'Text':7,'Timer':8,'Sozialform':9,'Bibliothek':10,'Bild':11,'Geodreieck':12,'Hintergrund':13,'Tafel':14,'Speichern':15};
 const dockArtImage=new Image();dockArtImage.onload=()=>board.classList.add('mzw-has-dock-art');dockArtImage.src='./assets/bibliothek-3d/tafelwerkzeuge.webp';
-function dockButton(icon,label,fn){const b=button(dock,'',fn),glyph=make('span','mzw-dock-icon',icon);glyph.setAttribute('aria-hidden','true');if(Object.hasOwn(dockArt,label)){const tile=dockArt[label];glyph.dataset.iconTile=String(tile);glyph.style.backgroundPosition=(tile%4*100/3)+'% '+(Math.floor(tile/4)*100/3)+'%'}b.append(glyph,make('span','',label));b.title=label;b.setAttribute('aria-label',label);return b}
+function dockButton(icon,label,fn,parent=dock){const b=button(parent,'',fn),glyph=make('span','mzw-dock-icon',icon);glyph.setAttribute('aria-hidden','true');if(Object.hasOwn(dockArt,label)){const tile=dockArt[label];glyph.dataset.iconTile=String(tile);glyph.style.backgroundPosition=(tile%4*100/3)+'% '+(Math.floor(tile/4)*100/3)+'%'}if(label==='Arbeitsauftrag'||label==='Tagesplan'){const tile=label==='Arbeitsauftrag'?15:9;glyph.dataset.iconTile=String(tile);glyph.dataset.iconAtlas='grundlagen';glyph.style.backgroundPosition=(tile%4*100/3)+'% '+(Math.floor(tile/4)*100/3)+'%'}b.append(glyph,make('span','',label));b.title=label;b.setAttribute('aria-label',label);return b}
 function sep(){dock.append(make('span','mzw-separator'))}
 function callDraw(name,arg){const t=window.mzTafelTools;if(!t&&document.readyState==='loading'){window.addEventListener('DOMContentLoaded',()=>callDraw(name,arg),{once:true});return}if(!t||typeof t[name]!=='function'){status.textContent='Tafelwerkzeuge konnten nicht geladen werden. Bitte die Seite neu laden.';return}t[name](arg);refreshDock()}
 const drawBtns=new Map();for(const [id,icon,label] of [['select','↖','Auswahl'],['pen','✎','Stift'],['marker','▰','Marker'],['erase','◇','Radierer'],['line','╱','Linie']])drawBtns.set(id,dockButton(icon,label,()=>callDraw('choose',id)));
 dockButton('□','Formen / Farben',()=>callDraw('open'));dockButton('↶','Rückgängig',()=>callDraw('undo'));sep();
-dockButton('T','Text',()=>addFromLibrary('text'));dockButton('◷','Timer',()=>{window.mzTafelTools?.choose('select');const w=ensureQuickWidget('timer');renderWidgets();save();if(edit)editWidget(w)});dockButton('♧','Sozialform',()=>{window.mzTafelTools?.choose('select');const w=ensureQuickWidget('phase');renderWidgets();save();if(edit)editWidget(w)});dockButton('▥','Bibliothek',()=>showLibrary());const imageDockButton=dockButton('▧','Bild',()=>addFromLibrary('image'));imageDockButton.title='Bild hinzufügen · Cmd/Strg + V oder Bild auf die Tafel ziehen';imageDockButton.setAttribute('aria-label','Bild hinzufügen – auch per Einfügen oder Drag-and-drop');dockButton('△','Geodreieck',()=>callDraw('geometry','triangle'));sep();
-dockButton('▨','Hintergrund',()=>showBackgrounds());dockButton('⚙','Tafel',()=>{window.mzTafelTools?.choose('select');settingsOpen=!settingsOpen;toolbar.hidden=!settingsOpen;pages.hidden=true});dockButton('▣','Speichern',()=>save());if(!soloMode&&Cloud){const cloudDialog=make('dialog');cloudDialog.className='mzw-cloud-dialog';cloudDialog.style.cssText='max-width:min(620px,90vw);border:1px solid #d6dacb;border-radius:20px;padding:20px;background:#fffefa;color:#293b31';cloudDialog.append(make('h2','','☁ Private Cloud'),make('p','','Deine Tafelseiten sind nach der Anmeldung nur für dich sichtbar. Speichern und auf dem Schulcomputer öffnen.'));Cloud.mount('board',cloudDialog,{beforeSave:save});button(cloudDialog,'Schließen',()=>cloudDialog.close());D.body.append(cloudDialog);const showCloud=()=>cloudDialog.showModal();dockButton('☁','Cloud',showCloud);button(toolbar,'☁ Private Cloud',showCloud)}dock.append(make('span','mzw-spacer'));sep();
-dockButton('‹','Vorherige Seite',()=>navigate(-1));const pageCount=make('span','mzw-page-count');dock.append(pageCount);dockButton('›','Nächste Seite',()=>navigate(1));dockButton('＋','Neue Seite',()=>addBoardPage());dockButton('⋯','Seiten',()=>{pages.classList.toggle('mzw-show-pages');pages.hidden=!pages.classList.contains('mzw-show-pages')});
-function refreshDock(){for(const [id,b] of drawBtns)b.setAttribute('aria-pressed',String((window.mzTafelTools?.current()||'select')===id));pageCount.textContent=(book.pages.findIndex(p=>p.id===book.current)+1)+' / '+book.pages.length}
+dockButton('T','Text',()=>addFromLibrary('text'));dockButton('☷','Arbeitsauftrag',()=>addFromLibrary('tasks'));dockButton('◷','Timer',()=>{window.mzTafelTools?.choose('select');const w=ensureQuickWidget('timer');renderWidgets();save();if(edit)editWidget(w)});dockButton('♧','Sozialform',()=>{window.mzTafelTools?.choose('select');const w=ensureQuickWidget('phase');renderWidgets();save();if(edit)editWidget(w)});dockButton('☑','Tagesplan',()=>addFromLibrary('day'));dockButton('▥','Bibliothek',()=>showLibrary());const imageDockButton=dockButton('▧','Bild',()=>addFromLibrary('image'));imageDockButton.title='Bild hinzufügen · Cmd/Strg + V oder Bild auf die Tafel ziehen';imageDockButton.setAttribute('aria-label','Bild hinzufügen – auch per Einfügen oder Drag-and-drop');dockButton('△','Geodreieck',()=>callDraw('geometry','triangle'));sep();
+dockButton('▨','Hintergrund',()=>showBackgrounds());dockButton('⚙','Tafel',()=>{window.mzTafelTools?.choose('select');settingsOpen=!settingsOpen;toolbar.hidden=!settingsOpen;pages.hidden=true});if(!soloMode&&Cloud){const cloudDialog=make('dialog');cloudDialog.className='mzw-cloud-dialog';cloudDialog.style.cssText='max-width:min(620px,90vw);border:1px solid #d6dacb;border-radius:20px;padding:20px;background:#fffefa;color:#293b31';cloudDialog.append(make('h2','','☁ Private Cloud'),make('p','','Deine Tafelseiten sind nach der Anmeldung nur für dich sichtbar. Speichern und auf dem Schulcomputer öffnen.'));Cloud.mount('board',cloudDialog,{beforeSave:save});button(cloudDialog,'Schließen',()=>cloudDialog.close());D.body.append(cloudDialog);const showCloud=()=>cloudDialog.showModal();dockButton('☁','Cloud',showCloud);button(toolbar,'☁ Private Cloud',showCloud)}dock.append(make('span','mzw-spacer'));sep();
+dockButton('‹','Vorherige Seite',()=>navigate(-1),pageDock);const pageCount=make('span','mzw-page-count');pageDock.append(pageCount);dockButton('›','Nächste Seite',()=>navigate(1),pageDock);dockButton('＋','Neue Seite',()=>addBoardPage(),pageDock);dockButton('⋯','Seiten',()=>{pages.classList.toggle('mzw-show-pages');pages.hidden=!pages.classList.contains('mzw-show-pages')},pageDock);
+function refreshDock(){for(const [id,b] of drawBtns)b.setAttribute('aria-pressed',String((window.mzTafelTools?.current()||'select')===id));pageCount.textContent='Seite '+(book.pages.findIndex(p=>p.id===book.current)+1)+' / '+book.pages.length}
 function navigate(delta){const n=book.pages.findIndex(p=>p.id===book.current)+delta;if(n<0||n>=book.pages.length)return;book.current=book.pages[n].id;selected=null;render();save()}
 function addBoardPage(){const p=newPage('Tafelseite '+(book.pages.length+1));book.pages.push(p);book.current=p.id;selected=null;render();save()}
 function addFromLibrary(type){window.mzTafelTools?.choose('select');if(!edit&&['text','tasks','random','image','canva','genially','web'].includes(type))setEdit(true);add(type)}
@@ -1011,10 +1025,10 @@ D.addEventListener('dragend',clearImageDrop,true);window.addEventListener('blur'
  window.mzWidgetBoard={open,close,quickAdd:(type,opts={})=>{if(!shown)open();if(!['timer','phase','noise','both'].includes(type))return;if(type==='timer'||type==='both'){const w=ensureQuickWidget('timer'),n=clamp(Number(opts.minutes)||5,1,180);if(!w.data.end){if(w.data.minutes!==n||!w.data.left){w.data.minutes=n;w.data.left=n*60}if(opts.start)w.data.end=Date.now()+w.data.left*1000}}if(type==='phase'||type==='both')changePhase(ensureQuickWidget('phase').data,phaseList.some(p=>p[0]===opts.phase)?opts.phase:'single');if(type==='noise')ensureQuickWidget('noise').data.phase=noiseList.some(p=>p[0]===opts.noise)?opts.noise:'single';showQuickWidgets()}};
 for(const b of D.querySelectorAll('[data-mzw-open]'))b.onclick=open;
 function openSolo(){D.body.classList.add('mzw-solo-native');board.classList.add('mzw-solo');board.setAttribute('aria-label',catalog[soloId]);D.title='Mathezeit – '+catalog[soloId];if(geometryIds.includes(soloId)){D.body.classList.add('mzw-solo-geometry');open();const actions=make('div','mzw-solo-geometry-actions');actions.append(make('strong','',catalog[soloId]));const activate=()=>soloId==='angle'?callDraw('choose','angle'):callDraw('geometry',soloId);button(actions,soloId==='angle'?'Winkel messen':'Werkzeug einfügen',activate);button(actions,'Auswahl',()=>callDraw('choose','select'));button(actions,'Stift',()=>callDraw('choose','pen'));button(actions,'Rückgängig',()=>callDraw('undo'));board.insertBefore(actions,stage);if(D.readyState==='loading')window.addEventListener('DOMContentLoaded',activate,{once:true});else activate()}else{const w={id:uid(),type:soloId,title:catalog[soloId],x:0,y:0,w:100,h:100,color:'#fffaf2',locked:false,data:clone(defaults[soloId])};page().widgets.push(w);selected=w.id;open();if(['canva','genially','web','image','random'].includes(soloId))editWidget(w)}}
-if(D.body.hasAttribute('data-mzw-standalone')){if(soloMode)openSolo();else{open();if(lessonPresent)setEdit(false);if(missingRequestedPage){const alert=make('div','','Dieses Tafelbild wurde nicht gefunden. Bitte öffne den privaten Cloud-Stand oder importiere die passende Tafelseite.');alert.style.cssText='padding:14px;background:#f9eac0;border-bottom:1px solid #d8c28c;text-align:center;font-weight:bold';board.insertBefore(alert,stage)}}restoreBoardFont();window.mzSiteFont?.refresh();D.getElementById('mzwLoading')?.remove();if(D.getElementById('mzwDirectQuick'))quick.hidden=true;const query=new URLSearchParams(location.search),id=query.get('mzAdd');if(id&&!soloMode){query.delete('mzAdd');const title=query.get('mzTitle');query.delete('mzTitle');history.replaceState(null,'',location.pathname+(query.size?'?'+query.toString():'')+location.hash);if(/^[fegi]:[\w-]+$/.test(id))addMaterial({id,title});else if(Object.hasOwn(catalog,id)&&id!=='material')addFromLibrary(id)}}
+if(D.body.hasAttribute('data-mzw-standalone')){if(soloMode)openSolo();else{open();if(lessonPresent)setEdit(false);if(missingRequestedPage){const alert=make('div','','Dieses Tafelbild wurde nicht gefunden. Bitte öffne den privaten Cloud-Stand oder importiere die passende Tafelseite.');alert.id='mzwMissingPage';alert.style.cssText='padding:14px;background:#f9eac0;border-bottom:1px solid #d8c28c;text-align:center;font-weight:bold';board.insertBefore(alert,stage)}}restoreBoardFont();window.mzSiteFont?.refresh();D.getElementById('mzwLoading')?.remove();if(D.getElementById('mzwDirectQuick'))quick.hidden=true;const query=new URLSearchParams(location.search),id=query.get('mzAdd');if(id&&!soloMode){query.delete('mzAdd');const title=query.get('mzTitle');query.delete('mzTitle');history.replaceState(null,'',location.pathname+(query.size?'?'+query.toString():'')+location.hash);if(/^[fegi]:[\w-]+$/.test(id))addMaterial({id,title});else if(Object.hasOwn(catalog,id)&&id!=='material')addFromLibrary(id)}}
 })().catch(err=>{const n=document.getElementById('mzwLoadMessage');if(n)n.textContent='Tafel konnte nicht vollständig geladen werden. Bitte lade die Seite neu.';console.error(err)});
 
-</script><script src="./tafelwerkzeuge.js?v=20261222-3"></script><script defer src="./klassentier.js?v=3"></script>
+</script><script src="./tafelwerkzeuge.js?v=20261222-sidebar-1"></script><script defer src="./klassentier.js?v=3"></script>
 
 <footer class="mz-rights" aria-label="Urheberrecht"><span>© 2026 Mathezeit · Eigene geschützte Inhalte</span><a href="./nutzungsbedingungen.html" target="_blank" rel="noopener" aria-label="Urheberrecht und Nutzung (öffnet in neuem Tab)">Urheberrecht &amp; Nutzung</a></footer>
 </body></html>

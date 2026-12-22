@@ -211,8 +211,11 @@ function closeDockMenu(){clearTimeout(dockCloseTimer);if(dockAnchor)dockAnchor.s
 function scheduleDockClose(){clearTimeout(dockCloseTimer);if(!dockTouch)dockCloseTimer=setTimeout(closeDockMenu,450)}
 function positionDockMenu(){
  if(!dockAnchor||!dockMenu||dockMenu.hidden)return;
- const r=dockAnchor.getBoundingClientRect();dockMenu.style.left='8px';dockMenu.style.bottom=Math.max(8,innerHeight-r.top+5)+'px';
- const w=dockMenu.offsetWidth;dockMenu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';
+ const r=dockAnchor.getBoundingClientRect(),dock=D.getElementById('mzwDock'),dr=dock?.getBoundingClientRect();
+ dockMenu.style.left='8px';dockMenu.style.top='auto';dockMenu.style.bottom='8px';
+ const w=dockMenu.offsetWidth,h=dockMenu.offsetHeight,side=dr&&dr.height>dr.width&&dr.width<innerWidth*.4;
+ if(side){dockMenu.style.bottom='auto';dockMenu.style.left=Math.max(8,Math.min(innerWidth-w-8,dr.right+7))+'px';dockMenu.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top))+'px'}
+ else{dockMenu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';dockMenu.style.bottom=Math.max(8,Math.min(innerHeight-h-8,innerHeight-r.top+5))+'px'}
 }
 function menuButton(parent,label,fn){const b=button(parent,'',fn);b.title=label;b.setAttribute('aria-label',label);return b}
 function settingsForDock(parent,type){
