@@ -1014,7 +1014,7 @@ function openSolo(){D.body.classList.add('mzw-solo-native');board.classList.add(
 if(D.body.hasAttribute('data-mzw-standalone')){if(soloMode)openSolo();else{open();if(lessonPresent)setEdit(false);if(missingRequestedPage){const alert=make('div','','Dieses Tafelbild wurde nicht gefunden. Bitte öffne den privaten Cloud-Stand oder importiere die passende Tafelseite.');alert.style.cssText='padding:14px;background:#f9eac0;border-bottom:1px solid #d8c28c;text-align:center;font-weight:bold';board.insertBefore(alert,stage)}}restoreBoardFont();window.mzSiteFont?.refresh();D.getElementById('mzwLoading')?.remove();if(D.getElementById('mzwDirectQuick'))quick.hidden=true;const query=new URLSearchParams(location.search),id=query.get('mzAdd');if(id&&!soloMode){query.delete('mzAdd');const title=query.get('mzTitle');query.delete('mzTitle');history.replaceState(null,'',location.pathname+(query.size?'?'+query.toString():'')+location.hash);if(/^[fegi]:[\w-]+$/.test(id))addMaterial({id,title});else if(Object.hasOwn(catalog,id)&&id!=='material')addFromLibrary(id)}}
 })().catch(err=>{const n=document.getElementById('mzwLoadMessage');if(n)n.textContent='Tafel konnte nicht vollständig geladen werden. Bitte lade die Seite neu.';console.error(err)});
 
-</script><script src="./tafelwerkzeuge.js?v=20261220-1"></script><script defer src="./klassentier.js?v=3"></script>
+</script><script src="./tafelwerkzeuge.js?v=20261222-2"></script><script defer src="./klassentier.js?v=3"></script>
 
 <footer class="mz-rights" aria-label="Urheberrecht"><span>© 2026 Mathezeit · Eigene geschützte Inhalte</span><a href="./nutzungsbedingungen.html" target="_blank" rel="noopener" aria-label="Urheberrecht und Nutzung (öffnet in neuem Tab)">Urheberrecht &amp; Nutzung</a></footer>
 </body></html>
